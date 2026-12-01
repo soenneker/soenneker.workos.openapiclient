@@ -9,6 +9,7 @@ using Soenneker.WorkOs.OpenApiClient.User_management.Cors_origins;
 using Soenneker.WorkOs.OpenApiClient.User_management.Email_verification;
 using Soenneker.WorkOs.OpenApiClient.User_management.Invitations;
 using Soenneker.WorkOs.OpenApiClient.User_management.Jwt_template;
+using Soenneker.WorkOs.OpenApiClient.User_management.Logout_uris;
 using Soenneker.WorkOs.OpenApiClient.User_management.Magic_auth;
 using Soenneker.WorkOs.OpenApiClient.User_management.Organization_memberships;
 using Soenneker.WorkOs.OpenApiClient.User_management.Password_reset;
@@ -64,6 +65,11 @@ namespace Soenneker.WorkOs.OpenApiClient.User_management
         public global::Soenneker.WorkOs.OpenApiClient.User_management.Jwt_template.Jwt_templateRequestBuilder Jwt_template
         {
             get => new global::Soenneker.WorkOs.OpenApiClient.User_management.Jwt_template.Jwt_templateRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The logout_uris property</summary>
+        public global::Soenneker.WorkOs.OpenApiClient.User_management.Logout_uris.Logout_urisRequestBuilder Logout_uris
+        {
+            get => new global::Soenneker.WorkOs.OpenApiClient.User_management.Logout_uris.Logout_urisRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The magic_auth property</summary>
         public global::Soenneker.WorkOs.OpenApiClient.User_management.Magic_auth.Magic_authRequestBuilder Magic_auth

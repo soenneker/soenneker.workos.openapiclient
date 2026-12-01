@@ -17172,6 +17172,232 @@
         }
       }
     },
+    "/user_management/logout_uris": {
+      "post": {
+        "tags": [
+          "user-management.logout-uris"
+        ],
+        "summary": "Create a logout URI",
+        "description": "Creates a new logout URI for the API key\u0027s application. The first logout URI of an application becomes its default.",
+        "operationId": "LogoutUrisControllerCreate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogoutUrisControllerCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Logout URI created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutUri"
+                },
+                "example": {
+                  "object": "logout_uri",
+                  "id": "logout_uri_01EHZNVPK3SFK441A1RGBFSHRT",
+                  "uri": "https://example.com/signed-out",
+                  "default": true,
+                  "created_at": "2026-01-15T12:00:00.000Z",
+                  "updated_at": "2026-01-15T12:00:00.000Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The application already has this logout URI.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBodyWithCode"
+                },
+                "example": {
+                  "code": "duplicate_logout_uri",
+                  "message": "Logout URI \u0027https://example.com/signed-out\u0027 already exists."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutUrisControllerCreate422ResponseError"
+                },
+                "example": {
+                  "code": "invalid_logout_uri",
+                  "message": "We were not able to save the \u0027example.com/signed-out\u0027 logout URI. Make sure it is a valid URI."
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Logout URI created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutUri"
+                },
+                "example": {
+                  "object": "logout_uri",
+                  "id": "logout_uri_01EHZNVPK3SFK441A1RGBFSHRT",
+                  "uri": "https://example.com/signed-out",
+                  "default": true,
+                  "created_at": "2026-01-15T12:00:00.000Z",
+                  "updated_at": "2026-01-15T12:00:00.000Z"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "user-management.logout-uris"
+        ],
+        "summary": "List logout URIs",
+        "description": "Lists the logout URIs of the API key\u0027s application.",
+        "operationId": "LogoutUrisControllerList",
+        "parameters": [
+          {
+            "name": "before",
+            "in": "query",
+            "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with \u0060\u0022obj_123\u0022\u0060, your subsequent call can include \u0060before=\u0022obj_123\u0022\u0060 to fetch a new batch of objects before \u0060\u0022obj_123\u0022\u0060.",
+            "schema": {
+              "type": "string",
+              "example": "xxx_01HXYZ123456789ABCDEFGHIJ"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with \u0060\u0022obj_123\u0022\u0060, your subsequent call can include \u0060after=\u0022obj_123\u0022\u0060 to fetch a new batch of objects after \u0060\u0022obj_123\u0022\u0060.",
+            "schema": {
+              "type": "string",
+              "example": "xxx_01HXYZ987654321KJIHGFEDCBA"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Upper limit on the number of objects to return, between \u00601\u0060 and \u0060100\u0060.",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 10,
+              "example": 10
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Order the results by the creation time. Supported values are \u0060\u0022asc\u0022\u0060 (ascending), \u0060\u0022desc\u0022\u0060 (descending), and \u0060\u0022normal\u0022\u0060 (descending with reversed cursor semantics where \u0060before\u0060 fetches older records and \u0060after\u0060 fetches newer records). Defaults to \u0060normal\u0060.",
+            "schema": {
+              "$ref": "#/components/schemas/PaginationOrder"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Logout URIs listed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutUrisControllerList200Response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user_management/logout_uris/{id}": {
+      "delete": {
+        "tags": [
+          "user-management.logout-uris"
+        ],
+        "summary": "Delete a logout URI",
+        "description": "Deletes a logout URI from the API key\u0027s application. If it was the default, the application\u0027s oldest remaining logout URI becomes the default.",
+        "operationId": "LogoutUrisControllerDelete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the logout URI to delete.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "logout_uri_01EHZNVPK3SFK441A1RGBFSHRT"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Logout URI deleted successfully."
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Logout URI not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "message": "Logout URI not found: \u0027logout_uri_01EHZNVPK3SFK441A1RGBFSHRT\u0027."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/user_management/magic_auth": {
       "post": {
         "tags": [
@@ -18342,6 +18568,172 @@
       }
     },
     "/user_management/redirect_uris/{id}": {
+      "get": {
+        "tags": [
+          "user-management.redirect-uris"
+        ],
+        "summary": "Get a redirect URI",
+        "description": "Gets a redirect URI of an application.",
+        "operationId": "RedirectUrisControllerGet",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the redirect URI.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "redir_01EHZNVPK3SFK441A1RGBFSHRT"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Redirect URI retrieved successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedirectUri"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Redirect URI not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "message": "Redirect URI not found: \u0027redir_01EHZNVPK3SFK441A1RGBFSHRT\u0027."
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "user-management.redirect-uris"
+        ],
+        "summary": "Update a redirect URI",
+        "description": "Updates a redirect URI. Setting \u0060default\u0060 to \u0060true\u0060 makes it the application\u0027s default redirect URI in place of the previous one. An application always has one default, so \u0060default\u0060 cannot be set to \u0060false\u0060 on the current default; set another redirect URI as the default instead.",
+        "operationId": "RedirectUrisControllerUpdate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the redirect URI to update.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "redir_01EHZNVPK3SFK441A1RGBFSHRT"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRedirectUriDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Redirect URI updated successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedirectUri"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Redirect URI not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "message": "Redirect URI not found: \u0027redir_01EHZNVPK3SFK441A1RGBFSHRT\u0027."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The default redirect URI changed while the request was processing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "message": "The default redirect URI changed while this request was processing. Retry the request."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation failed, or the redirect URI cannot take the requested \u0060default\u0060 value.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedirectUrisControllerUpdate422ResponseError"
+                },
+                "example": {
+                  "code": "default_redirect_uri_required",
+                  "message": "An application must have a default redirect URI. Set another redirect URI as the default instead."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Another request is modifying the application\u0027s redirect URIs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "message": "Another request is modifying redirect URIs. Retry the request."
+                }
+              }
+            }
+          }
+        }
+      },
       "delete": {
         "tags": [
           "user-management.redirect-uris"
@@ -22056,6 +22448,11 @@
               "$ref": "#/components/schemas/UserConsentOption"
             },
             "description": "Array of [User Consent Options](/reference/workos-connect/standalone/user-consent-options) to store with the session."
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "The ID of the organization to bind the authorization to. The user must be an active member of it, and the organization picker is not shown.",
+            "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
           }
         }
       },
@@ -24964,6 +25361,7 @@
           "connection_type_not_updatable",
           "connection_type_or_options_required",
           "daily_quota_exceeded",
+          "default_redirect_uri_required",
           "directory_sync_disabled",
           "directory_sync_in_progress",
           "directory_sync_rate_limited",
@@ -24974,6 +25372,7 @@
           "domain_already_verified",
           "duplicate_endpoint",
           "duplicate_group_role_assignment",
+          "duplicate_logout_uri",
           "email_already_in_use",
           "email_already_invited",
           "email_already_invited_to_organization",
@@ -25017,10 +25416,12 @@
           "invalid_issuer_metadata",
           "invalid_issuer_url",
           "invalid_locale",
+          "invalid_logout_uri",
           "invalid_metadata",
           "invalid_one_time_code",
           "invalid_organization",
           "invalid_organization_id",
+          "invalid_organization_membership",
           "invalid_password_hash",
           "invalid_pending_authentication_token",
           "invalid_refresh_token",
@@ -25030,6 +25431,7 @@
           "invalid_state",
           "invalid_url",
           "invalid_user_access_token",
+          "invalid_wildcard_logout_uri",
           "invitation_email_not_sent",
           "invite_accepted",
           "invite_expired",
@@ -25113,6 +25515,7 @@
           "user_not_member_of_organization",
           "user_session_ended",
           "verification_id_required",
+          "wildcard_default_redirect_uri_not_allowed",
           "wrong_account"
         ],
         "type": "string",
@@ -25258,6 +25661,10 @@
               "name": "DailyQuotaExceeded"
             },
             {
+              "value": "default_redirect_uri_required",
+              "name": "DefaultRedirectUriRequired"
+            },
+            {
               "value": "directory_sync_disabled",
               "name": "DirectorySyncDisabled"
             },
@@ -25296,6 +25703,10 @@
             {
               "value": "duplicate_group_role_assignment",
               "name": "DuplicateGroupRoleAssignment"
+            },
+            {
+              "value": "duplicate_logout_uri",
+              "name": "DuplicateLogoutUri"
             },
             {
               "value": "email_already_in_use",
@@ -25470,6 +25881,10 @@
               "name": "InvalidLocale"
             },
             {
+              "value": "invalid_logout_uri",
+              "name": "InvalidLogoutUri"
+            },
+            {
               "value": "invalid_metadata",
               "name": "InvalidMetadata"
             },
@@ -25484,6 +25899,10 @@
             {
               "value": "invalid_organization_id",
               "name": "InvalidOrganizationId"
+            },
+            {
+              "value": "invalid_organization_membership",
+              "name": "InvalidOrganizationMembership"
             },
             {
               "value": "invalid_password_hash",
@@ -25520,6 +25939,10 @@
             {
               "value": "invalid_user_access_token",
               "name": "InvalidUserAccessToken"
+            },
+            {
+              "value": "invalid_wildcard_logout_uri",
+              "name": "InvalidWildcardLogoutUri"
             },
             {
               "value": "invitation_email_not_sent",
@@ -25852,6 +26275,10 @@
             {
               "value": "verification_id_required",
               "name": "VerificationIdRequired"
+            },
+            {
+              "value": "wildcard_default_redirect_uri_not_allowed",
+              "name": "WildcardDefaultRedirectUriNotAllowed"
             },
             {
               "value": "wrong_account",
@@ -30193,6 +30620,49 @@
           }
         }
       },
+      "LogoutUri": {
+        "required": [
+          "object",
+          "id",
+          "uri",
+          "default",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object",
+        "properties": {
+          "object": {
+            "$ref": "#/components/schemas/LogoutUriObject"
+          },
+          "id": {
+            "type": "string",
+            "description": "The ID of the logout URI.",
+            "example": "logout_uri_01EHZNVPK3SFK441A1RGBFSHRT"
+          },
+          "uri": {
+            "type": "string",
+            "description": "The logout URI.",
+            "example": "https://example.com/signed-out"
+          },
+          "default": {
+            "type": "boolean",
+            "description": "Whether this is the default logout URI. Users are redirected to the default when a logout request does not name another allowed logout URI.",
+            "example": true
+          },
+          "created_at": {
+            "type": "string",
+            "description": "The timestamp when the logout URI was created.",
+            "format": "date-time",
+            "example": "2026-01-15T12:00:00.000Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "The timestamp when the logout URI was last updated.",
+            "format": "date-time",
+            "example": "2026-01-15T12:00:00.000Z"
+          }
+        }
+      },
       "OrganizationDomainStandAlone": {
         "required": [
           "object",
@@ -32078,6 +32548,16 @@
             "type": "string",
             "description": "The timestamp when the redirect URI was last updated.",
             "example": "2026-01-15T12:00:00.000Z"
+          }
+        }
+      },
+      "UpdateRedirectUriDto": {
+        "type": "object",
+        "properties": {
+          "default": {
+            "type": "boolean",
+            "description": "Whether this is the application\u0027s default redirect URI. Setting it to \u0060true\u0060 replaces the previous default.",
+            "example": true
           }
         }
       },
@@ -54383,6 +54863,39 @@
         },
         "x-inline-with-overrides": true
       },
+      "LogoutUrisControllerCreateRequest": {
+        "required": [
+          "uri"
+        ],
+        "type": "object",
+        "properties": {
+          "uri": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The logout URI to create.",
+            "example": "https://example.com/signed-out"
+          }
+        },
+        "description": "The logout URI to add to the application."
+      },
+      "LogoutUrisControllerList200Response": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "$ref": "#/components/schemas/LogoutUrisControllerList200ResponseObject"
+          },
+          "list_metadata": {
+            "$ref": "#/components/schemas/LogoutUrisControllerList200ResponseListMetadata"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LogoutUri"
+            },
+            "description": "The list of records for the current page."
+          }
+        }
+      },
       "UserlandMagicAuthControllerSendMagicAuthCodeAndReturn201Response": {
         "required": [
           "object",
@@ -56314,6 +56827,32 @@
             ],
             "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list.",
             "example": "cors_origin_01HXYZ987654321KJIHGFEDCBA"
+          }
+        },
+        "description": "Pagination cursors for navigating between pages of results."
+      },
+      "LogoutUrisControllerList200ResponseListMetadata": {
+        "required": [
+          "before",
+          "after"
+        ],
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "An object ID that defines your place in the list. When the ID is not present, you are at the start of the list.",
+            "example": "logout_uri_01HXYZ123456789ABCDEFGHIJ"
+          },
+          "after": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list.",
+            "example": "logout_uri_01HXYZ987654321KJIHGFEDCBA"
           }
         },
         "description": "Pagination cursors for navigating between pages of results."
@@ -63741,6 +64280,24 @@
             {
               "value": "jwt_template",
               "name": "JwtTemplate"
+            }
+          ]
+        }
+      },
+      "LogoutUriObject": {
+        "enum": [
+          "logout_uri"
+        ],
+        "type": "string",
+        "description": "The object type.",
+        "x-client-original-const": "logout_uri",
+        "x-ms-enum": {
+          "name": "LogoutUriObject",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "logout_uri",
+              "name": "LogoutUri"
             }
           ]
         }
@@ -79089,6 +79646,24 @@
           ]
         }
       },
+      "LogoutUrisControllerList200ResponseObject": {
+        "enum": [
+          "list"
+        ],
+        "type": "string",
+        "description": "Indicates this is a list response.",
+        "x-client-original-const": "list",
+        "x-ms-enum": {
+          "name": "LogoutUrisControllerList200ResponseObject",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "list",
+              "name": "List"
+            }
+          ]
+        }
+      },
       "UserlandUserOrganizationMembershipsControllerCreate201ResponseObject": {
         "enum": [
           "organization_membership"
@@ -82261,7 +82836,9 @@
               "user_consent_options_not_supported",
               "email_change_not_allowed",
               "email_not_available",
-              "invalid_email"
+              "invalid_email",
+              "invalid_organization_id",
+              "invalid_organization_membership"
             ],
             "x-ms-enum": {
               "name": "Code",
@@ -82286,6 +82863,14 @@
                 {
                   "value": "invalid_email",
                   "name": "InvalidEmail"
+                },
+                {
+                  "value": "invalid_organization_id",
+                  "name": "InvalidOrganizationId"
+                },
+                {
+                  "value": "invalid_organization_membership",
+                  "name": "InvalidOrganizationMembership"
                 }
               ]
             }
@@ -83121,6 +83706,50 @@
           "$ref": "#/components/schemas/UserlandSessionsControllerAuthenticate0429Response"
         }
       },
+      "LogoutUrisControllerCreate422ResponseError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "invalid_logout_uri",
+              "invalid_wildcard_logout_uri"
+            ],
+            "x-ms-enum": {
+              "name": "Code",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "invalid_logout_uri",
+                  "name": "InvalidLogoutUri"
+                },
+                {
+                  "value": "invalid_wildcard_logout_uri",
+                  "name": "InvalidWildcardLogoutUri"
+                }
+              ]
+            }
+          },
+          "message": {
+            "type": "string",
+            "description": "A human-readable description of the error.",
+            "example": "Request could not be processed."
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorBodyWithCodeFieldError"
+            },
+            "description": "The list of validation errors."
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/LogoutUrisControllerCreate422Response"
+        }
+      },
       "UserlandMagicAuthControllerSendMagicAuthCodeAndReturn400ResponseError": {
         "type": "object",
         "properties": {
@@ -83326,6 +83955,43 @@
         ],
         "x-client-original-error-schema": {
           "$ref": "#/components/schemas/UserlandUserOrganizationMembershipsControllerUpdate422Response"
+        }
+      },
+      "RedirectUrisControllerUpdate422ResponseError": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "A human-readable description of the error.",
+            "example": "Request could not be processed."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "default_redirect_uri_required",
+              "wildcard_default_redirect_uri_not_allowed"
+            ],
+            "x-ms-enum": {
+              "name": "Code",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "default_redirect_uri_required",
+                  "name": "DefaultRedirectUriRequired"
+                },
+                {
+                  "value": "wildcard_default_redirect_uri_not_allowed",
+                  "name": "WildcardDefaultRedirectUriNotAllowed"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/RedirectUrisControllerUpdate422Response"
         }
       },
       "UserlandUsersControllerCreate0400ResponseError": {
@@ -85338,6 +86004,10 @@
       "description": "Manage JWT templates."
     },
     {
+      "name": "user-management.logout-uris",
+      "description": "Manage logout URIs."
+    },
+    {
       "name": "user-management.magic-auth",
       "description": "Magic auth endpoints."
     },
@@ -85947,6 +86617,40 @@
         }
       }
     },
+    "InvalidOrganizationIdErrorBody": {
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/InvalidOrganizationIdCode"
+        },
+        "message": {
+          "type": "string",
+          "description": "A human-readable description of the error.",
+          "example": "Request could not be processed."
+        }
+      }
+    },
+    "InvalidOrganizationMembershipErrorBody": {
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/InvalidOrganizationMembershipCode"
+        },
+        "message": {
+          "type": "string",
+          "description": "A human-readable description of the error.",
+          "example": "Request could not be processed."
+        }
+      }
+    },
     "EmailAlreadyInUseErrorBody": {
       "required": [
         "code",
@@ -86100,6 +86804,40 @@
         }
       }
     },
+    "InvalidLogoutUriErrorBody": {
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/InvalidLogoutUriCode"
+        },
+        "message": {
+          "type": "string",
+          "description": "A human-readable description of the error.",
+          "example": "Request could not be processed."
+        }
+      }
+    },
+    "InvalidWildcardLogoutUriErrorBody": {
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/InvalidWildcardLogoutUriCode"
+        },
+        "message": {
+          "type": "string",
+          "description": "A human-readable description of the error.",
+          "example": "Request could not be processed."
+        }
+      }
+    },
     "ConnectedAccountLimitReachedErrorBody": {
       "required": [
         "code",
@@ -86168,6 +86906,40 @@
       "properties": {
         "code": {
           "$ref": "#/components/schemas/InvalidRefreshTokenCode"
+        },
+        "message": {
+          "type": "string",
+          "description": "A human-readable description of the error.",
+          "example": "Request could not be processed."
+        }
+      }
+    },
+    "DefaultRedirectUriRequiredErrorBody": {
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/DefaultRedirectUriRequiredCode"
+        },
+        "message": {
+          "type": "string",
+          "description": "A human-readable description of the error.",
+          "example": "Request could not be processed."
+        }
+      }
+    },
+    "WildcardDefaultRedirectUriNotAllowedErrorBody": {
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/WildcardDefaultRedirectUriNotAllowedCode"
         },
         "message": {
           "type": "string",
@@ -86473,23 +87245,6 @@
       "properties": {
         "code": {
           "$ref": "#/components/schemas/InvalidLocaleCode"
-        },
-        "message": {
-          "type": "string",
-          "description": "A human-readable description of the error.",
-          "example": "Request could not be processed."
-        }
-      }
-    },
-    "InvalidOrganizationIdErrorBody": {
-      "required": [
-        "code",
-        "message"
-      ],
-      "type": "object",
-      "properties": {
-        "code": {
-          "$ref": "#/components/schemas/InvalidOrganizationIdCode"
         },
         "message": {
           "type": "string",
@@ -89165,6 +89920,12 @@
           "$ref": "#/components/schemas/InvalidEmailErrorBody"
         },
         {
+          "$ref": "#/components/schemas/InvalidOrganizationIdErrorBody"
+        },
+        {
+          "$ref": "#/components/schemas/InvalidOrganizationMembershipErrorBody"
+        },
+        {
           "$ref": "#/components/schemas/ErrorBodyWithError"
         }
       ]
@@ -89611,6 +90372,19 @@
         }
       ]
     },
+    "LogoutUrisControllerCreate422Response": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/InvalidLogoutUriErrorBody"
+        },
+        {
+          "$ref": "#/components/schemas/InvalidWildcardLogoutUriErrorBody"
+        },
+        {
+          "$ref": "#/components/schemas/ErrorBodyWithCodeFieldErrors"
+        }
+      ]
+    },
     "UserlandMagicAuthControllerSendMagicAuthCodeAndReturn400Response": {
       "anyOf": [
         {
@@ -89731,6 +90505,19 @@
           "sub_resource_scoped_role_not_allowed": "#/components/schemas/SubResourceScopedRoleNotAllowedErrorBodyWithRoleSlug"
         }
       }
+    },
+    "RedirectUrisControllerUpdate422Response": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/ErrorBody"
+        },
+        {
+          "$ref": "#/components/schemas/DefaultRedirectUriRequiredErrorBody"
+        },
+        {
+          "$ref": "#/components/schemas/WildcardDefaultRedirectUriNotAllowedErrorBody"
+        }
+      ]
     },
     "UserlandUsersControllerCreate0400Response": {
       "discriminator": {
@@ -91157,6 +91944,44 @@
         ]
       }
     },
+    "InvalidOrganizationIdCode": {
+      "enum": [
+        "invalid_organization_id"
+      ],
+      "type": "string",
+      "description": "The error code identifying the type of error.",
+      "example": "invalid_organization_id",
+      "x-client-original-const": "invalid_organization_id",
+      "x-ms-enum": {
+        "name": "InvalidOrganizationIdCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_organization_id",
+            "name": "InvalidOrganizationId"
+          }
+        ]
+      }
+    },
+    "InvalidOrganizationMembershipCode": {
+      "enum": [
+        "invalid_organization_membership"
+      ],
+      "type": "string",
+      "description": "The error code identifying the type of error.",
+      "example": "invalid_organization_membership",
+      "x-client-original-const": "invalid_organization_membership",
+      "x-ms-enum": {
+        "name": "InvalidOrganizationMembershipCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_organization_membership",
+            "name": "InvalidOrganizationMembership"
+          }
+        ]
+      }
+    },
     "EmailAlreadyInUseCode": {
       "enum": [
         "email_already_in_use"
@@ -91309,6 +92134,44 @@
         ]
       }
     },
+    "InvalidLogoutUriCode": {
+      "enum": [
+        "invalid_logout_uri"
+      ],
+      "type": "string",
+      "description": "The error code identifying the type of error.",
+      "example": "invalid_logout_uri",
+      "x-client-original-const": "invalid_logout_uri",
+      "x-ms-enum": {
+        "name": "InvalidLogoutUriCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_logout_uri",
+            "name": "InvalidLogoutUri"
+          }
+        ]
+      }
+    },
+    "InvalidWildcardLogoutUriCode": {
+      "enum": [
+        "invalid_wildcard_logout_uri"
+      ],
+      "type": "string",
+      "description": "The error code identifying the type of error.",
+      "example": "invalid_wildcard_logout_uri",
+      "x-client-original-const": "invalid_wildcard_logout_uri",
+      "x-ms-enum": {
+        "name": "InvalidWildcardLogoutUriCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_wildcard_logout_uri",
+            "name": "InvalidWildcardLogoutUri"
+          }
+        ]
+      }
+    },
     "InvalidRequestParametersCode": {
       "enum": [
         "invalid_request_parameters"
@@ -91343,6 +92206,44 @@
           {
             "value": "invalid_refresh_token",
             "name": "InvalidRefreshToken"
+          }
+        ]
+      }
+    },
+    "DefaultRedirectUriRequiredCode": {
+      "enum": [
+        "default_redirect_uri_required"
+      ],
+      "type": "string",
+      "description": "The error code identifying the type of error.",
+      "example": "default_redirect_uri_required",
+      "x-client-original-const": "default_redirect_uri_required",
+      "x-ms-enum": {
+        "name": "DefaultRedirectUriRequiredCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "default_redirect_uri_required",
+            "name": "DefaultRedirectUriRequired"
+          }
+        ]
+      }
+    },
+    "WildcardDefaultRedirectUriNotAllowedCode": {
+      "enum": [
+        "wildcard_default_redirect_uri_not_allowed"
+      ],
+      "type": "string",
+      "description": "The error code identifying the type of error.",
+      "example": "wildcard_default_redirect_uri_not_allowed",
+      "x-client-original-const": "wildcard_default_redirect_uri_not_allowed",
+      "x-ms-enum": {
+        "name": "WildcardDefaultRedirectUriNotAllowedCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "wildcard_default_redirect_uri_not_allowed",
+            "name": "WildcardDefaultRedirectUriNotAllowed"
           }
         ]
       }
@@ -91647,25 +92548,6 @@
           {
             "value": "invalid_locale",
             "name": "InvalidLocale"
-          }
-        ]
-      }
-    },
-    "InvalidOrganizationIdCode": {
-      "enum": [
-        "invalid_organization_id"
-      ],
-      "type": "string",
-      "description": "The error code identifying the type of error.",
-      "example": "invalid_organization_id",
-      "x-client-original-const": "invalid_organization_id",
-      "x-ms-enum": {
-        "name": "InvalidOrganizationIdCode",
-        "modelAsString": false,
-        "values": [
-          {
-            "value": "invalid_organization_id",
-            "name": "InvalidOrganizationId"
           }
         ]
       }

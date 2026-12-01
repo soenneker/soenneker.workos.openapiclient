@@ -28,5 +28,13 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         InvalidEmail,
         #pragma warning restore CS1591
+        [EnumMember(Value = "invalid_organization_id")]
+        #pragma warning disable CS1591
+        InvalidOrganizationId,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "invalid_organization_membership")]
+        #pragma warning disable CS1591
+        InvalidOrganizationMembership,
+        #pragma warning restore CS1591
     }
 }

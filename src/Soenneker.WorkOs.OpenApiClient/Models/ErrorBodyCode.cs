@@ -143,6 +143,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         DailyQuotaExceeded,
         #pragma warning restore CS1591
+        [EnumMember(Value = "default_redirect_uri_required")]
+        #pragma warning disable CS1591
+        DefaultRedirectUriRequired,
+        #pragma warning restore CS1591
         [EnumMember(Value = "directory_sync_disabled")]
         #pragma warning disable CS1591
         DirectorySyncDisabled,
@@ -182,6 +186,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         [EnumMember(Value = "duplicate_group_role_assignment")]
         #pragma warning disable CS1591
         DuplicateGroupRoleAssignment,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "duplicate_logout_uri")]
+        #pragma warning disable CS1591
+        DuplicateLogoutUri,
         #pragma warning restore CS1591
         [EnumMember(Value = "email_already_in_use")]
         #pragma warning disable CS1591
@@ -355,6 +363,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         InvalidLocale,
         #pragma warning restore CS1591
+        [EnumMember(Value = "invalid_logout_uri")]
+        #pragma warning disable CS1591
+        InvalidLogoutUri,
+        #pragma warning restore CS1591
         [EnumMember(Value = "invalid_metadata")]
         #pragma warning disable CS1591
         InvalidMetadata,
@@ -370,6 +382,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         [EnumMember(Value = "invalid_organization_id")]
         #pragma warning disable CS1591
         InvalidOrganizationId,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "invalid_organization_membership")]
+        #pragma warning disable CS1591
+        InvalidOrganizationMembership,
         #pragma warning restore CS1591
         [EnumMember(Value = "invalid_password_hash")]
         #pragma warning disable CS1591
@@ -406,6 +422,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         [EnumMember(Value = "invalid_user_access_token")]
         #pragma warning disable CS1591
         InvalidUserAccessToken,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "invalid_wildcard_logout_uri")]
+        #pragma warning disable CS1591
+        InvalidWildcardLogoutUri,
         #pragma warning restore CS1591
         [EnumMember(Value = "invitation_email_not_sent")]
         #pragma warning disable CS1591
@@ -738,6 +758,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         [EnumMember(Value = "verification_id_required")]
         #pragma warning disable CS1591
         VerificationIdRequired,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "wildcard_default_redirect_uri_not_allowed")]
+        #pragma warning disable CS1591
+        WildcardDefaultRedirectUriNotAllowed,
         #pragma warning restore CS1591
         [EnumMember(Value = "wrong_account")]
         #pragma warning disable CS1591

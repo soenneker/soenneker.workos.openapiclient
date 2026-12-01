@@ -19,7 +19,7 @@ namespace Soenneker.WorkOs.OpenApiClient.User_management.Redirect_uris
     public partial class Redirect_urisRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.WorkOs.OpenApiClient.user_management.redirect_uris.item collection</summary>
-        /// <param name="position">The ID of the redirect URI to delete.</param>
+        /// <param name="position">The ID of the redirect URI.</param>
         /// <returns>A <see cref="global::Soenneker.WorkOs.OpenApiClient.User_management.Redirect_uris.Item.Redirect_urisItemRequestBuilder"/></returns>
         public global::Soenneker.WorkOs.OpenApiClient.User_management.Redirect_uris.Item.Redirect_urisItemRequestBuilder this[string position]
         {

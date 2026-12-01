@@ -19,6 +19,8 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("external_auth_id") is null) { _explicitNullValueExternalAuthId = default!; _explicitNullProperties?.Remove("external_auth_id"); }
             else if (parseNode.GetChildNode("external_auth_id") is { } nullNodeExternalAuthId && nullNodeExternalAuthId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExternalAuthId = null;
+            if (parseNode.GetChildNode("organization_id") is null) { _explicitNullValueOrganizationId = default!; _explicitNullProperties?.Remove("organization_id"); }
+            else if (parseNode.GetChildNode("organization_id") is { } nullNodeOrganizationId && nullNodeOrganizationId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrganizationId = null;
             if (parseNode.GetChildNode("user") is null) { _explicitNullValueUser = default!; _explicitNullProperties?.Remove("user"); }
             else if (parseNode.GetChildNode("user") is { } nullNodeUser && nullNodeUser.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) User = null;
             if (parseNode.GetChildNode("user_consent_options") is null) { _explicitNullValueUserConsentOptions = default!; _explicitNullProperties?.Remove("user_consent_options"); }
@@ -36,6 +38,16 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
 #else
         public string ExternalAuthId { get => _explicitNullValueExternalAuthId; set { _explicitNullValueExternalAuthId = value; AdditionalData?.Remove("external_auth_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_auth_id"); else _explicitNullProperties?.Remove("external_auth_id"); } }
         private string _explicitNullValueExternalAuthId = default!;
+#endif
+        /// <summary>The ID of the organization to bind the authorization to. The user must be an active member of it, and the organization picker is not shown.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OrganizationId { get => _explicitNullValueOrganizationId; set { _explicitNullValueOrganizationId = value; AdditionalData?.Remove("organization_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization_id"); else _explicitNullProperties?.Remove("organization_id"); } }
+        private string? _explicitNullValueOrganizationId = default!;
+#nullable restore
+#else
+        public string OrganizationId { get => _explicitNullValueOrganizationId; set { _explicitNullValueOrganizationId = value; AdditionalData?.Remove("organization_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization_id"); else _explicitNullProperties?.Remove("organization_id"); } }
+        private string _explicitNullValueOrganizationId = default!;
 #endif
         /// <summary>The user to create or update in AuthKit.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -80,9 +92,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "external_auth_id", n => { ExternalAuthId = n.GetStringValue(); } },
+                { "organization_id", n => { OrganizationId = n.GetStringValue(); } },
                 { "user", n => { User = n.GetObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.UserObject>(global::Soenneker.WorkOs.OpenApiClient.Models.UserObject.CreateFromDiscriminatorValue); } },
                 { "user_consent_options", n => { UserConsentOptions = n.GetCollectionOfObjectValues<global::Soenneker.WorkOs.OpenApiClient.Models.UserConsentOption>(global::Soenneker.WorkOs.OpenApiClient.Models.UserConsentOption.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -95,6 +108,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("external_auth_id", ExternalAuthId);
+            writer.WriteStringValue("organization_id", OrganizationId);
             writer.WriteObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.UserObject>("user", User);
             writer.WriteCollectionOfObjectValues<global::Soenneker.WorkOs.OpenApiClient.Models.UserConsentOption>("user_consent_options", UserConsentOptions);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
