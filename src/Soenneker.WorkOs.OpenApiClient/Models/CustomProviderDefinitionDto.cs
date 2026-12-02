@@ -53,7 +53,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>How client credentials are sent when exchanging authorization codes and refreshing tokens.</summary>
+        /// <summary>How client credentials are sent when exchanging authorization codes and refreshing tokens. Use `none` for public OAuth clients with PKCE and no client secret.</summary>
         public global::Soenneker.WorkOs.OpenApiClient.Models.CustomProviderDefinitionDtoAuthenticateVia? AuthenticateVia { get => _explicitNullValueAuthenticateVia; set { _explicitNullValueAuthenticateVia = value; AdditionalData?.Remove("authenticate_via"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authenticate_via"); else _explicitNullProperties?.Remove("authenticate_via"); } }
         private global::Soenneker.WorkOs.OpenApiClient.Models.CustomProviderDefinitionDtoAuthenticateVia? _explicitNullValueAuthenticateVia = default!;
         /// <summary>The provider&apos;s OAuth authorization endpoint. Required for OAuth providers; omit for `api_key` providers. Must be a static URL: `${config.…}` placeholders are resolved against a provider&apos;s declared config fields, which custom providers cannot declare.</summary>

@@ -464,6 +464,18 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         PipesConnectedAccountReauthorizationNeeded,
         #pragma warning restore CS1591
+        [EnumMember(Value = "protected_resource.created")]
+        #pragma warning disable CS1591
+        ProtectedResourceCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "protected_resource.deleted")]
+        #pragma warning disable CS1591
+        ProtectedResourceDeleted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "protected_resource.updated")]
+        #pragma warning disable CS1591
+        ProtectedResourceUpdated,
+        #pragma warning restore CS1591
         [EnumMember(Value = "session.created")]
         #pragma warning disable CS1591
         SessionCreated,

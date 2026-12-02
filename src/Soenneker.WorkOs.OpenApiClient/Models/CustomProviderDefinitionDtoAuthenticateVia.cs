@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.WorkOs.OpenApiClient.Models
 {
-    /// <summary>How client credentials are sent when exchanging authorization codes and refreshing tokens.</summary>
+    /// <summary>How client credentials are sent when exchanging authorization codes and refreshing tokens. Use `none` for public OAuth clients with PKCE and no client secret.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CustomProviderDefinitionDtoAuthenticateVia
     {
@@ -14,6 +14,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         [EnumMember(Value = "basic_auth_header")]
         #pragma warning disable CS1591
         BasicAuthHeader,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "none")]
+        #pragma warning disable CS1591
+        None,
         #pragma warning restore CS1591
     }
 }

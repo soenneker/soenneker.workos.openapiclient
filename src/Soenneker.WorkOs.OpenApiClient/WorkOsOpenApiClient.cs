@@ -25,6 +25,7 @@ using Soenneker.WorkOs.OpenApiClient.Organization_domains;
 using Soenneker.WorkOs.OpenApiClient.Organizations;
 using Soenneker.WorkOs.OpenApiClient.Platform;
 using Soenneker.WorkOs.OpenApiClient.Portal;
+using Soenneker.WorkOs.OpenApiClient.Protected_resources;
 using Soenneker.WorkOs.OpenApiClient.Radar;
 using Soenneker.WorkOs.OpenApiClient.Sso;
 using Soenneker.WorkOs.OpenApiClient.User_management;
@@ -139,6 +140,11 @@ namespace Soenneker.WorkOs.OpenApiClient
         public global::Soenneker.WorkOs.OpenApiClient.Portal.PortalRequestBuilder Portal
         {
             get => new global::Soenneker.WorkOs.OpenApiClient.Portal.PortalRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The protected_resources property</summary>
+        public global::Soenneker.WorkOs.OpenApiClient.Protected_resources.Protected_resourcesRequestBuilder Protected_resources
+        {
+            get => new global::Soenneker.WorkOs.OpenApiClient.Protected_resources.Protected_resourcesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The radar property</summary>
         public global::Soenneker.WorkOs.OpenApiClient.Radar.RadarRequestBuilder Radar

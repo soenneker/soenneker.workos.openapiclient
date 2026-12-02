@@ -607,6 +607,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         ProductionFeatureRequiresBilling,
         #pragma warning restore CS1591
+        [EnumMember(Value = "protected_resource_in_use")]
+        #pragma warning disable CS1591
+        ProtectedResourceInUse,
+        #pragma warning restore CS1591
         [EnumMember(Value = "radar_challenge")]
         #pragma warning disable CS1591
         RadarChallenge,
