@@ -20,6 +20,14 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         AgentBlueprintUpdated,
         #pragma warning restore CS1591
+        [EnumMember(Value = "agent.identity.deleted")]
+        #pragma warning disable CS1591
+        AgentIdentityDeleted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "agent.identity.merged")]
+        #pragma warning disable CS1591
+        AgentIdentityMerged,
+        #pragma warning restore CS1591
         [EnumMember(Value = "agent.instance.created")]
         #pragma warning disable CS1591
         AgentInstanceCreated,
