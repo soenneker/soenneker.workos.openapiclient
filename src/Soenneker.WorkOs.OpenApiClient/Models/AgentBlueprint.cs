@@ -33,6 +33,8 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
             else if (parseNode.GetChildNode("object") is { } nullNodeObject && nullNodeObject.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Object = null;
             if (parseNode.GetChildNode("permissions") is null) { _explicitNullValuePermissions = default!; _explicitNullProperties?.Remove("permissions"); }
             else if (parseNode.GetChildNode("permissions") is { } nullNodePermissions && nullNodePermissions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Permissions = null;
+            if (parseNode.GetChildNode("permissions_enforcement") is null) { _explicitNullValuePermissionsEnforcement = default!; _explicitNullProperties?.Remove("permissions_enforcement"); }
+            else if (parseNode.GetChildNode("permissions_enforcement") is { } nullNodePermissionsEnforcement && nullNodePermissionsEnforcement.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PermissionsEnforcement = null;
             if (parseNode.GetChildNode("scoped_permissions") is null) { _explicitNullValueScopedPermissions = default!; _explicitNullProperties?.Remove("scoped_permissions"); }
             else if (parseNode.GetChildNode("scoped_permissions") is { } nullNodeScopedPermissions && nullNodeScopedPermissions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScopedPermissions = null;
             if (parseNode.GetChildNode("session_settings") is null) { _explicitNullValueSessionSettings = default!; _explicitNullProperties?.Remove("session_settings"); }
@@ -110,6 +112,9 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         public List<string> Permissions { get => _explicitNullValuePermissions; set { _explicitNullValuePermissions = value; AdditionalData?.Remove("permissions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("permissions"); else _explicitNullProperties?.Remove("permissions"); } }
         private List<string> _explicitNullValuePermissions = default!;
 #endif
+        /// <summary>How delegated access token permissions are derived: `rbac` keeps only the permissions the user&apos;s current roles still hold, `static` keeps every delegated permission regardless of the user&apos;s roles.</summary>
+        public global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintPermissionsEnforcement? PermissionsEnforcement { get => _explicitNullValuePermissionsEnforcement; set { _explicitNullValuePermissionsEnforcement = value; AdditionalData?.Remove("permissions_enforcement"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("permissions_enforcement"); else _explicitNullProperties?.Remove("permissions_enforcement"); } }
+        private global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintPermissionsEnforcement? _explicitNullValuePermissionsEnforcement = default!;
         /// <summary>Permissions forming the ceiling on what sessions minted from this blueprint may do, with the instance types that receive each one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -156,7 +161,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
@@ -166,6 +171,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "object", n => { var parsed = n.GetEnumValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintObject>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueObject = default; _explicitNullProperties?.Remove("object"); AdditionalData["object"] = unknown; } else { Object = parsed; AdditionalData.Remove("object"); } } },
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "permissions_enforcement", n => { var parsed = n.GetEnumValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintPermissionsEnforcement>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePermissionsEnforcement = default; _explicitNullProperties?.Remove("permissions_enforcement"); AdditionalData["permissions_enforcement"] = unknown; } else { PermissionsEnforcement = parsed; AdditionalData.Remove("permissions_enforcement"); } } },
                 { "scoped_permissions", n => { ScopedPermissions = n.GetCollectionOfObjectValues<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintScopedPermissionsItem>(global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintScopedPermissionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "session_settings", n => { SessionSettings = n.GetObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintSessionSettings>(global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintSessionSettings.CreateFromDiscriminatorValue); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
@@ -186,6 +192,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintObject>("object", Object);
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);
+            writer.WriteEnumValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintPermissionsEnforcement>("permissions_enforcement", PermissionsEnforcement);
             writer.WriteCollectionOfObjectValues<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintScopedPermissionsItem>("scoped_permissions", ScopedPermissions);
             writer.WriteObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintSessionSettings>("session_settings", SessionSettings);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);

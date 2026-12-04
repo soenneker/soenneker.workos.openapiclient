@@ -23,6 +23,8 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
             else if (parseNode.GetChildNode("agent_instance_id") is { } nullNodeAgentInstanceId && nullNodeAgentInstanceId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentInstanceId = null;
             if (parseNode.GetChildNode("agent_instance_session_id") is null) { _explicitNullValueAgentInstanceSessionId = default!; _explicitNullProperties?.Remove("agent_instance_session_id"); }
             else if (parseNode.GetChildNode("agent_instance_session_id") is { } nullNodeAgentInstanceSessionId && nullNodeAgentInstanceSessionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentInstanceSessionId = null;
+            if (parseNode.GetChildNode("application_grant_id") is null) { _explicitNullValueApplicationGrantId = default!; _explicitNullProperties?.Remove("application_grant_id"); }
+            else if (parseNode.GetChildNode("application_grant_id") is { } nullNodeApplicationGrantId && nullNodeApplicationGrantId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApplicationGrantId = null;
             if (parseNode.GetChildNode("intent") is null) { _explicitNullValueIntent = default!; _explicitNullProperties?.Remove("intent"); }
             else if (parseNode.GetChildNode("intent") is { } nullNodeIntent && nullNodeIntent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Intent = null;
             if (parseNode.GetChildNode("organization_id") is null) { _explicitNullValueOrganizationId = default!; _explicitNullProperties?.Remove("organization_id"); }
@@ -66,6 +68,16 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
 #else
         public string AgentInstanceSessionId { get => _explicitNullValueAgentInstanceSessionId; set { _explicitNullValueAgentInstanceSessionId = value; AdditionalData?.Remove("agent_instance_session_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_instance_session_id"); else _explicitNullProperties?.Remove("agent_instance_session_id"); } }
         private string _explicitNullValueAgentInstanceSessionId = default!;
+#endif
+        /// <summary>The application grant backing the token, or `null` when the token is backed by an agent instance session.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ApplicationGrantId { get => _explicitNullValueApplicationGrantId; set { _explicitNullValueApplicationGrantId = value; AdditionalData?.Remove("application_grant_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("application_grant_id"); else _explicitNullProperties?.Remove("application_grant_id"); } }
+        private string? _explicitNullValueApplicationGrantId = default!;
+#nullable restore
+#else
+        public string ApplicationGrantId { get => _explicitNullValueApplicationGrantId; set { _explicitNullValueApplicationGrantId = value; AdditionalData?.Remove("application_grant_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("application_grant_id"); else _explicitNullProperties?.Remove("application_grant_id"); } }
+        private string _explicitNullValueApplicationGrantId = default!;
 #endif
         /// <summary>The caller-supplied context echoed into the token at mint time, or `null` when none was given.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -134,11 +146,12 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "acting_user_id", n => { ActingUserId = n.GetStringValue(); } },
                 { "agent_instance_id", n => { AgentInstanceId = n.GetStringValue(); } },
                 { "agent_instance_session_id", n => { AgentInstanceSessionId = n.GetStringValue(); } },
+                { "application_grant_id", n => { ApplicationGrantId = n.GetStringValue(); } },
                 { "intent", n => { Intent = n.GetStringValue(); } },
                 { "organization_id", n => { OrganizationId = n.GetStringValue(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -156,6 +169,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
             writer.WriteStringValue("acting_user_id", ActingUserId);
             writer.WriteStringValue("agent_instance_id", AgentInstanceId);
             writer.WriteStringValue("agent_instance_session_id", AgentInstanceSessionId);
+            writer.WriteStringValue("application_grant_id", ApplicationGrantId);
             writer.WriteStringValue("intent", Intent);
             writer.WriteStringValue("organization_id", OrganizationId);
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);

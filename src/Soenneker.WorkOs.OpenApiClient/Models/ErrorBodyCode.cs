@@ -299,6 +299,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         ExternalIdAlreadyUsed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "grant_revoked")]
+        #pragma warning disable CS1591
+        GrantRevoked,
+        #pragma warning restore CS1591
         [EnumMember(Value = "group_membership_limit_exceeded")]
         #pragma warning disable CS1591
         GroupMembershipLimitExceeded,

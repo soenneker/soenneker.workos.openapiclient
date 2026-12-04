@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.WorkOs.OpenApiClient.Models;
+using Soenneker.WorkOs.OpenApiClient.Protected_resources.Item.Agent_blueprints;
 using Soenneker.WorkOs.OpenApiClient.Protected_resources.Item.Indicators;
 using Soenneker.WorkOs.OpenApiClient.Protected_resources.Item.Permissions;
 using System.Collections.Generic;
@@ -19,6 +20,11 @@ namespace Soenneker.WorkOs.OpenApiClient.Protected_resources.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Protected_resourcesItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The agent_blueprints property</summary>
+        public global::Soenneker.WorkOs.OpenApiClient.Protected_resources.Item.Agent_blueprints.Agent_blueprintsRequestBuilder Agent_blueprints
+        {
+            get => new global::Soenneker.WorkOs.OpenApiClient.Protected_resources.Item.Agent_blueprints.Agent_blueprintsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The indicators property</summary>
         public global::Soenneker.WorkOs.OpenApiClient.Protected_resources.Item.Indicators.IndicatorsRequestBuilder Indicators
         {
