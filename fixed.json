@@ -26753,6 +26753,7 @@
           "application_consent_required",
           "auth_method_disabled",
           "auth_method_mismatch",
+          "auth_method_not_allowed",
           "authentication_method_not_allowed",
           "authorization_resource_external_id_conflict",
           "bad_request",
@@ -26975,6 +26976,10 @@
             {
               "value": "auth_method_mismatch",
               "name": "AuthMethodMismatch"
+            },
+            {
+              "value": "auth_method_not_allowed",
+              "name": "AuthMethodNotAllowed"
             },
             {
               "value": "authentication_method_not_allowed",
@@ -28814,8 +28819,11 @@
             "$ref": "#/components/schemas/ClaimViewResponseStatus"
           },
           "user_code": {
-            "type": "string",
-            "description": "The user code the agent needs to complete the claim.",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The user code the agent needs to complete the claim. Null while the user must first consent at claim/approve.",
             "example": "BCDF-GHJK",
             "x-client-original-format": "password"
           },
@@ -28825,6 +28833,22 @@
               "$ref": "#/components/schemas/ClaimViewResponseOrganizationsItem"
             },
             "description": "Organizations the user belongs to, offered as placement choices."
+          },
+          "agent_client": {
+            "$ref": "#/components/schemas/ClaimViewResponseAgentClient"
+          },
+          "resource": {
+            "$ref": "#/components/schemas/ClaimViewResponseResource"
+          },
+          "organization": {
+            "$ref": "#/components/schemas/ClaimViewResponseOrganization"
+          },
+          "agent_profiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClaimViewResponseAgentProfilesItem"
+            },
+            "description": "Agent profiles the user may grant in the organization. Empty when none is eligible. Present when consent is required."
           }
         }
       },
@@ -28835,6 +28859,7 @@
           "name",
           "description",
           "permissions_enforcement",
+          "allowed_auth_methods",
           "permissions",
           "scoped_permissions",
           "invocable_by",
@@ -28868,6 +28893,18 @@
           },
           "permissions_enforcement": {
             "$ref": "#/components/schemas/AgentBlueprintPermissionsEnforcement"
+          },
+          "allowed_auth_methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentBlueprintAllowedAuthMethodsItem"
+            },
+            "description": "Authorization methods that may mint grants or sessions for this blueprint, within what the environment allows: \u0060api_key\u0060, \u0060mcp\u0060, \u0060ema\u0060, and/or \u0060agent_registration\u0060.",
+            "example": [
+              "api_key",
+              "mcp",
+              "ema"
+            ]
           },
           "permissions": {
             "type": "array",
@@ -43313,6 +43350,101 @@
           }
         }
       },
+      "ClaimViewResponseAgentClient": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The agent client application ID.",
+            "example": "app_01EHWNCE74X7JSDV0X3SZ3KJNY"
+          },
+          "name": {
+            "type": "string",
+            "description": "The agent client name.",
+            "example": "Gift Assistant"
+          }
+        },
+        "description": "The agent client asking for access. Present when consent is required."
+      },
+      "ClaimViewResponseResource": {
+        "required": [
+          "uri"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "uri": {
+            "type": "string",
+            "description": "The URI of the resource the agent asks to access.",
+            "example": "https://mcp.example.com/mcp"
+          }
+        },
+        "description": "The resource the agent asks to access. Present when consent is required."
+      },
+      "ClaimViewResponseOrganization": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The organization ID.",
+            "example": "org_01EHWNCE74X7JSDV0X3SZ3KJNY"
+          },
+          "name": {
+            "type": "string",
+            "description": "The organization name.",
+            "example": "Acme Corp"
+          }
+        },
+        "description": "The selected (or only) organization. Null while the user must choose one. Present when consent is required."
+      },
+      "ClaimViewResponseAgentProfilesItem": {
+        "required": [
+          "id",
+          "name",
+          "permissions_enforcement",
+          "permissions"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The agent blueprint ID.",
+            "example": "agent_blueprint_01EHWNCE74X7JSDV0X3SZ3KJNY"
+          },
+          "name": {
+            "type": "string",
+            "description": "The agent blueprint name.",
+            "example": "Personal Shopper"
+          },
+          "permissions_enforcement": {
+            "$ref": "#/components/schemas/ClaimViewResponseAgentProfilesItemPermissionsEnforcement"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Permission slugs the user may grant.",
+            "example": [
+              "gifts:read",
+              "gifts:claim"
+            ]
+          }
+        }
+      },
       "AgentBlueprintScopedPermissionsItem": {
         "required": [
           "slug",
@@ -43331,7 +43463,7 @@
             "items": {
               "$ref": "#/components/schemas/AgentBlueprintScopedPermissionsItemInstanceTypesItem"
             },
-            "description": "Instance types whose sessions receive the permission: \u0060delegated\u0060, \u0060autonomous\u0060, or both.",
+            "description": "Instance types whose sessions receive the permission: any of \u0060delegated\u0060, \u0060autonomous\u0060, and \u0060anonymous\u0060.",
             "example": [
               "delegated"
             ]
@@ -43379,7 +43511,7 @@
             "items": {
               "$ref": "#/components/schemas/AgentBlueprintInvocableAsInstanceTypesItem"
             },
-            "description": "Instance types that may be minted from this blueprint: \u0060delegated\u0060 and/or \u0060autonomous\u0060.",
+            "description": "Instance types that may be minted from this blueprint: any of \u0060delegated\u0060, \u0060autonomous\u0060, and \u0060anonymous\u0060.",
             "example": [
               "delegated",
               "autonomous"
@@ -45566,6 +45698,18 @@
           "permissions_enforcement": {
             "$ref": "#/components/schemas/EventSchemaAllOf2OneOf3DataPermissionsEnforcement"
           },
+          "allowed_auth_methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventSchemaAllOf2OneOf3DataAllowedAuthMethodsItem"
+            },
+            "description": "Authorization methods that may mint grants or sessions for this blueprint: \u0060api_key\u0060, \u0060mcp\u0060, \u0060ema\u0060, and/or \u0060agent_registration\u0060. Absent from events emitted before this field was added.",
+            "example": [
+              "api_key",
+              "mcp",
+              "ema"
+            ]
+          },
           "permissions": {
             "type": "array",
             "items": {
@@ -45696,6 +45840,18 @@
           },
           "permissions_enforcement": {
             "$ref": "#/components/schemas/EventSchemaAllOf2OneOf5DataPermissionsEnforcement"
+          },
+          "allowed_auth_methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventSchemaAllOf2OneOf5DataAllowedAuthMethodsItem"
+            },
+            "description": "Authorization methods that may mint grants or sessions for this blueprint: \u0060api_key\u0060, \u0060mcp\u0060, \u0060ema\u0060, and/or \u0060agent_registration\u0060. Absent from events emitted before this field was added.",
+            "example": [
+              "api_key",
+              "mcp",
+              "ema"
+            ]
           },
           "permissions": {
             "type": "array",
@@ -52880,7 +53036,7 @@
             "items": {
               "$ref": "#/components/schemas/EventSchemaAllOf2OneOf3DataScopedPermissionsItemInstanceTypesItem"
             },
-            "description": "Instance types whose sessions receive the permission: \u0060delegated\u0060, \u0060autonomous\u0060, or both.",
+            "description": "Instance types whose sessions receive the permission: any of \u0060delegated\u0060, \u0060autonomous\u0060, and \u0060anonymous\u0060.",
             "example": [
               "delegated"
             ]
@@ -52981,7 +53137,7 @@
             "items": {
               "$ref": "#/components/schemas/EventSchemaAllOf2OneOf5DataScopedPermissionsItemInstanceTypesItem"
             },
-            "description": "Instance types whose sessions receive the permission: \u0060delegated\u0060, \u0060autonomous\u0060, or both.",
+            "description": "Instance types whose sessions receive the permission: any of \u0060delegated\u0060, \u0060autonomous\u0060, and \u0060anonymous\u0060.",
             "example": [
               "delegated"
             ]
@@ -53261,6 +53417,14 @@
               "string"
             ],
             "description": "The WorkOS API key presented; \u0060null\u0060 unless \u0060kind\u0060 is \u0060workos_api_key\u0060.",
+            "example": null
+          },
+          "agent_registration_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The agent registration presented; \u0060null\u0060 unless \u0060kind\u0060 is \u0060agent_registration\u0060. Absent from events recorded before agent registrations could authorize grants.",
             "example": null
           }
         },
@@ -55135,6 +55299,19 @@
           "permissions_enforcement": {
             "$ref": "#/components/schemas/AgentBlueprintsControllerCreateRequestPermissionsEnforcement"
           },
+          "allowed_auth_methods": {
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentBlueprintsControllerCreateRequestAllowedAuthMethodsItem"
+            },
+            "description": "Authorization methods that may mint grants or sessions for this blueprint, within what the environment allows: \u0060api_key\u0060, \u0060mcp\u0060, \u0060ema\u0060, and \u0060agent_registration\u0060. Defaults to \u0060api_key\u0060, \u0060mcp\u0060 and \u0060ema\u0060. An empty list allows none.",
+            "example": [
+              "api_key",
+              "mcp",
+              "ema"
+            ]
+          },
           "permissions": {
             "maxItems": 1000,
             "type": "array",
@@ -55211,6 +55388,24 @@
           },
           "permissions_enforcement": {
             "$ref": "#/components/schemas/AgentBlueprintsControllerUpdateRequestPermissionsEnforcement"
+          },
+          "allowed_auth_methods": {
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentBlueprintsControllerUpdateRequestAllowedAuthMethodsItem"
+            },
+            "description": "Authorization methods that may mint grants or sessions for this blueprint. Removing a method refuses new grants and sessions through it at once; grants already issued through it stay live unless \u0060revoke_existing_grants\u0060 is \u0060true\u0060.",
+            "example": [
+              "api_key",
+              "mcp",
+              "ema"
+            ]
+          },
+          "revoke_existing_grants": {
+            "type": "boolean",
+            "description": "When \u0060true\u0060, revokes the live grants of this blueprint\u0027s agents that were issued through an authorization method the blueprint no longer allows after this update. Defaults to \u0060false\u0060.",
+            "example": false
           },
           "permissions": {
             "maxItems": 1000,
@@ -58400,7 +58595,7 @@
           {
             "minLength": 1,
             "type": "string",
-            "description": "Deprecated: a bare permission slug. An existing permission keeps its instance types; a new one applies to both \u0060delegated\u0060 and \u0060autonomous\u0060. Pass an object instead.",
+            "description": "Deprecated: a bare permission slug. An existing permission keeps its instance types; a new one applies to \u0060delegated\u0060 and \u0060autonomous\u0060. Pass an object instead.",
             "example": "crm:read",
             "deprecated": true
           }
@@ -58414,7 +58609,7 @@
           {
             "minLength": 1,
             "type": "string",
-            "description": "Deprecated: a bare permission slug. An existing permission keeps its instance types; a new one applies to both \u0060delegated\u0060 and \u0060autonomous\u0060. Pass an object instead.",
+            "description": "Deprecated: a bare permission slug. An existing permission keeps its instance types; a new one applies to \u0060delegated\u0060 and \u0060autonomous\u0060. Pass an object instead.",
             "example": "crm:read",
             "deprecated": true
           }
@@ -58434,13 +58629,13 @@
             "example": "email:send"
           },
           "instance_types": {
-            "maxItems": 2,
+            "maxItems": 3,
             "minItems": 1,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AgentBlueprintsControllerCreateRequestPermissionsItemOneOf1InstanceTypesItem"
             },
-            "description": "Instance types whose sessions receive the permission: \u0060delegated\u0060, \u0060autonomous\u0060, or both. Agent-delegated chaining and refreshes use the type of the presenting instance.",
+            "description": "Instance types whose sessions receive the permission: any of \u0060delegated\u0060, \u0060autonomous\u0060, and \u0060anonymous\u0060. Agent-delegated chaining and refreshes use the type of the presenting instance.",
             "example": [
               "delegated"
             ]
@@ -58462,13 +58657,13 @@
             "example": "email:send"
           },
           "instance_types": {
-            "maxItems": 2,
+            "maxItems": 3,
             "minItems": 1,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AgentBlueprintsControllerUpdateRequestPermissionsItemOneOf1InstanceTypesItem"
             },
-            "description": "Instance types whose sessions receive the permission: \u0060delegated\u0060, \u0060autonomous\u0060, or both. Agent-delegated chaining and refreshes use the type of the presenting instance.",
+            "description": "Instance types whose sessions receive the permission: any of \u0060delegated\u0060, \u0060autonomous\u0060, and \u0060anonymous\u0060. Agent-delegated chaining and refreshes use the type of the presenting instance.",
             "example": [
               "delegated"
             ]
@@ -59250,13 +59445,13 @@
         "type": "object",
         "properties": {
           "instance_types": {
-            "maxItems": 2,
+            "maxItems": 3,
             "minItems": 1,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AgentBlueprintsControllerCreateRequestInvocableAsInstanceTypesItem"
             },
-            "description": "Instance types that may be minted from this blueprint: \u0060delegated\u0060 (a user-delegated session, minted with a user access token) and/or \u0060autonomous\u0060 (a session acting as the agent itself, minted with an agent registration credential). Agent-delegated chaining and refreshes are checked against the type of the presenting instance. Defaults to both.",
+            "description": "Instance types that may be minted from this blueprint: \u0060delegated\u0060 (a user-delegated session, minted with a user access token) and/or \u0060autonomous\u0060 (a session acting as the agent itself, minted with an agent registration credential), and/or \u0060anonymous\u0060 (a session for no user, from an unclaimed agent registration). Agent-delegated chaining and refreshes are checked against the type of the presenting instance. Defaults to \u0060delegated\u0060 and \u0060autonomous\u0060.",
             "default": [
               "delegated",
               "autonomous"
@@ -59366,13 +59561,13 @@
         "type": "object",
         "properties": {
           "instance_types": {
-            "maxItems": 2,
+            "maxItems": 3,
             "minItems": 1,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AgentBlueprintsControllerUpdateRequestInvocableAsInstanceTypesItem"
             },
-            "description": "Instance types that may be minted from this blueprint: \u0060delegated\u0060 and/or \u0060autonomous\u0060. At least one is required; existing sessions of a removed type are refused at their next refresh.",
+            "description": "Instance types that may be minted from this blueprint: any of \u0060delegated\u0060, \u0060autonomous\u0060, and \u0060anonymous\u0060. At least one is required; existing sessions of a removed type are refused at their next refresh.",
             "example": [
               "delegated",
               "autonomous"
@@ -65713,6 +65908,37 @@
           ]
         }
       },
+      "AgentBlueprintAllowedAuthMethodsItem": {
+        "enum": [
+          "api_key",
+          "mcp",
+          "ema",
+          "agent_registration"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AgentBlueprintAllowedAuthMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api_key",
+              "name": "ApiKey"
+            },
+            {
+              "value": "mcp",
+              "name": "Mcp"
+            },
+            {
+              "value": "ema",
+              "name": "Ema"
+            },
+            {
+              "value": "agent_registration",
+              "name": "AgentRegistration"
+            }
+          ]
+        }
+      },
       "AgentInstanceObject": {
         "enum": [
           "agent_instance"
@@ -65734,10 +65960,11 @@
       "AgentInstanceType": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
-        "description": "Whether the instance acts on behalf of a specific user (\u0060delegated\u0060) or as itself (\u0060autonomous\u0060).",
+        "description": "Whether the instance acts on behalf of a specific user (\u0060delegated\u0060), as itself (\u0060autonomous\u0060), or for no user through an unclaimed agent registration (\u0060anonymous\u0060).",
         "x-ms-enum": {
           "name": "AgentInstanceType",
           "modelAsString": false,
@@ -65749,6 +65976,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }
@@ -76158,10 +76389,33 @@
           ]
         }
       },
+      "ClaimViewResponseAgentProfilesItemPermissionsEnforcement": {
+        "enum": [
+          "rbac",
+          "static"
+        ],
+        "type": "string",
+        "description": "How the profile enforces its permissions.",
+        "x-ms-enum": {
+          "name": "ClaimViewResponseAgentProfilesItemPermissionsEnforcement",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "rbac",
+              "name": "Rbac"
+            },
+            {
+              "value": "static",
+              "name": "StaticValue"
+            }
+          ]
+        }
+      },
       "AgentBlueprintScopedPermissionsItemInstanceTypesItem": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -76175,6 +76429,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }
@@ -76182,7 +76440,8 @@
       "AgentBlueprintInvocableAsInstanceTypesItem": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -76196,6 +76455,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }
@@ -76852,6 +77115,37 @@
           ]
         }
       },
+      "EventSchemaAllOf2OneOf3DataAllowedAuthMethodsItem": {
+        "enum": [
+          "api_key",
+          "mcp",
+          "ema",
+          "agent_registration"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "EventSchemaAllOf2OneOf3DataAllowedAuthMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api_key",
+              "name": "ApiKey"
+            },
+            {
+              "value": "mcp",
+              "name": "Mcp"
+            },
+            {
+              "value": "ema",
+              "name": "Ema"
+            },
+            {
+              "value": "agent_registration",
+              "name": "AgentRegistration"
+            }
+          ]
+        }
+      },
       "EventSchemaAllOf2OneOf4DataObject": {
         "enum": [
           "agent_blueprint"
@@ -76907,6 +77201,37 @@
             {
               "value": "static",
               "name": "StaticValue"
+            }
+          ]
+        }
+      },
+      "EventSchemaAllOf2OneOf5DataAllowedAuthMethodsItem": {
+        "enum": [
+          "api_key",
+          "mcp",
+          "ema",
+          "agent_registration"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "EventSchemaAllOf2OneOf5DataAllowedAuthMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api_key",
+              "name": "ApiKey"
+            },
+            {
+              "value": "mcp",
+              "name": "Mcp"
+            },
+            {
+              "value": "ema",
+              "name": "Ema"
+            },
+            {
+              "value": "agent_registration",
+              "name": "AgentRegistration"
             }
           ]
         }
@@ -76968,10 +77293,11 @@
       "EventSchemaAllOf2OneOf8DataType": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
-        "description": "Whether the instance acts on behalf of a user (\u0060delegated\u0060) or as itself within an organization (\u0060autonomous\u0060).",
+        "description": "Whether the instance acts on behalf of a user (\u0060delegated\u0060), as itself within an organization (\u0060autonomous\u0060), or for no user through an unclaimed agent registration (\u0060anonymous\u0060).",
         "x-ms-enum": {
           "name": "EventSchemaAllOf2OneOf8DataType",
           "modelAsString": false,
@@ -76983,6 +77309,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }
@@ -77008,10 +77338,11 @@
       "EventSchemaAllOf2OneOf9DataType": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
-        "description": "Whether the instance acts on behalf of a user (\u0060delegated\u0060) or as itself within an organization (\u0060autonomous\u0060).",
+        "description": "Whether the instance acts on behalf of a user (\u0060delegated\u0060), as itself within an organization (\u0060autonomous\u0060), or for no user through an unclaimed agent registration (\u0060anonymous\u0060).",
         "x-ms-enum": {
           "name": "EventSchemaAllOf2OneOf9DataType",
           "modelAsString": false,
@@ -77023,6 +77354,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }
@@ -77303,7 +77638,8 @@
           "connect_m2m",
           "connect_exchange",
           "agent_user",
-          "agent_user_ema"
+          "agent_user_ema",
+          "agent_anonymous"
         ],
         "type": "string",
         "description": "How the grant was obtained.",
@@ -77335,6 +77671,10 @@
             {
               "value": "agent_user_ema",
               "name": "AgentUserEma"
+            },
+            {
+              "value": "agent_anonymous",
+              "name": "AgentAnonymous"
             }
           ]
         }
@@ -77364,7 +77704,8 @@
           "connect_m2m",
           "connect_exchange",
           "agent_user",
-          "agent_user_ema"
+          "agent_user_ema",
+          "agent_anonymous"
         ],
         "type": "string",
         "description": "How the grant was obtained.",
@@ -77396,6 +77737,10 @@
             {
               "value": "agent_user_ema",
               "name": "AgentUserEma"
+            },
+            {
+              "value": "agent_anonymous",
+              "name": "AgentAnonymous"
             }
           ]
         }
@@ -77425,7 +77770,8 @@
           "connect_m2m",
           "connect_exchange",
           "agent_user",
-          "agent_user_ema"
+          "agent_user_ema",
+          "agent_anonymous"
         ],
         "type": "string",
         "description": "How the grant was obtained.",
@@ -77457,6 +77803,10 @@
             {
               "value": "agent_user_ema",
               "name": "AgentUserEma"
+            },
+            {
+              "value": "agent_anonymous",
+              "name": "AgentAnonymous"
             }
           ]
         }
@@ -81407,7 +81757,8 @@
       "EventSchemaAllOf2OneOf3DataScopedPermissionsItemInstanceTypesItem": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -81421,6 +81772,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }
@@ -81428,7 +81783,8 @@
       "EventSchemaAllOf2OneOf3DataInvocableAsInstanceTypesItem": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -81442,6 +81798,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }
@@ -81449,7 +81809,8 @@
       "EventSchemaAllOf2OneOf5DataScopedPermissionsItemInstanceTypesItem": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -81463,6 +81824,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }
@@ -81470,7 +81835,8 @@
       "EventSchemaAllOf2OneOf5DataInvocableAsInstanceTypesItem": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -81484,6 +81850,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }
@@ -81549,7 +81919,8 @@
           "client_credential",
           "token_exchange",
           "session",
-          "workos_api_key"
+          "workos_api_key",
+          "agent_registration"
         ],
         "type": "string",
         "description": "The kind of authorization the application presented.",
@@ -81593,6 +81964,10 @@
             {
               "value": "workos_api_key",
               "name": "WorkosApiKey"
+            },
+            {
+              "value": "agent_registration",
+              "name": "AgentRegistration"
             }
           ]
         }
@@ -82492,6 +82867,37 @@
           ]
         }
       },
+      "AgentBlueprintsControllerCreateRequestAllowedAuthMethodsItem": {
+        "enum": [
+          "api_key",
+          "mcp",
+          "ema",
+          "agent_registration"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AgentBlueprintsControllerCreateRequestAllowedAuthMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api_key",
+              "name": "ApiKey"
+            },
+            {
+              "value": "mcp",
+              "name": "Mcp"
+            },
+            {
+              "value": "ema",
+              "name": "Ema"
+            },
+            {
+              "value": "agent_registration",
+              "name": "AgentRegistration"
+            }
+          ]
+        }
+      },
       "AgentBlueprintsControllerList200ResponseObject": {
         "enum": [
           "list"
@@ -82529,6 +82935,37 @@
             {
               "value": "static",
               "name": "StaticValue"
+            }
+          ]
+        }
+      },
+      "AgentBlueprintsControllerUpdateRequestAllowedAuthMethodsItem": {
+        "enum": [
+          "api_key",
+          "mcp",
+          "ema",
+          "agent_registration"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AgentBlueprintsControllerUpdateRequestAllowedAuthMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api_key",
+              "name": "ApiKey"
+            },
+            {
+              "value": "mcp",
+              "name": "Mcp"
+            },
+            {
+              "value": "ema",
+              "name": "Ema"
+            },
+            {
+              "value": "agent_registration",
+              "name": "AgentRegistration"
             }
           ]
         }
@@ -84319,7 +84756,8 @@
       "AgentBlueprintsControllerCreateRequestPermissionsItemOneOf1InstanceTypesItem": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -84333,6 +84771,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }
@@ -84340,7 +84782,8 @@
       "AgentBlueprintsControllerUpdateRequestPermissionsItemOneOf1InstanceTypesItem": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -84354,6 +84797,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }
@@ -84361,7 +84808,8 @@
       "AgentBlueprintsControllerCreateRequestInvocableAsInstanceTypesItem": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -84375,6 +84823,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }
@@ -84382,7 +84834,8 @@
       "AgentBlueprintsControllerUpdateRequestInvocableAsInstanceTypesItem": {
         "enum": [
           "delegated",
-          "autonomous"
+          "autonomous",
+          "anonymous"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -84396,6 +84849,10 @@
             {
               "value": "autonomous",
               "name": "Autonomous"
+            },
+            {
+              "value": "anonymous",
+              "name": "Anonymous"
             }
           ]
         }

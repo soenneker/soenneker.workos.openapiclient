@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.WorkOs.OpenApiClient.Models
 {
-    /// <summary>Whether the instance acts on behalf of a specific user (`delegated`) or as itself (`autonomous`).</summary>
+    /// <summary>Whether the instance acts on behalf of a specific user (`delegated`), as itself (`autonomous`), or for no user through an unclaimed agent registration (`anonymous`).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum AgentInstanceType
     {
@@ -14,6 +14,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         [EnumMember(Value = "autonomous")]
         #pragma warning disable CS1591
         Autonomous,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "anonymous")]
+        #pragma warning disable CS1591
+        Anonymous,
         #pragma warning restore CS1591
     }
 }

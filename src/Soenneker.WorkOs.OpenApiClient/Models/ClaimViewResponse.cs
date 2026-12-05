@@ -17,10 +17,18 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("agent_client") is null) { _explicitNullValueAgentClient = default!; _explicitNullProperties?.Remove("agent_client"); }
+            else if (parseNode.GetChildNode("agent_client") is { } nullNodeAgentClient && nullNodeAgentClient.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentClient = null;
+            if (parseNode.GetChildNode("agent_profiles") is null) { _explicitNullValueAgentProfiles = default!; _explicitNullProperties?.Remove("agent_profiles"); }
+            else if (parseNode.GetChildNode("agent_profiles") is { } nullNodeAgentProfiles && nullNodeAgentProfiles.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentProfiles = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("organization") is null) { _explicitNullValueOrganization = default!; _explicitNullProperties?.Remove("organization"); }
+            else if (parseNode.GetChildNode("organization") is { } nullNodeOrganization && nullNodeOrganization.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Organization = null;
             if (parseNode.GetChildNode("organizations") is null) { _explicitNullValueOrganizations = default!; _explicitNullProperties?.Remove("organizations"); }
             else if (parseNode.GetChildNode("organizations") is { } nullNodeOrganizations && nullNodeOrganizations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Organizations = null;
+            if (parseNode.GetChildNode("resource") is null) { _explicitNullValueResource = default!; _explicitNullProperties?.Remove("resource"); }
+            else if (parseNode.GetChildNode("resource") is { } nullNodeResource && nullNodeResource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Resource = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
             if (parseNode.GetChildNode("user_code") is null) { _explicitNullValueUserCode = default!; _explicitNullProperties?.Remove("user_code"); }
@@ -29,6 +37,26 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The agent client asking for access. Present when consent is required.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentClient? AgentClient { get => _explicitNullValueAgentClient; set { _explicitNullValueAgentClient = value; AdditionalData?.Remove("agent_client"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_client"); else _explicitNullProperties?.Remove("agent_client"); } }
+        private global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentClient? _explicitNullValueAgentClient = default!;
+#nullable restore
+#else
+        public global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentClient AgentClient { get => _explicitNullValueAgentClient; set { _explicitNullValueAgentClient = value; AdditionalData?.Remove("agent_client"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_client"); else _explicitNullProperties?.Remove("agent_client"); } }
+        private global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentClient _explicitNullValueAgentClient = default!;
+#endif
+        /// <summary>Agent profiles the user may grant in the organization. Empty when none is eligible. Present when consent is required.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentProfilesItem>? AgentProfiles { get => _explicitNullValueAgentProfiles; set { _explicitNullValueAgentProfiles = value; AdditionalData?.Remove("agent_profiles"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_profiles"); else _explicitNullProperties?.Remove("agent_profiles"); } }
+        private List<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentProfilesItem>? _explicitNullValueAgentProfiles = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentProfilesItem> AgentProfiles { get => _explicitNullValueAgentProfiles; set { _explicitNullValueAgentProfiles = value; AdditionalData?.Remove("agent_profiles"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_profiles"); else _explicitNullProperties?.Remove("agent_profiles"); } }
+        private List<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentProfilesItem> _explicitNullValueAgentProfiles = default!;
+#endif
         /// <summary>The agent registration ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -38,6 +66,16 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
 #else
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
+#endif
+        /// <summary>The selected (or only) organization. Null while the user must choose one. Present when consent is required.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseOrganization? Organization { get => _explicitNullValueOrganization; set { _explicitNullValueOrganization = value; AdditionalData?.Remove("organization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization"); else _explicitNullProperties?.Remove("organization"); } }
+        private global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseOrganization? _explicitNullValueOrganization = default!;
+#nullable restore
+#else
+        public global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseOrganization Organization { get => _explicitNullValueOrganization; set { _explicitNullValueOrganization = value; AdditionalData?.Remove("organization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization"); else _explicitNullProperties?.Remove("organization"); } }
+        private global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseOrganization _explicitNullValueOrganization = default!;
 #endif
         /// <summary>Organizations the user belongs to, offered as placement choices.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -49,10 +87,20 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         public List<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseOrganizationsItem> Organizations { get => _explicitNullValueOrganizations; set { _explicitNullValueOrganizations = value; AdditionalData?.Remove("organizations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organizations"); else _explicitNullProperties?.Remove("organizations"); } }
         private List<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseOrganizationsItem> _explicitNullValueOrganizations = default!;
 #endif
+        /// <summary>The resource the agent asks to access. Present when consent is required.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseResource? Resource { get => _explicitNullValueResource; set { _explicitNullValueResource = value; AdditionalData?.Remove("resource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resource"); else _explicitNullProperties?.Remove("resource"); } }
+        private global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseResource? _explicitNullValueResource = default!;
+#nullable restore
+#else
+        public global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseResource Resource { get => _explicitNullValueResource; set { _explicitNullValueResource = value; AdditionalData?.Remove("resource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resource"); else _explicitNullProperties?.Remove("resource"); } }
+        private global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseResource _explicitNullValueResource = default!;
+#endif
         /// <summary>Current status of the agent registration.</summary>
         public global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseStatus? _explicitNullValueStatus = default!;
-        /// <summary>The user code the agent needs to complete the claim.</summary>
+        /// <summary>The user code the agent needs to complete the claim. Null while the user must first consent at claim/approve.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? UserCode { get => _explicitNullValueUserCode; set { _explicitNullValueUserCode = value; AdditionalData?.Remove("user_code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_code"); else _explicitNullProperties?.Remove("user_code"); } }
@@ -85,10 +133,14 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
+                { "agent_client", n => { AgentClient = n.GetObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentClient>(global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentClient.CreateFromDiscriminatorValue); } },
+                { "agent_profiles", n => { AgentProfiles = n.GetCollectionOfObjectValues<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentProfilesItem>(global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentProfilesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "organization", n => { Organization = n.GetObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseOrganization>(global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseOrganization.CreateFromDiscriminatorValue); } },
                 { "organizations", n => { Organizations = n.GetCollectionOfObjectValues<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseOrganizationsItem>(global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseOrganizationsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "resource", n => { Resource = n.GetObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseResource>(global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseResource.CreateFromDiscriminatorValue); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "user_code", n => { UserCode = n.GetStringValue(); } },
             };
@@ -100,8 +152,12 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentClient>("agent_client", AgentClient);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseAgentProfilesItem>("agent_profiles", AgentProfiles);
             writer.WriteStringValue("id", Id);
+            writer.WriteObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseOrganization>("organization", Organization);
             writer.WriteCollectionOfObjectValues<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseOrganizationsItem>("organizations", Organizations);
+            writer.WriteObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseResource>("resource", Resource);
             writer.WriteEnumValue<global::Soenneker.WorkOs.OpenApiClient.Models.ClaimViewResponseStatus>("status", Status);
             writer.WriteStringValue("user_code", UserCode);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

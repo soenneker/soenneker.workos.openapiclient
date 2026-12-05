@@ -16,5 +16,9 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         Autonomous,
         #pragma warning restore CS1591
+        [EnumMember(Value = "anonymous")]
+        #pragma warning disable CS1591
+        Anonymous,
+        #pragma warning restore CS1591
     }
 }

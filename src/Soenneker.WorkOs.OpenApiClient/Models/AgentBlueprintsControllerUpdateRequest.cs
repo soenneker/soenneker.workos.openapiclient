@@ -18,6 +18,8 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("allowed_auth_methods") is null) { _explicitNullValueAllowedAuthMethods = default!; _explicitNullProperties?.Remove("allowed_auth_methods"); }
+            else if (parseNode.GetChildNode("allowed_auth_methods") is { } nullNodeAllowedAuthMethods && nullNodeAllowedAuthMethods.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowedAuthMethods = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("invocable_as") is null) { _explicitNullValueInvocableAs = default!; _explicitNullProperties?.Remove("invocable_as"); }
@@ -30,12 +32,24 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
             else if (parseNode.GetChildNode("permissions") is { } nullNodePermissions && nullNodePermissions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Permissions = null;
             if (parseNode.GetChildNode("permissions_enforcement") is null) { _explicitNullValuePermissionsEnforcement = default!; _explicitNullProperties?.Remove("permissions_enforcement"); }
             else if (parseNode.GetChildNode("permissions_enforcement") is { } nullNodePermissionsEnforcement && nullNodePermissionsEnforcement.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PermissionsEnforcement = null;
+            if (parseNode.GetChildNode("revoke_existing_grants") is null) { _explicitNullValueRevokeExistingGrants = default!; _explicitNullProperties?.Remove("revoke_existing_grants"); }
+            else if (parseNode.GetChildNode("revoke_existing_grants") is { } nullNodeRevokeExistingGrants && nullNodeRevokeExistingGrants.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RevokeExistingGrants = null;
             if (parseNode.GetChildNode("session_settings") is null) { _explicitNullValueSessionSettings = default!; _explicitNullProperties?.Remove("session_settings"); }
             else if (parseNode.GetChildNode("session_settings") is { } nullNodeSessionSettings && nullNodeSessionSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SessionSettings = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Authorization methods that may mint grants or sessions for this blueprint. Removing a method refuses new grants and sessions through it at once; grants already issued through it stay live unless `revoke_existing_grants` is `true`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestAllowedAuthMethodsItem?>? AllowedAuthMethods { get => _explicitNullValueAllowedAuthMethods; set { _explicitNullValueAllowedAuthMethods = value; AdditionalData?.Remove("allowed_auth_methods"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_auth_methods"); else _explicitNullProperties?.Remove("allowed_auth_methods"); } }
+        private List<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestAllowedAuthMethodsItem?>? _explicitNullValueAllowedAuthMethods = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestAllowedAuthMethodsItem?> AllowedAuthMethods { get => _explicitNullValueAllowedAuthMethods; set { _explicitNullValueAllowedAuthMethods = value; AdditionalData?.Remove("allowed_auth_methods"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_auth_methods"); else _explicitNullProperties?.Remove("allowed_auth_methods"); } }
+        private List<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestAllowedAuthMethodsItem?> _explicitNullValueAllowedAuthMethods = default!;
+#endif
         /// <summary>Human-readable description of the agent blueprint. Pass `null` to clear it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,6 +103,9 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         /// <summary>How delegated access token permissions are derived: `rbac` keeps only the permissions the user&apos;s current roles still hold, `static` keeps every delegated permission regardless of the user&apos;s roles. `static` is only available to teams in the protected resources beta.</summary>
         public global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestPermissionsEnforcement? PermissionsEnforcement { get => _explicitNullValuePermissionsEnforcement; set { _explicitNullValuePermissionsEnforcement = value; AdditionalData?.Remove("permissions_enforcement"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("permissions_enforcement"); else _explicitNullProperties?.Remove("permissions_enforcement"); } }
         private global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestPermissionsEnforcement? _explicitNullValuePermissionsEnforcement = default!;
+        /// <summary>When `true`, revokes the live grants of this blueprint&apos;s agents that were issued through an authorization method the blueprint no longer allows after this update. Defaults to `false`.</summary>
+        public bool? RevokeExistingGrants { get => _explicitNullValueRevokeExistingGrants; set { _explicitNullValueRevokeExistingGrants = value; AdditionalData?.Remove("revoke_existing_grants"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("revoke_existing_grants"); else _explicitNullProperties?.Remove("revoke_existing_grants"); } }
+        private bool? _explicitNullValueRevokeExistingGrants = default!;
         /// <summary>Token and session lifetimes for sessions minted from this blueprint. Omitted fields are left unchanged.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -122,14 +139,16 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
+                { "allowed_auth_methods", n => { AllowedAuthMethods = n.GetCollectionOfEnumValues<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestAllowedAuthMethodsItem>()?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "invocable_as", n => { InvocableAs = n.GetObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestInvocableAs>(global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestInvocableAs.CreateFromDiscriminatorValue); } },
                 { "invocable_by", n => { InvocableBy = n.GetObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestInvocableBy>(global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestInvocableBy.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfObjectValues<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "permissions_enforcement", n => { var parsed = n.GetEnumValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestPermissionsEnforcement>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePermissionsEnforcement = default; _explicitNullProperties?.Remove("permissions_enforcement"); AdditionalData["permissions_enforcement"] = unknown; } else { PermissionsEnforcement = parsed; AdditionalData.Remove("permissions_enforcement"); } } },
+                { "revoke_existing_grants", n => { RevokeExistingGrants = n.GetBoolValue(); } },
                 { "session_settings", n => { SessionSettings = n.GetObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestSessionSettings>(global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestSessionSettings.CreateFromDiscriminatorValue); } },
             };
         }
@@ -140,12 +159,14 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfEnumValues<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestAllowedAuthMethodsItem>("allowed_auth_methods", AllowedAuthMethods);
             writer.WriteStringValue("description", Description);
             writer.WriteObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestInvocableAs>("invocable_as", InvocableAs);
             writer.WriteObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestInvocableBy>("invocable_by", InvocableBy);
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>("permissions", Permissions);
             writer.WriteEnumValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestPermissionsEnforcement>("permissions_enforcement", PermissionsEnforcement);
+            writer.WriteBoolValue("revoke_existing_grants", RevokeExistingGrants);
             writer.WriteObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerUpdateRequestSessionSettings>("session_settings", SessionSettings);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

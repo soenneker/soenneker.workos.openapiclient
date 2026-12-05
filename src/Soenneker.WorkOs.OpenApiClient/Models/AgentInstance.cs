@@ -83,7 +83,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         public string OrganizationMembershipId { get => _explicitNullValueOrganizationMembershipId; set { _explicitNullValueOrganizationMembershipId = value; AdditionalData?.Remove("organization_membership_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization_membership_id"); else _explicitNullProperties?.Remove("organization_membership_id"); } }
         private string _explicitNullValueOrganizationMembershipId = default!;
 #endif
-        /// <summary>Whether the instance acts on behalf of a specific user (`delegated`) or as itself (`autonomous`).</summary>
+        /// <summary>Whether the instance acts on behalf of a specific user (`delegated`), as itself (`autonomous`), or for no user through an unclaimed agent registration (`anonymous`).</summary>
         public global::Soenneker.WorkOs.OpenApiClient.Models.AgentInstanceType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.WorkOs.OpenApiClient.Models.AgentInstanceType? _explicitNullValueType = default!;
         /// <summary>Timestamp when the agent instance was last updated.</summary>

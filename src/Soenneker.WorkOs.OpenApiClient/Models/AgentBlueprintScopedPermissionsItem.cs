@@ -25,7 +25,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Instance types whose sessions receive the permission: `delegated`, `autonomous`, or both.</summary>
+        /// <summary>Instance types whose sessions receive the permission: any of `delegated`, `autonomous`, and `anonymous`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintScopedPermissionsItemInstanceTypesItem?>? InstanceTypes { get => _explicitNullValueInstanceTypes; set { _explicitNullValueInstanceTypes = value; AdditionalData?.Remove("instance_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("instance_types"); else _explicitNullProperties?.Remove("instance_types"); } }

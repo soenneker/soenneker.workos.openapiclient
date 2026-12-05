@@ -39,6 +39,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         AuthMethodMismatch,
         #pragma warning restore CS1591
+        [EnumMember(Value = "auth_method_not_allowed")]
+        #pragma warning disable CS1591
+        AuthMethodNotAllowed,
+        #pragma warning restore CS1591
         [EnumMember(Value = "authentication_method_not_allowed")]
         #pragma warning disable CS1591
         AuthenticationMethodNotAllowed,

@@ -18,6 +18,8 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("allowed_auth_methods") is null) { _explicitNullValueAllowedAuthMethods = default!; _explicitNullProperties?.Remove("allowed_auth_methods"); }
+            else if (parseNode.GetChildNode("allowed_auth_methods") is { } nullNodeAllowedAuthMethods && nullNodeAllowedAuthMethods.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowedAuthMethods = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("invocable_as") is null) { _explicitNullValueInvocableAs = default!; _explicitNullProperties?.Remove("invocable_as"); }
@@ -36,6 +38,16 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Authorization methods that may mint grants or sessions for this blueprint, within what the environment allows: `api_key`, `mcp`, `ema`, and `agent_registration`. Defaults to `api_key`, `mcp` and `ema`. An empty list allows none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerCreateRequestAllowedAuthMethodsItem?>? AllowedAuthMethods { get => _explicitNullValueAllowedAuthMethods; set { _explicitNullValueAllowedAuthMethods = value; AdditionalData?.Remove("allowed_auth_methods"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_auth_methods"); else _explicitNullProperties?.Remove("allowed_auth_methods"); } }
+        private List<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerCreateRequestAllowedAuthMethodsItem?>? _explicitNullValueAllowedAuthMethods = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerCreateRequestAllowedAuthMethodsItem?> AllowedAuthMethods { get => _explicitNullValueAllowedAuthMethods; set { _explicitNullValueAllowedAuthMethods = value; AdditionalData?.Remove("allowed_auth_methods"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_auth_methods"); else _explicitNullProperties?.Remove("allowed_auth_methods"); } }
+        private List<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerCreateRequestAllowedAuthMethodsItem?> _explicitNullValueAllowedAuthMethods = default!;
+#endif
         /// <summary>Human-readable description of the agent blueprint.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -122,8 +134,9 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
+                { "allowed_auth_methods", n => { AllowedAuthMethods = n.GetCollectionOfEnumValues<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerCreateRequestAllowedAuthMethodsItem>()?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "invocable_as", n => { InvocableAs = n.GetObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerCreateRequestInvocableAs>(global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerCreateRequestInvocableAs.CreateFromDiscriminatorValue); } },
                 { "invocable_by", n => { InvocableBy = n.GetObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerCreateRequestInvocableBy>(global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerCreateRequestInvocableBy.CreateFromDiscriminatorValue); } },
@@ -140,6 +153,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfEnumValues<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerCreateRequestAllowedAuthMethodsItem>("allowed_auth_methods", AllowedAuthMethods);
             writer.WriteStringValue("description", Description);
             writer.WriteObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerCreateRequestInvocableAs>("invocable_as", InvocableAs);
             writer.WriteObjectValue<global::Soenneker.WorkOs.OpenApiClient.Models.AgentBlueprintsControllerCreateRequestInvocableBy>("invocable_by", InvocableBy);
