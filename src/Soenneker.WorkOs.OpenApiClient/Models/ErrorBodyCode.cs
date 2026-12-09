@@ -331,6 +331,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         IncompleteSamlOptions,
         #pragma warning restore CS1591
+        [EnumMember(Value = "insufficient_scope")]
+        #pragma warning disable CS1591
+        InsufficientScope,
+        #pragma warning restore CS1591
         [EnumMember(Value = "invalid_agent_access_token")]
         #pragma warning disable CS1591
         InvalidAgentAccessToken,

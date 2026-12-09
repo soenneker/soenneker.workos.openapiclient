@@ -73,7 +73,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         /// <summary>Distinguishes the Webhook Endpoint object.</summary>
         public global::Soenneker.WorkOs.OpenApiClient.Models.WebhookEndpointObject? Object { get => _explicitNullValueObject; set { _explicitNullValueObject = value; AdditionalData?.Remove("object"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("object"); else _explicitNullProperties?.Remove("object"); } }
         private global::Soenneker.WorkOs.OpenApiClient.Models.WebhookEndpointObject? _explicitNullValueObject = default!;
-        /// <summary>The secret used to sign webhook payloads.</summary>
+        /// <summary>The secret used to sign webhook payloads. A scoped API key receives it only in the response that creates the endpoint.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Secret { get => _explicitNullValueSecret; set { _explicitNullValueSecret = value; AdditionalData?.Remove("secret"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret"); else _explicitNullProperties?.Remove("secret"); } }

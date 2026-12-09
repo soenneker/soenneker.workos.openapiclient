@@ -12315,7 +12315,7 @@
     "/organizations/{id}/data_integration_configurations": {
       "get": {
         "tags": [
-          "pipes.provider"
+          "pipes"
         ],
         "summary": "List providers for an organization",
         "description": "Returns a list of all providers available to the specified organization, along with any configured custom OAuth scopes, enabled state, and organization-managed credentials where applicable.",
@@ -12380,7 +12380,7 @@
     "/organizations/{id}/data_integration_configurations/{slug}": {
       "put": {
         "tags": [
-          "pipes.provider"
+          "pipes"
         ],
         "summary": "Configure a provider for an organization",
         "description": "Creates or updates an organization\u0027s provider configuration. Use this endpoint to enable or disable a provider, set custom OAuth scopes, or supply organization-managed OAuth credentials.",
@@ -23509,6 +23509,16 @@
               }
             }
           },
+          "403": {
+            "description": "The API key cannot read one of the event types in \u0060events\u0060.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsufficientScopeErrorBodyWithRequiredScope"
+                }
+              }
+            }
+          },
           "409": {
             "description": "A Webhook Endpoint with the same endpoint URL already exists.",
             "content": {
@@ -23622,6 +23632,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/WebhookEndpointJson"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The API key cannot read one of the event types in \u0060events\u0060.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsufficientScopeErrorBodyWithRequiredScope"
                 }
               }
             }
@@ -26826,6 +26846,7 @@
           "id_token_signature_algorithm_not_supported",
           "idp_metadata_fetch_failed",
           "incomplete_saml_options",
+          "insufficient_scope",
           "invalid_agent_access_token",
           "invalid_certificate",
           "invalid_claim",
@@ -27268,6 +27289,10 @@
             {
               "value": "incomplete_saml_options",
               "name": "IncompleteSamlOptions"
+            },
+            {
+              "value": "insufficient_scope",
+              "name": "InsufficientScope"
             },
             {
               "value": "invalid_agent_access_token",
@@ -28008,6 +28033,28 @@
             "type": "string",
             "description": "The ID of the Radar detection that blocked the request. Only set when Radar blocked it.",
             "example": "detection_01HZBC6N1EB1ZY7KG32X"
+          }
+        }
+      },
+      "InsufficientScopeErrorBodyWithRequiredScope": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/InsufficientScopeCode"
+          },
+          "message": {
+            "type": "string",
+            "description": "A human-readable description of the error.",
+            "example": "Request could not be processed."
+          },
+          "required_scope": {
+            "type": "string",
+            "description": "The scope the API key needs for this request. Absent when no scope would allow it.",
+            "example": "users:read"
           }
         }
       },
@@ -35600,7 +35647,6 @@
           "object",
           "id",
           "endpoint_url",
-          "secret",
           "status",
           "events",
           "created_at",
@@ -35623,7 +35669,7 @@
           },
           "secret": {
             "type": "string",
-            "description": "The secret used to sign webhook payloads.",
+            "description": "The secret used to sign webhook payloads. A scoped API key receives it only in the response that creates the endpoint.",
             "example": "whsec_0FWAiVGkEfGBqqsJH4aNAGBJ4"
           },
           "status": {
@@ -47070,6 +47116,14 @@
             ],
             "description": "The issuer the presented token claims. It is verified only when \u0060signature_verified\u0060 is \u0060true\u0060, and is \u0060null\u0060 when the token could not be read.",
             "example": "https://example.okta.com"
+          },
+          "unverified_email": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The email address the presented token names. WorkOS has not verified it, and it is \u0060null\u0060 when the token could not be read or names no email address.",
+            "example": "user@example.com"
           },
           "unverified_email_domain": {
             "type": [
@@ -65603,6 +65657,25 @@
             {
               "value": "policy_denied",
               "name": "PolicyDenied"
+            }
+          ]
+        }
+      },
+      "InsufficientScopeCode": {
+        "enum": [
+          "insufficient_scope"
+        ],
+        "type": "string",
+        "description": "The error code identifying the type of error.",
+        "example": "insufficient_scope",
+        "x-client-original-const": "insufficient_scope",
+        "x-ms-enum": {
+          "name": "InsufficientScopeCode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "insufficient_scope",
+              "name": "InsufficientScope"
             }
           ]
         }
@@ -90750,13 +90823,6 @@
       "description": "Data integration endpoints.",
       "externalDocs": {
         "url": "https://workos.com/docs/reference/pipes"
-      }
-    },
-    {
-      "name": "pipes.provider",
-      "description": "Manage organization-scoped provider configurations.",
-      "externalDocs": {
-        "url": "https://workos.com/docs/reference/pipes/provider"
       }
     },
     {
