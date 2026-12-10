@@ -12,6 +12,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         InvalidUrl,
         #pragma warning restore CS1591
+        [EnumMember(Value = "deprecated_events")]
+        #pragma warning disable CS1591
+        DeprecatedEvents,
+        #pragma warning restore CS1591
         [EnumMember(Value = "invalid_request_parameters")]
         #pragma warning disable CS1591
         InvalidRequestParameters,

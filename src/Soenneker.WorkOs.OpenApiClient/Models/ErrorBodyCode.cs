@@ -151,6 +151,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         DefaultRedirectUriRequired,
         #pragma warning restore CS1591
+        [EnumMember(Value = "deprecated_events")]
+        #pragma warning disable CS1591
+        DeprecatedEvents,
+        #pragma warning restore CS1591
         [EnumMember(Value = "directory_sync_disabled")]
         #pragma warning disable CS1591
         DirectorySyncDisabled,

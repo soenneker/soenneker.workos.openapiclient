@@ -16,7 +16,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Sso.Jwks
     public partial class JwksRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.WorkOs.OpenApiClient.sso.jwks.item collection</summary>
-        /// <param name="position">Identifies the application making the request to the WorkOS server. You can obtain your client ID from the [API Keys](https://dashboard.workos.com/api-keys) page in the dashboard.</param>
+        /// <param name="position">Identifies the application making the request to the WorkOS server. You can find your client ID on the [Applications](https://dashboard.workos.com/applications) page in the dashboard.</param>
         /// <returns>A <see cref="global::Soenneker.WorkOs.OpenApiClient.Sso.Jwks.Item.WithClientItemRequestBuilder"/></returns>
         public global::Soenneker.WorkOs.OpenApiClient.Sso.Jwks.Item.WithClientItemRequestBuilder this[string position]
         {

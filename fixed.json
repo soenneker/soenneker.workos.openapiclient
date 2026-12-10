@@ -16702,7 +16702,7 @@
           {
             "name": "clientId",
             "in": "path",
-            "description": "Identifies the application making the request to the WorkOS server. You can obtain your client ID from the [API Keys](https://dashboard.workos.com/api-keys) page in the dashboard.",
+            "description": "Identifies the application making the request to the WorkOS server. You can find your client ID on the [Applications](https://dashboard.workos.com/applications) page in the dashboard.",
             "required": true,
             "schema": {
               "type": "string",
@@ -26801,6 +26801,7 @@
           "connection_type_or_options_required",
           "daily_quota_exceeded",
           "default_redirect_uri_required",
+          "deprecated_events",
           "directory_sync_disabled",
           "directory_sync_in_progress",
           "directory_sync_rate_limited",
@@ -27109,6 +27110,10 @@
             {
               "value": "default_redirect_uri_required",
               "name": "DefaultRedirectUriRequired"
+            },
+            {
+              "value": "deprecated_events",
+              "name": "DeprecatedEvents"
             },
             {
               "value": "directory_sync_disabled",
@@ -89077,6 +89082,7 @@
             "type": "string",
             "enum": [
               "invalid_url",
+              "deprecated_events",
               "invalid_request_parameters"
             ],
             "x-ms-enum": {
@@ -89086,6 +89092,10 @@
                 {
                   "value": "invalid_url",
                   "name": "InvalidUrl"
+                },
+                {
+                  "value": "deprecated_events",
+                  "name": "DeprecatedEvents"
                 },
                 {
                   "value": "invalid_request_parameters",
@@ -89122,6 +89132,7 @@
             "type": "string",
             "enum": [
               "invalid_url",
+              "deprecated_events",
               "invalid_request_parameters"
             ],
             "x-ms-enum": {
@@ -89131,6 +89142,10 @@
                 {
                   "value": "invalid_url",
                   "name": "InvalidUrl"
+                },
+                {
+                  "value": "deprecated_events",
+                  "name": "DeprecatedEvents"
                 },
                 {
                   "value": "invalid_request_parameters",
@@ -92983,6 +92998,23 @@
         }
       }
     },
+    "DeprecatedEventsErrorBody": {
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/DeprecatedEventsCode"
+        },
+        "message": {
+          "type": "string",
+          "description": "A human-readable description of the error.",
+          "example": "Request could not be processed."
+        }
+      }
+    },
     "VaultKeyMetadataResponse": {
       "title": "VaultKeyMetadataResponse",
       "type": "object",
@@ -95750,6 +95782,9 @@
           "$ref": "#/components/schemas/InvalidUrlErrorBody"
         },
         {
+          "$ref": "#/components/schemas/DeprecatedEventsErrorBody"
+        },
+        {
           "$ref": "#/components/schemas/InvalidRequestParametersErrorBodyWithErrors"
         }
       ],
@@ -95757,6 +95792,7 @@
         "propertyName": "code",
         "mapping": {
           "invalid_url": "#/components/schemas/InvalidUrlErrorBody",
+          "deprecated_events": "#/components/schemas/DeprecatedEventsErrorBody",
           "invalid_request_parameters": "#/components/schemas/InvalidRequestParametersErrorBodyWithErrors"
         }
       }
@@ -95767,6 +95803,9 @@
           "$ref": "#/components/schemas/InvalidUrlErrorBody"
         },
         {
+          "$ref": "#/components/schemas/DeprecatedEventsErrorBody"
+        },
+        {
           "$ref": "#/components/schemas/InvalidRequestParametersErrorBodyWithErrors"
         }
       ],
@@ -95774,6 +95813,7 @@
         "propertyName": "code",
         "mapping": {
           "invalid_url": "#/components/schemas/InvalidUrlErrorBody",
+          "deprecated_events": "#/components/schemas/DeprecatedEventsErrorBody",
           "invalid_request_parameters": "#/components/schemas/InvalidRequestParametersErrorBodyWithErrors"
         }
       }
@@ -98444,6 +98484,25 @@
           {
             "value": "invalid_url",
             "name": "InvalidUrl"
+          }
+        ]
+      }
+    },
+    "DeprecatedEventsCode": {
+      "enum": [
+        "deprecated_events"
+      ],
+      "type": "string",
+      "description": "The error code identifying the type of error.",
+      "example": "deprecated_events",
+      "x-client-original-const": "deprecated_events",
+      "x-ms-enum": {
+        "name": "DeprecatedEventsCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "deprecated_events",
+            "name": "DeprecatedEvents"
           }
         ]
       }
