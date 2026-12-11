@@ -8427,7 +8427,7 @@
             "description": "Unauthorized"
           },
           "404": {
-            "description": "Organization-owned data integrations are not available for this environment.",
+            "description": "The specified organization was not found.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13511,8 +13511,7 @@
               }
             }
           }
-        },
-        "x-feature-flag": "pipes-org-integrations"
+        }
       },
       "delete": {
         "tags": [
@@ -13609,8 +13608,7 @@
               }
             }
           }
-        },
-        "x-feature-flag": "pipes-org-integrations"
+        }
       },
       "post": {
         "tags": [
@@ -13777,8 +13775,7 @@
             },
             "x-client-success-response-status": "201"
           }
-        },
-        "x-feature-flag": "pipes-org-integrations"
+        }
       },
       "put": {
         "tags": [
@@ -13931,8 +13928,7 @@
               }
             }
           }
-        },
-        "x-feature-flag": "pipes-org-integrations"
+        }
       }
     },
     "/organizations/{id}/data_providers": {
@@ -14069,8 +14065,7 @@
               }
             }
           }
-        },
-        "x-feature-flag": "pipes-org-integrations"
+        }
       }
     },
     "/organizations/{id}/issuer_trusts": {
