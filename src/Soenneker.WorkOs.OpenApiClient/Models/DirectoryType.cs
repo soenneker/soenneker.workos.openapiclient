@@ -7,6 +7,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum DirectoryType
     {
+        [EnumMember(Value = "authentik scim v2.0")]
+        #pragma warning disable CS1591
+        AuthentikScimV20,
+        #pragma warning restore CS1591
         [EnumMember(Value = "azure scim v2.0")]
         #pragma warning disable CS1591
         AzureScimV20,

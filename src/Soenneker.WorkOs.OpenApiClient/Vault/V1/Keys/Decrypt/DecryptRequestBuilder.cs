@@ -34,7 +34,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Vault.V1.Keys.Decrypt
         {
         }
         /// <summary>
-        /// Decrypt a previously encrypted data key from WorkOS Vault.
+        /// Decrypt a previously encrypted data key from WorkOS Vault. If the data key was wrapped by a WorkOS-managed key, use an API key from the environment that created it. If it was wrapped by a customer-managed key, the calling environment must have the same key configured. A `400` response has an `error` of `No valid key in metadata` or `Invalid request parameters`. See [decrypt errors and troubleshooting](/vault/environments#troubleshoot-decryption).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.WorkOs.OpenApiClient.Models.DecryptResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -61,7 +61,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Vault.V1.Keys.Decrypt
             return await RequestAdapter.SendAsync<global::Soenneker.WorkOs.OpenApiClient.Models.DecryptResponse>(requestInfo, global::Soenneker.WorkOs.OpenApiClient.Models.DecryptResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Decrypt a previously encrypted data key from WorkOS Vault.
+        /// Decrypt a previously encrypted data key from WorkOS Vault. If the data key was wrapped by a WorkOS-managed key, use an API key from the environment that created it. If it was wrapped by a customer-managed key, the calling environment must have the same key configured. A `400` response has an `error` of `No valid key in metadata` or `Invalid request parameters`. See [decrypt errors and troubleshooting](/vault/environments#troubleshoot-decryption).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

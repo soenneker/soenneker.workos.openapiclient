@@ -34,7 +34,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Vault.V1.Keys.DataKey
         {
         }
         /// <summary>
-        /// Generate an isolated encryption key for local encryption operations.
+        /// Generate a data key for local encryption based on the provided key context. Store the encrypted data key in your application; you can&apos;t retrieve it after generation. If the data key is wrapped by a WorkOS-managed key, only an API key from the environment that created it can decrypt the returned `encrypted_keys` value. See [Working across environments](/vault/environments) for the customer-managed key exception.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.WorkOs.OpenApiClient.Models.CreateDataKeyResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -63,7 +63,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Vault.V1.Keys.DataKey
             return await RequestAdapter.SendAsync<global::Soenneker.WorkOs.OpenApiClient.Models.CreateDataKeyResponse>(requestInfo, global::Soenneker.WorkOs.OpenApiClient.Models.CreateDataKeyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Generate an isolated encryption key for local encryption operations.
+        /// Generate a data key for local encryption based on the provided key context. Store the encrypted data key in your application; you can&apos;t retrieve it after generation. If the data key is wrapped by a WorkOS-managed key, only an API key from the environment that created it can decrypt the returned `encrypted_keys` value. See [Working across environments](/vault/environments) for the customer-managed key exception.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

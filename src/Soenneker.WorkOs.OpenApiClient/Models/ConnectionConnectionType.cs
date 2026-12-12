@@ -87,6 +87,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         GoogleOAuth,
         #pragma warning restore CS1591
+        [EnumMember(Value = "AuthentikOIDC")]
+        #pragma warning disable CS1591
+        AuthentikOidc,
+        #pragma warning restore CS1591
         [EnumMember(Value = "GoogleOIDC")]
         #pragma warning disable CS1591
         GoogleOidc,
@@ -102,6 +106,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         [EnumMember(Value = "JumpCloudSAML")]
         #pragma warning disable CS1591
         JumpCloudSaml,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "AuthentikSAML")]
+        #pragma warning disable CS1591
+        AuthentikSaml,
         #pragma warning restore CS1591
         [EnumMember(Value = "KeycloakSAML")]
         #pragma warning disable CS1591

@@ -34,7 +34,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Vault.V1.Keys.Rekey
         {
         }
         /// <summary>
-        /// Decrypt an existing data key and re-encrypt it under a new key context.
+        /// Re-encrypt an existing data key under a new key context without re-encrypting the underlying data. Rekey operates within the calling WorkOS environment; it can&apos;t transfer a data key between environments. If the encrypted data key has multiple key entries, Vault uses the first entry it can decrypt. If none can be decrypted, Vault returns `400` with `{&quot;error&quot;: &quot;No valid key in metadata&quot;}`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.WorkOs.OpenApiClient.Models.CreateDataKeyResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -63,7 +63,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Vault.V1.Keys.Rekey
             return await RequestAdapter.SendAsync<global::Soenneker.WorkOs.OpenApiClient.Models.CreateDataKeyResponse>(requestInfo, global::Soenneker.WorkOs.OpenApiClient.Models.CreateDataKeyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Decrypt an existing data key and re-encrypt it under a new key context.
+        /// Re-encrypt an existing data key under a new key context without re-encrypting the underlying data. Rekey operates within the calling WorkOS environment; it can&apos;t transfer a data key between environments. If the encrypted data key has multiple key entries, Vault uses the first entry it can decrypt. If none can be decrypted, Vault returns `400` with `{&quot;error&quot;: &quot;No valid key in metadata&quot;}`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
