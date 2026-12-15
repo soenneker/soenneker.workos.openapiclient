@@ -34,7 +34,7 @@ namespace Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Authorized_a
         {
         }
         /// <summary>
-        /// Delete an existing Authorized Connect Application.
+        /// Revoke an authorized Connect application for a user. Passing an authorized application ID (`authorized_connect_app_...`) revokes that authorization (along with any sibling authorizations sharing consent through the same OAuth resource template); passing an application ID or client ID revokes all authorizations for the user and application.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -58,7 +58,7 @@ namespace Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Authorized_a
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete an existing Authorized Connect Application.
+        /// Revoke an authorized Connect application for a user. Passing an authorized application ID (`authorized_connect_app_...`) revokes that authorization (along with any sibling authorizations sharing consent through the same OAuth resource template); passing an application ID or client ID revokes all authorizations for the user and application.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

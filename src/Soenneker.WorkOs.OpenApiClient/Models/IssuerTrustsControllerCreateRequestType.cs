@@ -3,13 +3,17 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.WorkOs.OpenApiClient.Models
 {
-    /// <summary>The type of issuer, which identifies who operates it.</summary>
+    /// <summary>The type of issuer, which identifies who operates it. `openai` is accepted only when OpenAI-issued auth is enabled for your team.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum IssuerTrustsControllerCreateRequestType
     {
         [EnumMember(Value = "claude")]
         #pragma warning disable CS1591
         Claude,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "openai")]
+        #pragma warning disable CS1591
+        Openai,
         #pragma warning restore CS1591
     }
 }

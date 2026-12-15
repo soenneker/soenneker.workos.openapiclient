@@ -19,7 +19,7 @@ namespace Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Authorized_a
     public partial class Authorized_applicationsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.WorkOs.OpenApiClient.user_management.users.item.authorized_applications.item collection</summary>
-        /// <param name="position">The ID or client ID of the application.</param>
+        /// <param name="position">The ID of the authorized application, or the ID or client ID of the application.</param>
         /// <returns>A <see cref="global::Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Authorized_applications.Item.WithApplicationItemRequestBuilder"/></returns>
         public global::Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Authorized_applications.Item.WithApplicationItemRequestBuilder this[string position]
         {

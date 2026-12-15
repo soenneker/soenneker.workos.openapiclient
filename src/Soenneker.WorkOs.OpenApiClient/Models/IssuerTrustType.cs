@@ -5,11 +5,15 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
 {
     /// <summary>The type of issuer, which identifies who operates it.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum ClaudeType
+    public enum IssuerTrustType
     {
         [EnumMember(Value = "claude")]
         #pragma warning disable CS1591
         Claude,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "openai")]
+        #pragma warning disable CS1591
+        Openai,
         #pragma warning restore CS1591
     }
 }

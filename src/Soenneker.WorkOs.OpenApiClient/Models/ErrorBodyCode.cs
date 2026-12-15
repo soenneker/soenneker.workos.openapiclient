@@ -527,6 +527,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         NotClaudeIssuer,
         #pragma warning restore CS1591
+        [EnumMember(Value = "not_openai_issuer")]
+        #pragma warning disable CS1591
+        NotOpenaiIssuer,
+        #pragma warning restore CS1591
         [EnumMember(Value = "oidc_options_required")]
         #pragma warning disable CS1591
         OidcOptionsRequired,

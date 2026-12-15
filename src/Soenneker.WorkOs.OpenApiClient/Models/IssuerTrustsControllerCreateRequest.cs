@@ -33,7 +33,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         public string Issuer { get => _explicitNullValueIssuer; set { _explicitNullValueIssuer = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issuer"); else _explicitNullProperties?.Remove("issuer"); } }
         private string _explicitNullValueIssuer = default!;
 #endif
-        /// <summary>The type of issuer, which identifies who operates it.</summary>
+        /// <summary>The type of issuer, which identifies who operates it. `openai` is accepted only when OpenAI-issued auth is enabled for your team.</summary>
         public global::Soenneker.WorkOs.OpenApiClient.Models.IssuerTrustsControllerCreateRequestType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.WorkOs.OpenApiClient.Models.IssuerTrustsControllerCreateRequestType? _explicitNullValueType = default!;
         /// <summary>

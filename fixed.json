@@ -21326,13 +21326,13 @@
           "user-management.users.authorized-applications"
         ],
         "summary": "Delete an authorized application",
-        "description": "Delete an existing Authorized Connect Application.",
+        "description": "Revoke an authorized Connect application for a user. Passing an authorized application ID (\u0060authorized_connect_app_...\u0060) revokes that authorization (along with any sibling authorizations sharing consent through the same OAuth resource template); passing an application ID or client ID revokes all authorizations for the user and application.",
         "operationId": "AuthorizedApplicationsControllerDelete",
         "parameters": [
           {
             "name": "applicationId",
             "in": "path",
-            "description": "The ID or client ID of the application.",
+            "description": "The ID of the authorized application, or the ID or client ID of the application.",
             "required": true,
             "schema": {
               "type": "string",
@@ -26911,6 +26911,7 @@
           "name_already_in_use",
           "no_pending_email_change",
           "not_claude_issuer",
+          "not_openai_issuer",
           "oidc_options_required",
           "one_time_code_expired",
           "one_time_code_previously_used",
@@ -27502,6 +27503,10 @@
             {
               "value": "not_claude_issuer",
               "name": "NotClaudeIssuer"
+            },
+            {
+              "value": "not_openai_issuer",
+              "name": "NotOpenaiIssuer"
             },
             {
               "value": "oidc_options_required",
@@ -31425,7 +31430,7 @@
             "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
           },
           "type": {
-            "$ref": "#/components/schemas/ClaudeType"
+            "$ref": "#/components/schemas/IssuerTrustType"
           },
           "issuer": {
             "type": "string",
@@ -46818,7 +46823,7 @@
           },
           "point": {
             "type": "string",
-            "description": "Where the client was refused: \u0060authorize\u0060 for an authorization request, \u0060authorization_code\u0060 for an authorization code exchange, and \u0060jwt_bearer\u0060 or \u0060claude_id_jag\u0060 for a token exchange.",
+            "description": "Where the client was refused: \u0060authorize\u0060 for an authorization request, \u0060authorization_code\u0060 for an authorization code exchange, and \u0060jwt_bearer\u0060, \u0060claude_id_jag\u0060 or \u0060openai_id_jag\u0060 for a token exchange. \u0060claude_id_jag\u0060 is the exchange of an ID-JAG from a Claude issuer the organization trusts, and \u0060openai_id_jag\u0060 of one from an OpenAI issuer.",
             "example": "authorize"
           },
           "allowed_clients": {
@@ -67531,21 +67536,25 @@
           ]
         }
       },
-      "ClaudeType": {
+      "IssuerTrustType": {
         "enum": [
-          "claude"
+          "claude",
+          "openai"
         ],
         "type": "string",
         "description": "The type of issuer, which identifies who operates it.",
         "example": "claude",
-        "x-client-original-const": "claude",
         "x-ms-enum": {
-          "name": "ClaudeType",
+          "name": "IssuerTrustType",
           "modelAsString": false,
           "values": [
             {
               "value": "claude",
               "name": "Claude"
+            },
+            {
+              "value": "openai",
+              "name": "Openai"
             }
           ]
         }
@@ -84042,12 +84051,12 @@
       },
       "IssuerTrustsControllerCreateRequestType": {
         "enum": [
-          "claude"
+          "claude",
+          "openai"
         ],
         "type": "string",
-        "description": "The type of issuer, which identifies who operates it.",
+        "description": "The type of issuer, which identifies who operates it. \u0060openai\u0060 is accepted only when OpenAI-issued auth is enabled for your team.",
         "example": "claude",
-        "x-client-original-const": "claude",
         "x-ms-enum": {
           "name": "IssuerTrustsControllerCreateRequestType",
           "modelAsString": false,
@@ -84055,6 +84064,10 @@
             {
               "value": "claude",
               "name": "Claude"
+            },
+            {
+              "value": "openai",
+              "name": "Openai"
             }
           ]
         }
