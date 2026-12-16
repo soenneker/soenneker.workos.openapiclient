@@ -148,6 +148,18 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         AuthenticationReauthenticationSucceeded,
         #pragma warning restore CS1591
+        [EnumMember(Value = "authentication_factor.created")]
+        #pragma warning disable CS1591
+        AuthenticationFactorCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "authentication_factor.deleted")]
+        #pragma warning disable CS1591
+        AuthenticationFactorDeleted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "authentication_factor.verified")]
+        #pragma warning disable CS1591
+        AuthenticationFactorVerified,
+        #pragma warning restore CS1591
         [EnumMember(Value = "api_key.created")]
         #pragma warning disable CS1591
         ApiKeyCreated,
