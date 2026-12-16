@@ -24010,7 +24010,12 @@
             "items": {
               "type": "string"
             },
-            "description": "The OAuth scopes granted to the application."
+            "description": "The OAuth scopes granted to the application.",
+            "example": [
+              "openid",
+              "profile",
+              "email"
+            ]
           },
           "redirect_uris": {
             "type": [
@@ -24020,7 +24025,13 @@
             "items": {
               "$ref": "#/components/schemas/RedirectUriDto"
             },
-            "description": "Updated redirect URIs for the application. OAuth applications only."
+            "description": "Updated redirect URIs for the application. OAuth applications only.",
+            "example": [
+              {
+                "uri": "https://example.com/callback",
+                "default": true
+              }
+            ]
           },
           "cors_origins": {
             "maxItems": 1000,
@@ -24031,7 +24042,10 @@
             "items": {
               "type": "string"
             },
-            "description": "Updated origins allowed to call the OAuth token endpoint for this application from a browser. Replaces the existing list. OAuth applications only."
+            "description": "Updated origins allowed to call the OAuth token endpoint for this application from a browser. Replaces the existing list. OAuth applications only.",
+            "example": [
+              "https://app.example.com"
+            ]
           }
         }
       },
@@ -24211,10 +24225,10 @@
               "type": "string"
             },
             "description": "Deprecated. Use \u0060actor_names\u0060 instead.",
+            "deprecated": true,
             "example": [
               "Jon Smith"
-            ],
-            "deprecated": true
+            ]
           },
           "actor_names": {
             "type": "array",
@@ -25455,10 +25469,10 @@
               "type": "string"
             },
             "description": "The domains associated with the organization. Deprecated in favor of \u0060domain_data\u0060.",
+            "deprecated": true,
             "example": [
               "example.com"
-            ],
-            "deprecated": true
+            ]
           },
           "domain_data": {
             "type": "array",
@@ -25501,10 +25515,10 @@
               "type": "string"
             },
             "description": "The domains associated with the organization. Deprecated in favor of \u0060domain_data\u0060.",
+            "deprecated": true,
             "example": [
               "foo-corp.com"
-            ],
-            "deprecated": true
+            ]
           },
           "domain_data": {
             "type": "array",
@@ -25679,7 +25693,11 @@
             "items": {
               "type": "string"
             },
-            "description": "The OAuth scopes to request for the Data Integration. Defaults to the provider\u0027s configured scopes when omitted."
+            "description": "The OAuth scopes to request for the Data Integration. Defaults to the provider\u0027s configured scopes when omitted.",
+            "example": [
+              "repo",
+              "read:org"
+            ]
           },
           "auth_methods": {
             "type": "array",
@@ -25794,7 +25812,11 @@
             "items": {
               "type": "string"
             },
-            "description": "The OAuth scopes to request for the Data Integration. Pass \u0060null\u0060 to reset to the provider\u0027s configured scopes."
+            "description": "The OAuth scopes to request for the Data Integration. Pass \u0060null\u0060 to reset to the provider\u0027s configured scopes.",
+            "example": [
+              "repo",
+              "read:org"
+            ]
           },
           "credentials": {
             "description": "New OAuth credentials for the Data Integration. When provided, rotates the stored client secret. Mutually exclusive with \u0060api_key\u0060.",
@@ -28624,7 +28646,10 @@
               "type": "string",
               "format": "date-time"
             },
-            "description": "Timestamps of the key\u0027s past rotations."
+            "description": "Timestamps of the key\u0027s past rotations.",
+            "example": [
+              "2025-06-15T10:30:00.000Z"
+            ]
           },
           "scheduled_deletion": {
             "type": [
@@ -28985,11 +29010,11 @@
               "type": "string"
             },
             "description": "Deprecated: use \u0060scoped_permissions\u0060. Slugs of every permission in the ceiling, across all instance types.",
+            "deprecated": true,
             "example": [
               "crm:read",
               "email:send"
-            ],
-            "deprecated": true
+            ]
           },
           "scoped_permissions": {
             "type": "array",
@@ -30949,8 +30974,8 @@
               "string"
             ],
             "description": "The job title of the user.",
-            "example": "Software Engineer",
-            "deprecated": true
+            "deprecated": true,
+            "example": "Software Engineer"
           },
           "username": {
             "type": [
@@ -30958,8 +30983,8 @@
               "string"
             ],
             "description": "The username of the user.",
-            "example": "mdavis",
-            "deprecated": true
+            "deprecated": true,
+            "example": "mdavis"
           },
           "state": {
             "$ref": "#/components/schemas/DirectoryUserState"
@@ -31081,8 +31106,8 @@
               "string"
             ],
             "description": "The job title of the user.",
-            "example": "Software Engineer",
-            "deprecated": true
+            "deprecated": true,
+            "example": "Software Engineer"
           },
           "username": {
             "type": [
@@ -31090,8 +31115,8 @@
               "string"
             ],
             "description": "The username of the user.",
-            "example": "mdavis",
-            "deprecated": true
+            "deprecated": true,
+            "example": "mdavis"
           },
           "state": {
             "$ref": "#/components/schemas/DirectoryUserWithGroupsState"
@@ -33024,8 +33049,8 @@
           "allow_profiles_outside_organization": {
             "type": "boolean",
             "description": "Whether the Organization allows profiles outside of its managed domains.",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           }
         }
       },
@@ -33171,7 +33196,11 @@
             "items": {
               "type": "string"
             },
-            "description": "The OAuth scopes in effect for this organization. Reflects the organization override when one is set, otherwise the provider scopes, or \u0060null\u0060 when none are configured."
+            "description": "The OAuth scopes in effect for this organization. Reflects the organization override when one is set, otherwise the provider scopes, or \u0060null\u0060 when none are configured.",
+            "example": [
+              "repo",
+              "user:email"
+            ]
           },
           "config": {
             "$ref": "#/components/schemas/DataIntegrationConfigurationResponseConfigProperty"
@@ -33227,7 +33256,11 @@
             "items": {
               "type": "string"
             },
-            "description": "The OAuth scopes to request for the organization. Pass \u0060null\u0060 to inherit the provider scopes."
+            "description": "The OAuth scopes to request for the organization. Pass \u0060null\u0060 to inherit the provider scopes.",
+            "example": [
+              "repo",
+              "user:email"
+            ]
           },
           "client_id": {
             "minLength": 1,
@@ -33313,7 +33346,11 @@
             "items": {
               "type": "string"
             },
-            "description": "The OAuth scopes configured for the Data Integration. \u0060null\u0060 when the provider\u0027s configured scopes are used."
+            "description": "The OAuth scopes configured for the Data Integration. \u0060null\u0060 when the provider\u0027s configured scopes are used.",
+            "example": [
+              "repo",
+              "read:org"
+            ]
           },
           "redirect_uri": {
             "type": "string",
@@ -36001,8 +36038,8 @@
           "retention_period_in_days": {
             "type": "integer",
             "description": "The number of days Audit Log events will be retained. Valid values are \u006030\u0060 through \u0060330\u0060 in 30-day increments and \u0060365\u0060 through \u00603650\u0060 in 365-day increments. Deprecated: use \u0060retention_period\u0060 instead. Mutually exclusive with \u0060retention_period\u0060.",
-            "example": 30,
-            "deprecated": true
+            "deprecated": true,
+            "example": 30
           }
         }
       },
@@ -45015,7 +45052,11 @@
             "items": {
               "type": "string"
             },
-            "description": "The OAuth scopes configured for this provider, or \u0060null\u0060 if none are configured."
+            "description": "The OAuth scopes configured for this provider, or \u0060null\u0060 if none are configured.",
+            "example": [
+              "repo",
+              "user:email"
+            ]
           },
           "auth_methods": {
             "type": "array",
@@ -45755,11 +45796,11 @@
               "type": "string"
             },
             "description": "Deprecated: use \u0060scoped_permissions\u0060. Slugs of every permission in the ceiling, across all instance types.",
+            "deprecated": true,
             "example": [
               "crm:read",
               "email:send"
-            ],
-            "deprecated": true
+            ]
           },
           "scoped_permissions": {
             "type": "array",
@@ -45898,11 +45939,11 @@
               "type": "string"
             },
             "description": "Deprecated: use \u0060scoped_permissions\u0060. Slugs of every permission in the ceiling, across all instance types.",
+            "deprecated": true,
             "example": [
               "crm:read",
               "email:send"
-            ],
-            "deprecated": true
+            ]
           },
           "scoped_permissions": {
             "type": "array",
@@ -48825,8 +48866,8 @@
               "string"
             ],
             "description": "The job title of the user.",
-            "example": "Software Engineer",
-            "deprecated": true
+            "deprecated": true,
+            "example": "Software Engineer"
           },
           "username": {
             "type": [
@@ -48834,8 +48875,8 @@
               "string"
             ],
             "description": "The username of the user.",
-            "example": "mdavis",
-            "deprecated": true
+            "deprecated": true,
+            "example": "mdavis"
           },
           "state": {
             "$ref": "#/components/schemas/EventSchemaAllOf2OneOf65DataState"
@@ -58646,8 +58687,8 @@
             "minLength": 1,
             "type": "string",
             "description": "Deprecated: a bare permission slug. An existing permission keeps its instance types; a new one applies to \u0060delegated\u0060 and \u0060autonomous\u0060. Pass an object instead.",
-            "example": "crm:read",
-            "deprecated": true
+            "deprecated": true,
+            "example": "crm:read"
           }
         ]
       },
@@ -58660,8 +58701,8 @@
             "minLength": 1,
             "type": "string",
             "description": "Deprecated: a bare permission slug. An existing permission keeps its instance types; a new one applies to \u0060delegated\u0060 and \u0060autonomous\u0060. Pass an object instead.",
-            "example": "crm:read",
-            "deprecated": true
+            "deprecated": true,
+            "example": "crm:read"
           }
         ]
       },
@@ -58867,36 +58908,42 @@
         "additionalProperties": {
           "type": "string"
         },
-        "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections."
+        "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections.",
+        "example": {}
       },
       "CreateOrganizationConnectedAccountDtoMetadataProperty": {
         "type": "object",
-        "description": "Provider token-response metadata to preserve during import, such as Salesforce instance_url. Only allowlisted, non-sensitive scalar fields from this provider are accepted, including nested fields. Provider refresh responses can update these values. Not accepted on update."
+        "description": "Provider token-response metadata to preserve during import, such as Salesforce instance_url. Only allowlisted, non-sensitive scalar fields from this provider are accepted, including nested fields. Provider refresh responses can update these values. Not accepted on update.",
+        "example": {}
       },
       "OrganizationConnectedAccountDtoConfigProperty": {
         "type": "object",
         "additionalProperties": {
           "type": "string"
         },
-        "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections."
+        "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections.",
+        "example": {}
       },
       "CreateConnectedAccountDtoConfigProperty": {
         "type": "object",
         "additionalProperties": {
           "type": "string"
         },
-        "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections."
+        "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections.",
+        "example": {}
       },
       "CreateConnectedAccountDtoMetadataProperty": {
         "type": "object",
-        "description": "Provider token-response metadata to preserve during import, such as Salesforce instance_url. Only allowlisted, non-sensitive scalar fields from this provider are accepted, including nested fields. Provider refresh responses can update these values. Not accepted on update."
+        "description": "Provider token-response metadata to preserve during import, such as Salesforce instance_url. Only allowlisted, non-sensitive scalar fields from this provider are accepted, including nested fields. Provider refresh responses can update these values. Not accepted on update.",
+        "example": {}
       },
       "ConnectedAccountDtoConfigProperty": {
         "type": "object",
         "additionalProperties": {
           "type": "string"
         },
-        "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections."
+        "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections.",
+        "example": {}
       },
       "CreateUserlandUserDtoMetadata": {
         "propertyNames": {
@@ -61047,8 +61094,8 @@
         ],
         "type": "string",
         "description": "Set to \u0060add\u0060 to create another connected account. Omit this field for permanent compatibility behavior.",
-        "example": "add",
         "x-client-original-const": "add",
+        "example": "add",
         "x-ms-enum": {
           "name": "AddConnectionIntent",
           "modelAsString": false,
@@ -61112,8 +61159,8 @@
         ],
         "type": "string",
         "description": "Set to \u0060add\u0060 to create another connected account. Omit this field for permanent compatibility behavior.",
-        "example": "add",
         "x-client-original-const": "add",
+        "example": "add",
         "x-ms-enum": {
           "name": "CreateConnectedAccountDtoConnectionIntent",
           "modelAsString": false,
@@ -61202,8 +61249,8 @@
         ],
         "type": "string",
         "description": "The type of the factor to enroll.",
-        "example": "totp",
         "x-client-original-const": "totp",
+        "example": "totp",
         "x-ms-enum": {
           "name": "TotpType",
           "modelAsString": false,
@@ -65363,8 +65410,8 @@
         ],
         "type": "string",
         "description": "The type of the subject token. Required when \u0060grant_type\u0060 is \u0060urn:ietf:params:oauth:grant-type:token-exchange\u0060. Must be sent in the request body.",
-        "example": "urn:ietf:params:oauth:token-type:id_token",
         "x-client-original-const": "urn:ietf:params:oauth:token-type:id_token",
+        "example": "urn:ietf:params:oauth:token-type:id_token",
         "x-ms-enum": {
           "name": "UrnColonIetfColonParamsColonOAuthColonTokenTypeColonIdTokenSubjectTokenType",
           "modelAsString": false,
@@ -65382,8 +65429,8 @@
         ],
         "type": "string",
         "description": "The error code identifying the type of error.",
-        "example": "too_many_failed_verification_attempts",
         "x-client-original-const": "too_many_failed_verification_attempts",
+        "example": "too_many_failed_verification_attempts",
         "x-ms-enum": {
           "name": "TooManyFailedVerificationAttemptsCode",
           "modelAsString": false,
@@ -65560,8 +65607,8 @@
         ],
         "type": "string",
         "description": "Error code indicating the endpoint does not match the installation auth method.",
-        "example": "auth_method_mismatch",
         "x-client-original-const": "auth_method_mismatch",
+        "example": "auth_method_mismatch",
         "x-ms-enum": {
           "name": "AuthMethodMismatchCode",
           "modelAsString": false,
@@ -65579,8 +65626,8 @@
         ],
         "type": "string",
         "description": "Indicates that several connected accounts match and the request must name one.",
-        "example": "account_selection_required",
         "x-client-original-const": "account_selection_required",
+        "example": "account_selection_required",
         "x-ms-enum": {
           "name": "AccountSelectionRequiredCode",
           "modelAsString": false,
@@ -65644,8 +65691,8 @@
         ],
         "type": "string",
         "description": "The error code identifying the type of error.",
-        "example": "policy_denied",
         "x-client-original-const": "policy_denied",
+        "example": "policy_denied",
         "x-ms-enum": {
           "name": "PolicyDeniedCode",
           "modelAsString": false,
@@ -65663,8 +65710,8 @@
         ],
         "type": "string",
         "description": "The error code identifying the type of error.",
-        "example": "insufficient_scope",
         "x-client-original-const": "insufficient_scope",
+        "example": "insufficient_scope",
         "x-ms-enum": {
           "name": "InsufficientScopeCode",
           "modelAsString": false,
@@ -65689,8 +65736,8 @@
         ],
         "type": "string",
         "description": "The error code identifying the type of error.",
-        "example": "role_assignment_update_overlap",
         "x-client-original-const": "role_assignment_update_overlap",
+        "example": "role_assignment_update_overlap",
         "x-ms-enum": {
           "name": "RoleAssignmentUpdateOverlapCode",
           "modelAsString": false,
@@ -65708,8 +65755,8 @@
         ],
         "type": "string",
         "description": "The error code identifying the type of error.",
-        "example": "connected_account_limit_reached",
         "x-client-original-const": "connected_account_limit_reached",
+        "example": "connected_account_limit_reached",
         "x-ms-enum": {
           "name": "ConnectedAccountLimitReachedCode",
           "modelAsString": false,
@@ -65727,8 +65774,8 @@
         ],
         "type": "string",
         "description": "The error code identifying the type of error.",
-        "example": "entity_not_found",
         "x-client-original-const": "entity_not_found",
+        "example": "entity_not_found",
         "x-ms-enum": {
           "name": "EntityNotFoundErrorBodyCode",
           "modelAsString": false,
@@ -65746,8 +65793,8 @@
         ],
         "type": "string",
         "description": "The error code identifying the type of error.",
-        "example": "invalid_request_parameters",
         "x-client-original-const": "invalid_request_parameters",
+        "example": "invalid_request_parameters",
         "x-ms-enum": {
           "name": "InvalidRequestParametersCode",
           "modelAsString": false,
@@ -65765,8 +65812,8 @@
         ],
         "type": "string",
         "description": "The error code identifying the type of error.",
-        "example": "email_domain_not_deliverable",
         "x-client-original-const": "email_domain_not_deliverable",
+        "example": "email_domain_not_deliverable",
         "x-ms-enum": {
           "name": "EmailDomainNotDeliverableCode",
           "modelAsString": false,
@@ -65784,8 +65831,8 @@
         ],
         "type": "string",
         "description": "The OAuth error code.",
-        "example": "too_many_requests",
         "x-client-original-const": "too_many_requests",
+        "example": "too_many_requests",
         "x-ms-enum": {
           "name": "TooManyRequestsError",
           "modelAsString": false,
@@ -66130,8 +66177,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the connect application object.",
-        "example": "connect_application",
         "x-client-original-const": "connect_application",
+        "example": "connect_application",
         "x-ms-enum": {
           "name": "ConnectApplicationObject",
           "modelAsString": false,
@@ -66221,8 +66268,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the Audit Log Export object.",
-        "example": "audit_log_export",
         "x-client-original-const": "audit_log_export",
+        "example": "audit_log_export",
         "x-ms-enum": {
           "name": "AuditLogExportObject",
           "modelAsString": false,
@@ -66273,8 +66320,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the Audit Log Schema object.",
-        "example": "audit_log_schema",
         "x-client-original-const": "audit_log_schema",
+        "example": "audit_log_schema",
         "x-ms-enum": {
           "name": "AuditLogSchemaObject",
           "modelAsString": false,
@@ -66292,8 +66339,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the Audit Log Action object.",
-        "example": "audit_log_action",
         "x-client-original-const": "audit_log_action",
+        "example": "audit_log_action",
         "x-ms-enum": {
           "name": "AuditLogActionObject",
           "modelAsString": false,
@@ -66575,8 +66622,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the role object.",
-        "example": "role",
         "x-client-original-const": "role",
+        "example": "role",
         "x-ms-enum": {
           "name": "RoleObject",
           "modelAsString": false,
@@ -66602,8 +66649,8 @@
           "list"
         ],
         "type": "string",
-        "example": "list",
         "x-client-original-const": "list",
+        "example": "list",
         "x-ms-enum": {
           "name": "RoleListObject",
           "modelAsString": false,
@@ -66962,8 +67009,8 @@
         ],
         "type": "string",
         "description": "Deprecated. Use \u0060state\u0060 instead.",
-        "example": "linked",
         "deprecated": true,
+        "example": "linked",
         "x-ms-enum": {
           "name": "ConnectionStatus",
           "modelAsString": false,
@@ -67218,8 +67265,8 @@
         ],
         "type": "string",
         "description": "The sync request was queued for asynchronous processing. This does not indicate that the sync has started or completed.",
-        "example": "queued",
         "x-client-original-const": "queued",
+        "example": "queued",
         "x-ms-enum": {
           "name": "QueuedStatus",
           "modelAsString": false,
@@ -67237,8 +67284,8 @@
         ],
         "type": "string",
         "description": "The error code identifying the type of error.",
-        "example": "directory_sync_rate_limited",
         "x-client-original-const": "directory_sync_rate_limited",
+        "example": "directory_sync_rate_limited",
         "x-ms-enum": {
           "name": "DirectorySyncRateLimitedCode",
           "modelAsString": false,
@@ -67420,8 +67467,8 @@
         ],
         "type": "string",
         "description": "The Group object.",
-        "example": "group",
         "x-client-original-const": "group",
+        "example": "group",
         "x-ms-enum": {
           "name": "GroupObject",
           "modelAsString": false,
@@ -67523,8 +67570,8 @@
         ],
         "type": "string",
         "description": "The Issuer Trust object.",
-        "example": "issuer_trust",
         "x-client-original-const": "issuer_trust",
+        "example": "issuer_trust",
         "x-ms-enum": {
           "name": "IssuerTrustObject",
           "modelAsString": false,
@@ -67565,8 +67612,8 @@
         ],
         "type": "string",
         "description": "The connected account object.",
-        "example": "connected_account",
         "x-client-original-const": "connected_account",
+        "example": "connected_account",
         "x-ms-enum": {
           "name": "ConnectedAccountObject",
           "modelAsString": false,
@@ -67690,8 +67737,8 @@
         ],
         "type": "string",
         "description": "The Protected Resource object.",
-        "example": "protected_resource",
         "x-client-original-const": "protected_resource",
+        "example": "protected_resource",
         "x-ms-enum": {
           "name": "ProtectedResourceObject",
           "modelAsString": false,
@@ -68037,8 +68084,8 @@
         ],
         "type": "string",
         "description": "The IT Contact object.",
-        "example": "it_contact",
         "x-client-original-const": "it_contact",
+        "example": "it_contact",
         "x-ms-enum": {
           "name": "ItContactObject",
           "modelAsString": false,
@@ -68202,8 +68249,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the Data Integration object.",
-        "example": "data_integration",
         "x-client-original-const": "data_integration",
+        "example": "data_integration",
         "x-ms-enum": {
           "name": "DataIntegrationObject",
           "modelAsString": false,
@@ -68445,8 +68492,8 @@
         ],
         "type": "string",
         "description": "\u0060finish_required\u0060 when the request included \u0060code_challenge\u0060: the connection will be held until your app finishes it. Omitted otherwise. If you sent \u0060code_challenge\u0060 and this is missing, don\u0027t redirect the user.",
-        "example": "finish_required",
         "x-client-original-const": "finish_required",
+        "example": "finish_required",
         "x-ms-enum": {
           "name": "FinishRequiredCompletion",
           "modelAsString": false,
@@ -68464,8 +68511,8 @@
         ],
         "type": "string",
         "description": "Error code indicating the endpoint does not match the installation auth method.",
-        "example": "auth_method_mismatch",
         "x-client-original-const": "auth_method_mismatch",
+        "example": "auth_method_mismatch",
         "x-ms-enum": {
           "name": "AuthMethodMismatchErrorCode",
           "modelAsString": false,
@@ -68483,8 +68530,8 @@
         ],
         "type": "string",
         "description": "Indicates that several connected accounts match and the request must name one.",
-        "example": "account_selection_required",
         "x-client-original-const": "account_selection_required",
+        "example": "account_selection_required",
         "x-ms-enum": {
           "name": "AccountSelectionRequiredErrorCode",
           "modelAsString": false,
@@ -68556,8 +68603,8 @@
         ],
         "type": "string",
         "description": "The Protected Resource Permission object.",
-        "example": "protected_resource_permission",
         "x-client-original-const": "protected_resource_permission",
+        "example": "protected_resource_permission",
         "x-ms-enum": {
           "name": "ProtectedResourcePermissionObject",
           "modelAsString": false,
@@ -68634,8 +68681,8 @@
         ],
         "type": "string",
         "description": "The type of the Radar challenge.",
-        "example": "email",
         "x-client-original-const": "email",
+        "example": "email",
         "x-ms-enum": {
           "name": "EmailType",
           "modelAsString": false,
@@ -69381,8 +69428,8 @@
           "list"
         ],
         "type": "string",
-        "example": "list",
         "x-client-original-const": "list",
+        "example": "list",
         "x-ms-enum": {
           "name": "SamlIdpSigningCertificateListObject",
           "modelAsString": false,
@@ -69417,8 +69464,8 @@
           "list"
         ],
         "type": "string",
-        "example": "list",
         "x-client-original-const": "list",
+        "example": "list",
         "x-ms-enum": {
           "name": "SamlSpEncryptionCertificateListObject",
           "modelAsString": false,
@@ -69939,8 +69986,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the profile object.",
-        "example": "profile",
         "x-client-original-const": "profile",
+        "example": "profile",
         "x-ms-enum": {
           "name": "ProfileObject",
           "modelAsString": false,
@@ -70441,8 +70488,8 @@
         ],
         "type": "string",
         "description": "The type of the application.",
-        "example": "m2m",
         "x-client-original-const": "m2m",
+        "example": "m2m",
         "x-ms-enum": {
           "name": "ConnectApplicationAllOf2OneOf2ApplicationType",
           "modelAsString": false,
@@ -70496,8 +70543,8 @@
         ],
         "type": "string",
         "description": "The type of \u0060value\u0060. Only \u0060boolean\u0060 is supported today; additional types are reserved for future multivariate Feature Flags.",
-        "example": "boolean",
         "x-client-original-const": "boolean",
+        "example": "boolean",
         "x-ms-enum": {
           "name": "FlagTargetOneOf2ValueType",
           "modelAsString": false,
@@ -75947,11 +75994,11 @@
         ],
         "type": "string",
         "description": "The reason credentials are unavailable. Additional values may be added in the future; handle unknown values gracefully.\n- \u0060\u0022not_installed\u0022\u0060: The user does not have the integration installed.\n- \u0060\u0022needs_reauthorization\u0022\u0060: The user needs to reauthorize the integration.",
-        "example": "not_installed",
         "x-extensible-enum": [
           "not_installed",
           "needs_reauthorization"
         ],
+        "example": "not_installed",
         "x-ms-enum": {
           "name": "DataIntegrationCredentialsResponseOneOf2Error",
           "modelAsString": false,
@@ -76256,8 +76303,8 @@
         ],
         "type": "string",
         "description": "The type of the API Key owner.",
-        "example": "organization",
         "x-client-original-const": "organization",
+        "example": "organization",
         "x-ms-enum": {
           "name": "OrganizationType",
           "modelAsString": false,
@@ -76275,8 +76322,8 @@
         ],
         "type": "string",
         "description": "The type of the API Key owner.",
-        "example": "user",
         "x-client-original-const": "user",
+        "example": "user",
         "x-ms-enum": {
           "name": "UserType",
           "modelAsString": false,
@@ -76685,8 +76732,8 @@
         ],
         "type": "string",
         "description": "The type of the API Key owner.",
-        "example": "organization",
         "x-client-original-const": "organization",
+        "example": "organization",
         "x-ms-enum": {
           "name": "OrganizationApiKeyOwnerType",
           "modelAsString": false,
@@ -76704,8 +76751,8 @@
         ],
         "type": "string",
         "description": "The type of the API Key owner.",
-        "example": "organization",
         "x-client-original-const": "organization",
+        "example": "organization",
         "x-ms-enum": {
           "name": "OrganizationApiKeyWithValueOwnerType",
           "modelAsString": false,
@@ -77030,8 +77077,8 @@
         ],
         "type": "string",
         "description": "The type of the API Key owner.",
-        "example": "user",
         "x-client-original-const": "user",
+        "example": "user",
         "x-ms-enum": {
           "name": "UserApiKeyOwnerType",
           "modelAsString": false,
@@ -77049,8 +77096,8 @@
         ],
         "type": "string",
         "description": "The type of the API Key owner.",
-        "example": "user",
         "x-client-original-const": "user",
+        "example": "user",
         "x-ms-enum": {
           "name": "UserApiKeyWithValueOwnerType",
           "modelAsString": false,
@@ -80851,8 +80898,8 @@
         ],
         "type": "string",
         "description": "The object type.",
-        "example": "connection_failed",
         "x-client-original-const": "connection_failed",
+        "example": "connection_failed",
         "x-ms-enum": {
           "name": "ConnectionFailedObject",
           "modelAsString": false,
@@ -80870,8 +80917,8 @@
         ],
         "type": "string",
         "description": "The object type.",
-        "example": "connection_failed",
         "x-client-original-const": "connection_failed",
+        "example": "connection_failed",
         "x-ms-enum": {
           "name": "EventSchemaAllOf2OneOf113DataObject",
           "modelAsString": false,
@@ -80889,8 +80936,8 @@
         ],
         "type": "string",
         "description": "The object type.",
-        "example": "connection_failed",
         "x-client-original-const": "connection_failed",
+        "example": "connection_failed",
         "x-ms-enum": {
           "name": "EventSchemaAllOf2OneOf117DataObject",
           "modelAsString": false,
@@ -80908,8 +80955,8 @@
         ],
         "type": "string",
         "description": "The type of the Radar challenge.",
-        "example": "email",
         "x-client-original-const": "email",
+        "example": "email",
         "x-ms-enum": {
           "name": "EventSchemaAllOf2OneOf123DataType",
           "modelAsString": false,
@@ -83174,8 +83221,8 @@
         ],
         "type": "string",
         "description": "The operation to perform on the claim attempt. Currently only \u0060link_external_user\u0060 is supported.",
-        "example": "link_external_user",
         "x-client-original-const": "link_external_user",
+        "example": "link_external_user",
         "x-ms-enum": {
           "name": "LinkExternalUserType",
           "modelAsString": false,
@@ -83311,8 +83358,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the role object.",
-        "example": "role",
         "x-client-original-const": "role",
+        "example": "role",
         "x-ms-enum": {
           "name": "AuthorizationOrganizationRolesControllerCreate201ResponseObject",
           "modelAsString": false,
@@ -83339,8 +83386,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the role object.",
-        "example": "role",
         "x-client-original-const": "role",
+        "example": "role",
         "x-ms-enum": {
           "name": "AuthorizationOrganizationRolesControllerGet200ResponseObject",
           "modelAsString": false,
@@ -83367,8 +83414,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the role object.",
-        "example": "role",
         "x-client-original-const": "role",
+        "example": "role",
         "x-ms-enum": {
           "name": "AuthorizationOrganizationRolesControllerUpdate200ResponseObject",
           "modelAsString": false,
@@ -83395,8 +83442,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the role object.",
-        "example": "role",
         "x-client-original-const": "role",
+        "example": "role",
         "x-ms-enum": {
           "name": "AuthorizationOrganizationRolePermissionsControllerSetPermissions200ResponseObject",
           "modelAsString": false,
@@ -83423,8 +83470,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the role object.",
-        "example": "role",
         "x-client-original-const": "role",
+        "example": "role",
         "x-ms-enum": {
           "name": "AuthorizationOrganizationRolePermissionsControllerAddPermission200ResponseObject",
           "modelAsString": false,
@@ -83523,8 +83570,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the role object.",
-        "example": "role",
         "x-client-original-const": "role",
+        "example": "role",
         "x-ms-enum": {
           "name": "AuthorizationRolesControllerCreate201ResponseObject",
           "modelAsString": false,
@@ -83551,8 +83598,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the role object.",
-        "example": "role",
         "x-client-original-const": "role",
+        "example": "role",
         "x-ms-enum": {
           "name": "AuthorizationRolesControllerUpdate200ResponseObject",
           "modelAsString": false,
@@ -83579,8 +83626,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the role object.",
-        "example": "role",
         "x-client-original-const": "role",
+        "example": "role",
         "x-ms-enum": {
           "name": "AuthorizationRolePermissionsControllerSetPermissions200ResponseObject",
           "modelAsString": false,
@@ -83607,8 +83654,8 @@
         ],
         "type": "string",
         "description": "Distinguishes the role object.",
-        "example": "role",
         "x-client-original-const": "role",
+        "example": "role",
         "x-ms-enum": {
           "name": "AuthorizationRolePermissionsControllerAddPermission200ResponseObject",
           "modelAsString": false,
@@ -83658,8 +83705,8 @@
         ],
         "type": "string",
         "description": "Must be \u0060add\u0060: this endpoint only creates another connection. The first connection for an owner shape fills the compatibility slot; later connections are standard.",
-        "example": "add",
         "x-client-original-const": "add",
+        "example": "add",
         "x-ms-enum": {
           "name": "DataIntegrationsControllerCreateApiKeyConnectionRequestConnectionIntent",
           "modelAsString": false,
@@ -83700,8 +83747,8 @@
         ],
         "type": "string",
         "description": "Send \u0060reauthorize\u0060 with \u0060connected_account_id\u0060 to reauthorize one exact connection. Omit it to use the compatibility connection; creating another connection lives on the POST route.",
-        "example": "reauthorize",
         "x-client-original-const": "reauthorize",
+        "example": "reauthorize",
         "x-ms-enum": {
           "name": "ReauthorizeConnectionIntent",
           "modelAsString": false,
@@ -83742,8 +83789,8 @@
         ],
         "type": "string",
         "description": "The method used to derive \u0060code_challenge\u0060. Only \u0060S256\u0060 is supported, and it is the default. Requires \u0060code_challenge\u0060.",
-        "example": "S256",
-        "x-client-original-const": "S256"
+        "x-client-original-const": "S256",
+        "example": "S256"
       },
       "DataIntegrationsControllerGetDataIntegrationAuthorizeUrlRequestConnectionIntent": {
         "enum": [
@@ -83797,8 +83844,8 @@
         ],
         "type": "string",
         "description": "Must be \u0060add\u0060: this endpoint only creates another connection. The first connection for an owner shape fills the compatibility slot; later connections are standard.",
-        "example": "add",
         "x-client-original-const": "add",
+        "example": "add",
         "x-ms-enum": {
           "name": "DataIntegrationsControllerCreateClientCredentialsConnectionRequestConnectionIntent",
           "modelAsString": false,
@@ -83839,8 +83886,8 @@
         ],
         "type": "string",
         "description": "Send \u0060reauthorize\u0060 with \u0060connected_account_id\u0060 to reauthorize one exact connection. Omit it to use the compatibility connection; creating another connection lives on the POST route.",
-        "example": "reauthorize",
         "x-client-original-const": "reauthorize",
+        "example": "reauthorize",
         "x-ms-enum": {
           "name": "DataIntegrationsControllerUpsertClientCredentialsRequestConnectionIntent",
           "modelAsString": false,
@@ -84198,8 +84245,8 @@
         ],
         "type": "string",
         "description": "Set to \u0060\u0022success\u0022\u0060 to mark the challenge as completed.",
-        "example": "success",
         "x-client-original-const": "success",
+        "example": "success",
         "x-ms-enum": {
           "name": "SuccessChallengeStatus",
           "modelAsString": false,
@@ -84217,8 +84264,8 @@
         ],
         "type": "string",
         "description": "Set to \u0060\u0022success\u0022\u0060 to mark the authentication attempt as successful.",
-        "example": "success",
         "x-client-original-const": "success",
+        "example": "success",
         "x-ms-enum": {
           "name": "SuccessAttemptStatus",
           "modelAsString": false,
@@ -85634,8 +85681,8 @@
           "reauthorize"
         ],
         "type": "string",
-        "example": "reauthorize",
         "x-client-original-const": "reauthorize",
+        "example": "reauthorize",
         "x-ms-enum": {
           "name": "DataIntegrationsOrganizationControllerUpdateOrganizationDataInstallationConnectionIntentParameter",
           "modelAsString": false,
@@ -85809,8 +85856,8 @@
           "code"
         ],
         "type": "string",
-        "example": "code",
         "x-client-original-const": "code",
+        "example": "code",
         "x-ms-enum": {
           "name": "CodeResponseType",
           "modelAsString": false,
@@ -85827,8 +85874,8 @@
           "login"
         ],
         "type": "string",
-        "example": "login",
         "x-client-original-const": "login",
+        "example": "login",
         "x-ms-enum": {
           "name": "LoginPrompt",
           "modelAsString": false,
@@ -85867,8 +85914,8 @@
           "S256"
         ],
         "type": "string",
-        "example": "S256",
-        "x-client-original-const": "S256"
+        "x-client-original-const": "S256",
+        "example": "S256"
       },
       "UserlandSsoControllerAuthorizeScreenHintParameter": {
         "enum": [
@@ -85927,8 +85974,8 @@
           "code"
         ],
         "type": "string",
-        "example": "code",
         "x-client-original-const": "code",
+        "example": "code",
         "x-ms-enum": {
           "name": "UserlandSsoControllerAuthorizeResponseTypeParameter",
           "modelAsString": false,
@@ -85971,8 +86018,8 @@
           "reauthorize"
         ],
         "type": "string",
-        "example": "reauthorize",
         "x-client-original-const": "reauthorize",
+        "example": "reauthorize",
         "x-ms-enum": {
           "name": "DataIntegrationsUserManagementControllerUpdateUserDataInstallationConnectionIntentParameter",
           "modelAsString": false,
@@ -87315,8 +87362,8 @@
             "type": "boolean",
             "description": "Whether the application is a first-party application.",
             "default": true,
-            "example": true,
-            "x-client-original-const": true
+            "x-client-original-const": true,
+            "example": true
           },
           "application_type": {
             "$ref": "#/components/schemas/ConnectApplicationAllOf2OneOf1AllOf1ApplicationType"
@@ -87359,15 +87406,15 @@
             "type": "boolean",
             "description": "Whether the application is a first-party application.",
             "default": false,
-            "example": false,
-            "x-client-original-const": false
+            "x-client-original-const": false,
+            "example": false
           },
           "was_dynamically_registered": {
             "type": "boolean",
             "description": "Whether the application was dynamically registered.",
             "default": false,
-            "example": false,
-            "x-client-original-const": false
+            "x-client-original-const": false,
+            "example": false
           },
           "organization_id": {
             "type": "string",
@@ -87417,15 +87464,15 @@
             "type": "boolean",
             "description": "Whether the application is a first-party application.",
             "default": false,
-            "example": false,
-            "x-client-original-const": false
+            "x-client-original-const": false,
+            "example": false
           },
           "was_dynamically_registered": {
             "type": "boolean",
             "description": "Whether the application was dynamically registered.",
             "default": true,
-            "example": true,
-            "x-client-original-const": true
+            "x-client-original-const": true,
+            "example": true
           },
           "application_type": {
             "$ref": "#/components/schemas/ConnectApplicationAllOf2OneOf1AllOf1ApplicationType"
@@ -89948,7 +89995,12 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "The OAuth scopes granted to the application."
+                "description": "The OAuth scopes granted to the application.",
+                "example": [
+                  "openid",
+                  "profile",
+                  "email"
+                ]
               },
               "redirect_uris": {
                 "type": [
@@ -89958,7 +90010,13 @@
                 "items": {
                   "$ref": "#/components/schemas/RedirectUriDto"
                 },
-                "description": "Redirect URIs for the application."
+                "description": "Redirect URIs for the application.",
+                "example": [
+                  {
+                    "uri": "https://example.com/callback",
+                    "default": true
+                  }
+                ]
               },
               "cors_origins": {
                 "maxItems": 1000,
@@ -89969,7 +90027,10 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "Origins allowed to call the OAuth token endpoint for this application from a browser."
+                "description": "Origins allowed to call the OAuth token endpoint for this application from a browser.",
+                "example": [
+                  "https://app.example.com"
+                ]
               },
               "uses_pkce": {
                 "type": [
@@ -90033,7 +90094,12 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "The OAuth scopes granted to the application."
+                "description": "The OAuth scopes granted to the application.",
+                "example": [
+                  "openid",
+                  "profile",
+                  "email"
+                ]
               },
               "organization_id": {
                 "type": "string",
@@ -91193,7 +91259,12 @@
           "items": {
             "type": "string"
           },
-          "description": "The OAuth scopes granted to the application."
+          "description": "The OAuth scopes granted to the application.",
+          "example": [
+            "openid",
+            "profile",
+            "email"
+          ]
         },
         "redirect_uris": {
           "type": [
@@ -91203,7 +91274,13 @@
           "items": {
             "$ref": "#/components/schemas/RedirectUriDto"
           },
-          "description": "Redirect URIs for the application."
+          "description": "Redirect URIs for the application.",
+          "example": [
+            {
+              "uri": "https://example.com/callback",
+              "default": true
+            }
+          ]
         },
         "cors_origins": {
           "maxItems": 1000,
@@ -91214,7 +91291,10 @@
           "items": {
             "type": "string"
           },
-          "description": "Origins allowed to call the OAuth token endpoint for this application from a browser."
+          "description": "Origins allowed to call the OAuth token endpoint for this application from a browser.",
+          "example": [
+            "https://app.example.com"
+          ]
         },
         "uses_pkce": {
           "type": [
@@ -91271,7 +91351,12 @@
           "items": {
             "type": "string"
           },
-          "description": "The OAuth scopes granted to the application."
+          "description": "The OAuth scopes granted to the application.",
+          "example": [
+            "openid",
+            "profile",
+            "email"
+          ]
         },
         "organization_id": {
           "type": "string",
@@ -93650,8 +93735,8 @@
           "type": "boolean",
           "description": "Whether the application is a first-party application.",
           "default": true,
-          "example": true,
-          "x-client-original-const": true
+          "x-client-original-const": true,
+          "example": true
         }
       }
     },
@@ -93667,15 +93752,15 @@
           "type": "boolean",
           "description": "Whether the application is a first-party application.",
           "default": false,
-          "example": false,
-          "x-client-original-const": false
+          "x-client-original-const": false,
+          "example": false
         },
         "was_dynamically_registered": {
           "type": "boolean",
           "description": "Whether the application was dynamically registered.",
           "default": false,
-          "example": false,
-          "x-client-original-const": false
+          "x-client-original-const": false,
+          "example": false
         },
         "organization_id": {
           "type": "string",
@@ -93695,15 +93780,15 @@
           "type": "boolean",
           "description": "Whether the application is a first-party application.",
           "default": false,
-          "example": false,
-          "x-client-original-const": false
+          "x-client-original-const": false,
+          "example": false
         },
         "was_dynamically_registered": {
           "type": "boolean",
           "description": "Whether the application was dynamically registered.",
           "default": true,
-          "example": true,
-          "x-client-original-const": true
+          "x-client-original-const": true,
+          "example": true
         }
       }
     },
@@ -94376,36 +94461,42 @@
       "additionalProperties": {
         "type": "string"
       },
-      "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections."
+      "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections.",
+      "example": {}
     },
     "CreateOrganizationConnectedAccountDtoMetadata": {
       "type": "object",
-      "description": "Provider token-response metadata to preserve during import, such as Salesforce instance_url. Only allowlisted, non-sensitive scalar fields from this provider are accepted, including nested fields. Provider refresh responses can update these values. Not accepted on update."
+      "description": "Provider token-response metadata to preserve during import, such as Salesforce instance_url. Only allowlisted, non-sensitive scalar fields from this provider are accepted, including nested fields. Provider refresh responses can update these values. Not accepted on update.",
+      "example": {}
     },
     "OrganizationConnectedAccountDtoConfig": {
       "type": "object",
       "additionalProperties": {
         "type": "string"
       },
-      "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections."
+      "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections.",
+      "example": {}
     },
     "CreateConnectedAccountDtoConfig": {
       "type": "object",
       "additionalProperties": {
         "type": "string"
       },
-      "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections."
+      "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections.",
+      "example": {}
     },
     "CreateConnectedAccountDtoMetadata": {
       "type": "object",
-      "description": "Provider token-response metadata to preserve during import, such as Salesforce instance_url. Only allowlisted, non-sensitive scalar fields from this provider are accepted, including nested fields. Provider refresh responses can update these values. Not accepted on update."
+      "description": "Provider token-response metadata to preserve during import, such as Salesforce instance_url. Only allowlisted, non-sensitive scalar fields from this provider are accepted, including nested fields. Provider refresh responses can update these values. Not accepted on update.",
+      "example": {}
     },
     "ConnectedAccountDtoConfig": {
       "type": "object",
       "additionalProperties": {
         "type": "string"
       },
-      "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections."
+      "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted config preserves the stored snapshot. Stored integration-scoped values remain bound to the OAuth client and cannot be overridden or replaced with current integration pins. Replacements must satisfy required configuration; {} and empty-string values clear installation-scoped values only when the result is valid. Provider defaults count toward completeness but are resolved at read time, not stored. Only tokenless needs_reauthorization placeholders may remain incomplete; attaching their first tokens validates configuration even when config is omitted. Unrelated updates do not revalidate unchanged configuration. Clearing salesforce_host falls back to login.salesforce.com, which may not work for sandbox or My Domain-only connections.",
+      "example": {}
     },
     "CreateWaitlistEntryDtoAdditionalFields": {
       "maxProperties": 50,
@@ -96897,8 +96988,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "organization_selection_required",
       "x-client-original-const": "organization_selection_required",
+      "example": "organization_selection_required",
       "x-ms-enum": {
         "name": "OrganizationSelectionRequiredCode",
         "modelAsString": false,
@@ -96916,8 +97007,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "rate_limit_exceeded",
       "x-client-original-const": "rate_limit_exceeded",
+      "example": "rate_limit_exceeded",
       "x-ms-enum": {
         "name": "RateLimitExceededCode",
         "modelAsString": false,
@@ -96996,8 +97087,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "sub_resource_scoped_role_not_allowed",
       "x-client-original-const": "sub_resource_scoped_role_not_allowed",
+      "example": "sub_resource_scoped_role_not_allowed",
       "x-ms-enum": {
         "name": "SubResourceScopedRoleNotAllowedCode",
         "modelAsString": false,
@@ -97015,8 +97106,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "entities_not_found",
       "x-client-original-const": "entities_not_found",
+      "example": "entities_not_found",
       "x-ms-enum": {
         "name": "EntitiesNotFoundCode",
         "modelAsString": false,
@@ -97034,8 +97125,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "entity_not_found",
       "x-client-original-const": "entity_not_found",
+      "example": "entity_not_found",
       "x-ms-enum": {
         "name": "EntityNotFoundCode",
         "modelAsString": false,
@@ -97053,8 +97144,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "email_completion_required",
       "x-client-original-const": "email_completion_required",
+      "example": "email_completion_required",
       "x-ms-enum": {
         "name": "EmailCompletionRequiredCode",
         "modelAsString": false,
@@ -97072,8 +97163,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "external_auth_session_already_completed",
       "x-client-original-const": "external_auth_session_already_completed",
+      "example": "external_auth_session_already_completed",
       "x-ms-enum": {
         "name": "ExternalAuthSessionAlreadyCompletedCode",
         "modelAsString": false,
@@ -97091,8 +97182,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "user_consent_options_not_supported",
       "x-client-original-const": "user_consent_options_not_supported",
+      "example": "user_consent_options_not_supported",
       "x-ms-enum": {
         "name": "UserConsentOptionsNotSupportedCode",
         "modelAsString": false,
@@ -97110,8 +97201,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "email_change_not_allowed",
       "x-client-original-const": "email_change_not_allowed",
+      "example": "email_change_not_allowed",
       "x-ms-enum": {
         "name": "EmailChangeNotAllowedCode",
         "modelAsString": false,
@@ -97129,8 +97220,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "email_not_available",
       "x-client-original-const": "email_not_available",
+      "example": "email_not_available",
       "x-ms-enum": {
         "name": "EmailNotAvailableCode",
         "modelAsString": false,
@@ -97148,8 +97239,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_email",
       "x-client-original-const": "invalid_email",
+      "example": "invalid_email",
       "x-ms-enum": {
         "name": "InvalidEmailCode",
         "modelAsString": false,
@@ -97167,8 +97258,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_organization_id",
       "x-client-original-const": "invalid_organization_id",
+      "example": "invalid_organization_id",
       "x-ms-enum": {
         "name": "InvalidOrganizationIdCode",
         "modelAsString": false,
@@ -97186,8 +97277,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_organization_membership",
       "x-client-original-const": "invalid_organization_membership",
+      "example": "invalid_organization_membership",
       "x-ms-enum": {
         "name": "InvalidOrganizationMembershipCode",
         "modelAsString": false,
@@ -97205,8 +97296,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "email_already_in_use",
       "x-client-original-const": "email_already_in_use",
+      "example": "email_already_in_use",
       "x-ms-enum": {
         "name": "EmailAlreadyInUseCode",
         "modelAsString": false,
@@ -97224,8 +97315,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "already_claimed",
       "x-client-original-const": "already_claimed",
+      "example": "already_claimed",
       "x-ms-enum": {
         "name": "AlreadyClaimedCode",
         "modelAsString": false,
@@ -97243,8 +97334,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "sms_challenge_rate_limited",
       "x-client-original-const": "sms_challenge_rate_limited",
+      "example": "sms_challenge_rate_limited",
       "x-ms-enum": {
         "name": "SmsChallengeRateLimitedCode",
         "modelAsString": false,
@@ -97262,8 +97353,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "sms_challenge_quota_reached",
       "x-client-original-const": "sms_challenge_quota_reached",
+      "example": "sms_challenge_quota_reached",
       "x-ms-enum": {
         "name": "SmsChallengeQuotaReachedCode",
         "modelAsString": false,
@@ -97281,8 +97372,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "idp_metadata_fetch_failed",
       "x-client-original-const": "idp_metadata_fetch_failed",
+      "example": "idp_metadata_fetch_failed",
       "x-ms-enum": {
         "name": "IdpMetadataFetchFailedCode",
         "modelAsString": false,
@@ -97300,8 +97391,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "connection_could_not_be_verified",
       "x-client-original-const": "connection_could_not_be_verified",
+      "example": "connection_could_not_be_verified",
       "x-ms-enum": {
         "name": "ConnectionCouldNotBeVerifiedCode",
         "modelAsString": false,
@@ -97319,8 +97410,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_idp_sso_url",
       "x-client-original-const": "invalid_idp_sso_url",
+      "example": "invalid_idp_sso_url",
       "x-ms-enum": {
         "name": "InvalidIdpSsoUrlCode",
         "modelAsString": false,
@@ -97338,8 +97429,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "connection_type_not_updatable",
       "x-client-original-const": "connection_type_not_updatable",
+      "example": "connection_type_not_updatable",
       "x-ms-enum": {
         "name": "ConnectionTypeNotUpdatableCode",
         "modelAsString": false,
@@ -97357,8 +97448,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_logout_uri",
       "x-client-original-const": "invalid_logout_uri",
+      "example": "invalid_logout_uri",
       "x-ms-enum": {
         "name": "InvalidLogoutUriCode",
         "modelAsString": false,
@@ -97376,8 +97467,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_wildcard_logout_uri",
       "x-client-original-const": "invalid_wildcard_logout_uri",
+      "example": "invalid_wildcard_logout_uri",
       "x-ms-enum": {
         "name": "InvalidWildcardLogoutUriCode",
         "modelAsString": false,
@@ -97395,8 +97486,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_refresh_token",
       "x-client-original-const": "invalid_refresh_token",
+      "example": "invalid_refresh_token",
       "x-ms-enum": {
         "name": "InvalidRefreshTokenCode",
         "modelAsString": false,
@@ -97414,8 +97505,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "default_redirect_uri_required",
       "x-client-original-const": "default_redirect_uri_required",
+      "example": "default_redirect_uri_required",
       "x-ms-enum": {
         "name": "DefaultRedirectUriRequiredCode",
         "modelAsString": false,
@@ -97433,8 +97524,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "wildcard_default_redirect_uri_not_allowed",
       "x-client-original-const": "wildcard_default_redirect_uri_not_allowed",
+      "example": "wildcard_default_redirect_uri_not_allowed",
       "x-ms-enum": {
         "name": "WildcardDefaultRedirectUriNotAllowedCode",
         "modelAsString": false,
@@ -97452,8 +97543,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "invitation_invalid",
       "x-client-original-const": "invitation_invalid",
+      "example": "invitation_invalid",
       "x-ms-enum": {
         "name": "InvitationInvalidError",
         "modelAsString": false,
@@ -97471,8 +97562,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "authentication_method_not_allowed",
       "x-client-original-const": "authentication_method_not_allowed",
+      "example": "authentication_method_not_allowed",
       "x-ms-enum": {
         "name": "AuthenticationMethodNotAllowedError",
         "modelAsString": false,
@@ -97490,8 +97581,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "sign_up_not_allowed",
       "x-client-original-const": "sign_up_not_allowed",
+      "example": "sign_up_not_allowed",
       "x-ms-enum": {
         "name": "SignUpNotAllowedError",
         "modelAsString": false,
@@ -97509,8 +97600,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_request_parameters",
       "x-client-original-const": "invalid_request_parameters",
+      "example": "invalid_request_parameters",
       "x-ms-enum": {
         "name": "InvalidRequestParametersErrorBodyCode",
         "modelAsString": false,
@@ -97528,8 +97619,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_role",
       "x-client-original-const": "invalid_role",
+      "example": "invalid_role",
       "x-ms-enum": {
         "name": "InvalidRoleCode",
         "modelAsString": false,
@@ -97547,8 +97638,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "multiple_roles_not_enabled",
       "x-client-original-const": "multiple_roles_not_enabled",
+      "example": "multiple_roles_not_enabled",
       "x-ms-enum": {
         "name": "MultipleRolesNotEnabledCode",
         "modelAsString": false,
@@ -97566,8 +97657,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "password_strength_error",
       "x-client-original-const": "password_strength_error",
+      "example": "password_strength_error",
       "x-ms-enum": {
         "name": "PasswordStrengthErrorCode",
         "modelAsString": false,
@@ -97585,8 +97676,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "user_creation_error",
       "x-client-original-const": "user_creation_error",
+      "example": "user_creation_error",
       "x-ms-enum": {
         "name": "UserCreationErrorCode",
         "modelAsString": false,
@@ -97604,8 +97695,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_password_hash",
       "x-client-original-const": "invalid_password_hash",
+      "example": "invalid_password_hash",
       "x-ms-enum": {
         "name": "InvalidPasswordHashCode",
         "modelAsString": false,
@@ -97623,8 +97714,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "password_and_password_hash_provided",
       "x-client-original-const": "password_and_password_hash_provided",
+      "example": "password_and_password_hash_provided",
       "x-ms-enum": {
         "name": "PasswordAndPasswordHashProvidedCode",
         "modelAsString": false,
@@ -97642,8 +97733,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "password_and_password_hash_type_provided",
       "x-client-original-const": "password_and_password_hash_type_provided",
+      "example": "password_and_password_hash_type_provided",
       "x-ms-enum": {
         "name": "PasswordAndPasswordHashTypeProvidedCode",
         "modelAsString": false,
@@ -97661,8 +97752,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "password_salt_position_requires_password_hash",
       "x-client-original-const": "password_salt_position_requires_password_hash",
+      "example": "password_salt_position_requires_password_hash",
       "x-ms-enum": {
         "name": "PasswordSaltPositionRequiresPasswordHashCode",
         "modelAsString": false,
@@ -97680,8 +97771,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_metadata",
       "x-client-original-const": "invalid_metadata",
+      "example": "invalid_metadata",
       "x-ms-enum": {
         "name": "InvalidMetadataCode",
         "modelAsString": false,
@@ -97699,8 +97790,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "email_already_verified",
       "x-client-original-const": "email_already_verified",
+      "example": "email_already_verified",
       "x-ms-enum": {
         "name": "EmailAlreadyVerifiedCode",
         "modelAsString": false,
@@ -97718,8 +97809,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "external_id_already_used",
       "x-client-original-const": "external_id_already_used",
+      "example": "external_id_already_used",
       "x-ms-enum": {
         "name": "ExternalIdAlreadyUsedCode",
         "modelAsString": false,
@@ -97737,8 +97828,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_locale",
       "x-client-original-const": "invalid_locale",
+      "example": "invalid_locale",
       "x-ms-enum": {
         "name": "InvalidLocaleCode",
         "modelAsString": false,
@@ -97756,8 +97847,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "code_challenge_not_found",
       "x-client-original-const": "code_challenge_not_found",
+      "example": "code_challenge_not_found",
       "x-ms-enum": {
         "name": "CodeChallengeNotFoundCode",
         "modelAsString": false,
@@ -97775,8 +97866,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_credentials",
       "x-client-original-const": "invalid_credentials",
+      "example": "invalid_credentials",
       "x-ms-enum": {
         "name": "InvalidCredentialsCode",
         "modelAsString": false,
@@ -97794,8 +97885,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_one_time_code",
       "x-client-original-const": "invalid_one_time_code",
+      "example": "invalid_one_time_code",
       "x-ms-enum": {
         "name": "InvalidOneTimeCodeCode",
         "modelAsString": false,
@@ -97813,8 +97904,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "one_time_code_previously_used",
       "x-client-original-const": "one_time_code_previously_used",
+      "example": "one_time_code_previously_used",
       "x-ms-enum": {
         "name": "OneTimeCodePreviouslyUsedCode",
         "modelAsString": false,
@@ -97832,8 +97923,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "one_time_code_expired",
       "x-client-original-const": "one_time_code_expired",
+      "example": "one_time_code_expired",
       "x-ms-enum": {
         "name": "OneTimeCodeExpiredCode",
         "modelAsString": false,
@@ -97851,8 +97942,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "one_time_code_too_many_attempts",
       "x-client-original-const": "one_time_code_too_many_attempts",
+      "example": "one_time_code_too_many_attempts",
       "x-ms-enum": {
         "name": "OneTimeCodeTooManyAttemptsCode",
         "modelAsString": false,
@@ -97870,8 +97961,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_pending_authentication_token",
       "x-client-original-const": "invalid_pending_authentication_token",
+      "example": "invalid_pending_authentication_token",
       "x-ms-enum": {
         "name": "InvalidPendingAuthenticationTokenCode",
         "modelAsString": false,
@@ -97889,8 +97980,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "user_mismatch",
       "x-client-original-const": "user_mismatch",
+      "example": "user_mismatch",
       "x-ms-enum": {
         "name": "UserMismatchCode",
         "modelAsString": false,
@@ -97908,8 +97999,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "phone_number_required",
       "x-client-original-const": "phone_number_required",
+      "example": "phone_number_required",
       "x-ms-enum": {
         "name": "PhoneNumberRequiredCode",
         "modelAsString": false,
@@ -97927,8 +98018,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "verification_id_required",
       "x-client-original-const": "verification_id_required",
+      "example": "verification_id_required",
       "x-ms-enum": {
         "name": "VerificationIdRequiredCode",
         "modelAsString": false,
@@ -97946,8 +98037,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "invalid_client",
       "x-client-original-const": "invalid_client",
+      "example": "invalid_client",
       "x-ms-enum": {
         "name": "InvalidClientError",
         "modelAsString": false,
@@ -97965,8 +98056,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "unauthorized_client",
       "x-client-original-const": "unauthorized_client",
+      "example": "unauthorized_client",
       "x-ms-enum": {
         "name": "UnauthorizedClientError",
         "modelAsString": false,
@@ -97984,8 +98075,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "invalid_profile",
       "x-client-original-const": "invalid_profile",
+      "example": "invalid_profile",
       "x-ms-enum": {
         "name": "InvalidProfileError",
         "modelAsString": false,
@@ -98003,8 +98094,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "invitation_cannot_be_used_for_email",
       "x-client-original-const": "invitation_cannot_be_used_for_email",
+      "example": "invitation_cannot_be_used_for_email",
       "x-ms-enum": {
         "name": "InvitationCannotBeUsedForEmailError",
         "modelAsString": false,
@@ -98022,8 +98113,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "invalid_connection",
       "x-client-original-const": "invalid_connection",
+      "example": "invalid_connection",
       "x-ms-enum": {
         "name": "InvalidConnectionError",
         "modelAsString": false,
@@ -98041,8 +98132,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "organization_authentication_methods_required",
       "x-client-original-const": "organization_authentication_methods_required",
+      "example": "organization_authentication_methods_required",
       "x-ms-enum": {
         "name": "OrganizationAuthenticationMethodsRequiredError",
         "modelAsString": false,
@@ -98060,8 +98151,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "invalid_link_authorization_code",
       "x-client-original-const": "invalid_link_authorization_code",
+      "example": "invalid_link_authorization_code",
       "x-ms-enum": {
         "name": "InvalidLinkAuthorizationCodeError",
         "modelAsString": false,
@@ -98079,8 +98170,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "extra_attributes_required",
       "x-client-original-const": "extra_attributes_required",
+      "example": "extra_attributes_required",
       "x-ms-enum": {
         "name": "ExtraAttributesRequiredError",
         "modelAsString": false,
@@ -98098,8 +98189,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "pkce_not_supported",
       "x-client-original-const": "pkce_not_supported",
+      "example": "pkce_not_supported",
       "x-ms-enum": {
         "name": "PkceNotSupportedError",
         "modelAsString": false,
@@ -98117,8 +98208,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "expired_token",
       "x-client-original-const": "expired_token",
+      "example": "expired_token",
       "x-ms-enum": {
         "name": "ExpiredTokenError",
         "modelAsString": false,
@@ -98136,8 +98227,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "authorization_pending",
       "x-client-original-const": "authorization_pending",
+      "example": "authorization_pending",
       "x-ms-enum": {
         "name": "AuthorizationPendingError",
         "modelAsString": false,
@@ -98155,8 +98246,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "access_denied",
       "x-client-original-const": "access_denied",
+      "example": "access_denied",
       "x-ms-enum": {
         "name": "AccessDeniedError",
         "modelAsString": false,
@@ -98174,8 +98265,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "slow_down",
       "x-client-original-const": "slow_down",
+      "example": "slow_down",
       "x-ms-enum": {
         "name": "SlowDownError",
         "modelAsString": false,
@@ -98210,8 +98301,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "invalid_grant",
       "x-client-original-const": "invalid_grant",
+      "example": "invalid_grant",
       "x-ms-enum": {
         "name": "InvalidGrantError",
         "modelAsString": false,
@@ -98229,8 +98320,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "invalid_request",
       "x-client-original-const": "invalid_request",
+      "example": "invalid_request",
       "x-ms-enum": {
         "name": "InvalidRequestError",
         "modelAsString": false,
@@ -98248,8 +98339,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "organization_not_found",
       "x-client-original-const": "organization_not_found",
+      "example": "organization_not_found",
       "x-ms-enum": {
         "name": "OrganizationNotFoundError",
         "modelAsString": false,
@@ -98267,8 +98358,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "organization_membership_not_found",
       "x-client-original-const": "organization_membership_not_found",
+      "example": "organization_membership_not_found",
       "x-ms-enum": {
         "name": "OrganizationMembershipNotFoundError",
         "modelAsString": false,
@@ -98286,8 +98377,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "mfa_enrollment",
       "x-client-original-const": "mfa_enrollment",
+      "example": "mfa_enrollment",
       "x-ms-enum": {
         "name": "MfaEnrollmentError",
         "modelAsString": false,
@@ -98305,8 +98396,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "token_too_big",
       "x-client-original-const": "token_too_big",
+      "example": "token_too_big",
       "x-ms-enum": {
         "name": "TokenTooBigError",
         "modelAsString": false,
@@ -98324,8 +98415,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "mfa_enrollment",
       "x-client-original-const": "mfa_enrollment",
+      "example": "mfa_enrollment",
       "x-ms-enum": {
         "name": "MfaEnrollmentCode",
         "modelAsString": false,
@@ -98343,8 +98434,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "mfa_challenge",
       "x-client-original-const": "mfa_challenge",
+      "example": "mfa_challenge",
       "x-ms-enum": {
         "name": "MfaChallengeCode",
         "modelAsString": false,
@@ -98362,8 +98453,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "authentication_method_not_allowed",
       "x-client-original-const": "authentication_method_not_allowed",
+      "example": "authentication_method_not_allowed",
       "x-ms-enum": {
         "name": "AuthenticationMethodNotAllowedCode",
         "modelAsString": false,
@@ -98381,8 +98472,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "email_verification_required",
       "x-client-original-const": "email_verification_required",
+      "example": "email_verification_required",
       "x-ms-enum": {
         "name": "EmailVerificationRequiredCode",
         "modelAsString": false,
@@ -98400,8 +98491,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "email_password_auth_disabled",
       "x-client-original-const": "email_password_auth_disabled",
+      "example": "email_password_auth_disabled",
       "x-ms-enum": {
         "name": "EmailPasswordAuthDisabledCode",
         "modelAsString": false,
@@ -98419,8 +98510,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "organization_selection_required",
       "x-client-original-const": "organization_selection_required",
+      "example": "organization_selection_required",
       "x-ms-enum": {
         "name": "OrganizationSelectionRequiredErrorBodyCode",
         "modelAsString": false,
@@ -98438,8 +98529,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "passkey_progressive_enrollment",
       "x-client-original-const": "passkey_progressive_enrollment",
+      "example": "passkey_progressive_enrollment",
       "x-ms-enum": {
         "name": "PasskeyProgressiveEnrollmentCode",
         "modelAsString": false,
@@ -98457,8 +98548,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "radar_challenge",
       "x-client-original-const": "radar_challenge",
+      "example": "radar_challenge",
       "x-ms-enum": {
         "name": "RadarChallengeCode",
         "modelAsString": false,
@@ -98476,8 +98567,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "radar_email_challenge",
       "x-client-original-const": "radar_email_challenge",
+      "example": "radar_email_challenge",
       "x-ms-enum": {
         "name": "RadarEmailChallengeCode",
         "modelAsString": false,
@@ -98495,8 +98586,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "radar_sign_up_challenge",
       "x-client-original-const": "radar_sign_up_challenge",
+      "example": "radar_sign_up_challenge",
       "x-ms-enum": {
         "name": "RadarSignUpChallengeCode",
         "modelAsString": false,
@@ -98514,8 +98605,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "radar_sms_challenge",
       "x-client-original-const": "radar_sms_challenge",
+      "example": "radar_sms_challenge",
       "x-ms-enum": {
         "name": "RadarSmsChallengeCode",
         "modelAsString": false,
@@ -98533,8 +98624,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "radar_sms_sign_in_challenge",
       "x-client-original-const": "radar_sms_sign_in_challenge",
+      "example": "radar_sms_sign_in_challenge",
       "x-ms-enum": {
         "name": "RadarSmsSignInChallengeCode",
         "modelAsString": false,
@@ -98552,8 +98643,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "application_consent_required",
       "x-client-original-const": "application_consent_required",
+      "example": "application_consent_required",
       "x-ms-enum": {
         "name": "ApplicationConsentRequiredCode",
         "modelAsString": false,
@@ -98571,8 +98662,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "action_denied",
       "x-client-original-const": "action_denied",
+      "example": "action_denied",
       "x-ms-enum": {
         "name": "ActionDeniedCode",
         "modelAsString": false,
@@ -98590,8 +98681,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "daily_quota_exceeded",
       "x-client-original-const": "daily_quota_exceeded",
+      "example": "daily_quota_exceeded",
       "x-ms-enum": {
         "name": "DailyQuotaExceededCode",
         "modelAsString": false,
@@ -98609,8 +98700,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "invalid_url",
       "x-client-original-const": "invalid_url",
+      "example": "invalid_url",
       "x-ms-enum": {
         "name": "InvalidUrlCode",
         "modelAsString": false,
@@ -98628,8 +98719,8 @@
       ],
       "type": "string",
       "description": "The error code identifying the type of error.",
-      "example": "deprecated_events",
       "x-client-original-const": "deprecated_events",
+      "example": "deprecated_events",
       "x-ms-enum": {
         "name": "DeprecatedEventsCode",
         "modelAsString": false,
@@ -98647,8 +98738,8 @@
       ],
       "type": "string",
       "description": "The OAuth error code.",
-      "example": "sso_required",
       "x-client-original-const": "sso_required",
+      "example": "sso_required",
       "x-ms-enum": {
         "name": "SsoRequiredError",
         "modelAsString": false,
