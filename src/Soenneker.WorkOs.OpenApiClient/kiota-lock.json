@@ -2,7 +2,7 @@
   "descriptionHash": "577A7358BA24C0528064B54F29470395730ABB28F2706DA27B7B1FD8B6CADC1D9186F964E02ADE0A24C9FEBD9D044A74F35FE1D949D3AD7CF2F055C6586AD972",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "WorkOsOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.WorkOs.OpenApiClient",
