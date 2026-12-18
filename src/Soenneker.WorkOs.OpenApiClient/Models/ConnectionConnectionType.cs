@@ -111,6 +111,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         AuthentikSaml,
         #pragma warning restore CS1591
+        [EnumMember(Value = "KeycloakOIDC")]
+        #pragma warning disable CS1591
+        KeycloakOidc,
+        #pragma warning restore CS1591
         [EnumMember(Value = "KeycloakSAML")]
         #pragma warning disable CS1591
         KeycloakSaml,

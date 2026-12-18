@@ -66874,6 +66874,7 @@
           "IntuitOAuth",
           "JumpCloudSAML",
           "AuthentikSAML",
+          "KeycloakOIDC",
           "KeycloakSAML",
           "LastPassSAML",
           "LinkedInOAuth",
@@ -66975,6 +66976,10 @@
             {
               "value": "AuthentikSAML",
               "name": "AuthentikSaml"
+            },
+            {
+              "value": "KeycloakOIDC",
+              "name": "KeycloakOidc"
             },
             {
               "value": "KeycloakSAML",
@@ -70201,6 +70206,7 @@
           "IntuitOAuth",
           "JumpCloudSAML",
           "AuthentikSAML",
+          "KeycloakOIDC",
           "KeycloakSAML",
           "LastPassSAML",
           "LinkedInOAuth",
@@ -70302,6 +70308,10 @@
             {
               "value": "AuthentikSAML",
               "name": "AuthentikSaml"
+            },
+            {
+              "value": "KeycloakOIDC",
+              "name": "KeycloakOidc"
             },
             {
               "value": "KeycloakSAML",
@@ -78913,6 +78923,7 @@
           "IntuitOAuth",
           "JumpCloudSAML",
           "AuthentikSAML",
+          "KeycloakOIDC",
           "KeycloakSAML",
           "LastPassSAML",
           "LinkedInOAuth",
@@ -79014,6 +79025,10 @@
             {
               "value": "AuthentikSAML",
               "name": "AuthentikSaml"
+            },
+            {
+              "value": "KeycloakOIDC",
+              "name": "KeycloakOidc"
             },
             {
               "value": "KeycloakSAML",
@@ -79188,6 +79203,7 @@
           "IntuitOAuth",
           "JumpCloudSAML",
           "AuthentikSAML",
+          "KeycloakOIDC",
           "KeycloakSAML",
           "LastPassSAML",
           "LinkedInOAuth",
@@ -79289,6 +79305,10 @@
             {
               "value": "AuthentikSAML",
               "name": "AuthentikSaml"
+            },
+            {
+              "value": "KeycloakOIDC",
+              "name": "KeycloakOidc"
             },
             {
               "value": "KeycloakSAML",
@@ -79463,6 +79483,7 @@
           "IntuitOAuth",
           "JumpCloudSAML",
           "AuthentikSAML",
+          "KeycloakOIDC",
           "KeycloakSAML",
           "LastPassSAML",
           "LinkedInOAuth",
@@ -79564,6 +79585,10 @@
             {
               "value": "AuthentikSAML",
               "name": "AuthentikSaml"
+            },
+            {
+              "value": "KeycloakOIDC",
+              "name": "KeycloakOidc"
             },
             {
               "value": "KeycloakSAML",
@@ -85695,6 +85720,7 @@
           "IntuitOAuth",
           "JumpCloudSAML",
           "AuthentikSAML",
+          "KeycloakOIDC",
           "KeycloakSAML",
           "LastPassSAML",
           "LinkedInOAuth",
@@ -85794,6 +85820,10 @@
             {
               "value": "AuthentikSAML",
               "name": "AuthentikSaml"
+            },
+            {
+              "value": "KeycloakOIDC",
+              "name": "KeycloakOidc"
             },
             {
               "value": "KeycloakSAML",
