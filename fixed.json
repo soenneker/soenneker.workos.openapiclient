@@ -21909,6 +21909,63 @@
         }
       }
     },
+    "/user_management/users/{id}/pending_auths/revoke": {
+      "post": {
+        "tags": [
+          "user-management.users.authorized-applications"
+        ],
+        "summary": "Revoke pending authentications",
+        "description": "Revoke pending authentications of the specified types for a user.",
+        "operationId": "PendingAuthsControllerRevoke",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the user.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "user_01E4ZCR3C56J083X43JQXF3JK5"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PendingAuthsControllerRevokeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBodyWithCode"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/user_management/users/{id}/auth_factors": {
       "post": {
         "tags": [
@@ -58587,6 +58644,26 @@
           }
         }
       },
+      "PendingAuthsControllerRevokeRequest": {
+        "required": [
+          "types"
+        ],
+        "type": "object",
+        "properties": {
+          "types": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationConsentItem"
+            },
+            "description": "The types of pending authentications to revoke. \u0060application_consent\u0060 revokes in-flight Connect consent screens and external authentication redirects.",
+            "example": [
+              "application_consent"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
       "WaitlistEntriesControllerApprove200Response": {
         "required": [
           "id",
@@ -84879,6 +84956,23 @@
             {
               "value": "list",
               "name": "List"
+            }
+          ]
+        }
+      },
+      "ApplicationConsentItem": {
+        "enum": [
+          "application_consent"
+        ],
+        "type": "string",
+        "x-client-original-const": "application_consent",
+        "x-ms-enum": {
+          "name": "ApplicationConsentItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "application_consent",
+              "name": "ApplicationConsent"
             }
           ]
         }

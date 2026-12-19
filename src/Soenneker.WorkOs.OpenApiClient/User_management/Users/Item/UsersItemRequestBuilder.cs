@@ -13,6 +13,7 @@ using Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Email_change;
 using Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Email_verification;
 using Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.FeatureFlags;
 using Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Identities;
+using Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Pending_auths;
 using Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Sessions;
 using System.Collections.Generic;
 using System.IO;
@@ -71,6 +72,11 @@ namespace Soenneker.WorkOs.OpenApiClient.User_management.Users.Item
         public global::Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Identities.IdentitiesRequestBuilder Identities
         {
             get => new global::Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Identities.IdentitiesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The pending_auths property</summary>
+        public global::Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Pending_auths.Pending_authsRequestBuilder Pending_auths
+        {
+            get => new global::Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Pending_auths.Pending_authsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The sessions property</summary>
         public global::Soenneker.WorkOs.OpenApiClient.User_management.Users.Item.Sessions.SessionsRequestBuilder Sessions
