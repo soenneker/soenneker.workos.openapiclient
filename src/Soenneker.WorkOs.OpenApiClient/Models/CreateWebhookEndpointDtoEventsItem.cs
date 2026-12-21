@@ -200,6 +200,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         ConnectionSamlCertificateReplaced,
         #pragma warning restore CS1591
+        [EnumMember(Value = "connection.saml_certificate_retired")]
+        #pragma warning disable CS1591
+        ConnectionSamlCertificateRetired,
+        #pragma warning restore CS1591
         [EnumMember(Value = "connection.deleted")]
         #pragma warning disable CS1591
         ConnectionDeleted,

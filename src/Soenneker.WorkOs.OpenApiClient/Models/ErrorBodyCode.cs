@@ -783,6 +783,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         VerificationIdRequired,
         #pragma warning restore CS1591
+        [EnumMember(Value = "weak_certificate_key")]
+        #pragma warning disable CS1591
+        WeakCertificateKey,
+        #pragma warning restore CS1591
         [EnumMember(Value = "wildcard_default_redirect_uri_not_allowed")]
         #pragma warning disable CS1591
         WildcardDefaultRedirectUriNotAllowed,
