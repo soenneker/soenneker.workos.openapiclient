@@ -69,7 +69,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         public string AgentInstanceSessionId { get => _explicitNullValueAgentInstanceSessionId; set { _explicitNullValueAgentInstanceSessionId = value; AdditionalData?.Remove("agent_instance_session_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_instance_session_id"); else _explicitNullProperties?.Remove("agent_instance_session_id"); } }
         private string _explicitNullValueAgentInstanceSessionId = default!;
 #endif
-        /// <summary>The application grant backing the token, or `null` when the token is backed by an agent instance session.</summary>
+        /// <summary>The ID of the application grant the token was issued under, or `null` if not applicable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ApplicationGrantId { get => _explicitNullValueApplicationGrantId; set { _explicitNullValueApplicationGrantId = value; AdditionalData?.Remove("application_grant_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("application_grant_id"); else _explicitNullProperties?.Remove("application_grant_id"); } }

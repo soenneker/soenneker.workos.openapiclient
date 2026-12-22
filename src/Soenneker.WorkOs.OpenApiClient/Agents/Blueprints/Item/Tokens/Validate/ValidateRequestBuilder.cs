@@ -34,7 +34,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Agents.Blueprints.Item.Tokens.Validate
         {
         }
         /// <summary>
-        /// Validates an agent access token: verifies its signature against the environment, that it was minted under this blueprint, and that the backing session is live (not revoked or expired, and — for delegated sessions — that the delegating user session has not ended). Returns the token claims and session metadata when valid; invalid tokens are reported as errors with stable codes.
+        /// Validates an agent access token: verifies its signature against the environment, that it was minted under this blueprint, and that the backing session and application grant are live (not revoked or expired, and — for delegated sessions — that the delegating user session has not ended). Returns the token claims and session metadata when valid; invalid tokens are reported as errors with stable codes.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.WorkOs.OpenApiClient.Models.AgentTokenValidation"/></returns>
         /// <param name="body">The agent access token to validate.</param>
@@ -63,7 +63,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Agents.Blueprints.Item.Tokens.Validate
             return await RequestAdapter.SendAsync<global::Soenneker.WorkOs.OpenApiClient.Models.AgentTokenValidation>(requestInfo, global::Soenneker.WorkOs.OpenApiClient.Models.AgentTokenValidation.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Validates an agent access token: verifies its signature against the environment, that it was minted under this blueprint, and that the backing session is live (not revoked or expired, and — for delegated sessions — that the delegating user session has not ended). Returns the token claims and session metadata when valid; invalid tokens are reported as errors with stable codes.
+        /// Validates an agent access token: verifies its signature against the environment, that it was minted under this blueprint, and that the backing session and application grant are live (not revoked or expired, and — for delegated sessions — that the delegating user session has not ended). Returns the token claims and session metadata when valid; invalid tokens are reported as errors with stable codes.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The agent access token to validate.</param>

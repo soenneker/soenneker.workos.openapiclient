@@ -34,7 +34,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         public string Intent { get => _explicitNullValueIntent; set { _explicitNullValueIntent = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("intent"); else _explicitNullProperties?.Remove("intent"); } }
         private string _explicitNullValueIntent = default!;
 #endif
-        /// <summary>The refresh token issued with a previous agent access token. Refresh tokens are single-use: each refresh rotates it.</summary>
+        /// <summary>The opaque refresh token issued with a previous agent access token. Refresh tokens are single-use: each refresh rotates it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RefreshToken { get => _explicitNullValueRefreshToken; set { _explicitNullValueRefreshToken = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("refresh_token"); else _explicitNullProperties?.Remove("refresh_token"); } }

@@ -336,7 +336,7 @@
           "agents.blueprints.tokens"
         ],
         "summary": "Mint an agent token",
-        "description": "Mint an agent access token (and backing session) from an agent blueprint. The session can be user-delegated (exchanging a user access token), autonomous (the agent acting as itself in an organization), agent-delegated (the agent exchanging its own access token for a new session on the same instance), or a refresh of a previously issued refresh token.",
+        "description": "Mint an agent access token (and backing session) from an agent blueprint. The session can be user-delegated (exchanging a user access token), autonomous (the agent acting as itself in an organization), agent-delegated (the agent exchanging its own access token for a new session on the same instance), or a refresh of a previously issued refresh token. Pass an optional \u0060resource\u0060 URI to target a specific audience; when omitted, the token\u0027s audience defaults to your application\u0027s \u0060client_id\u0060.",
         "operationId": "AgentBlueprintsTokenControllerMintToken",
         "parameters": [
           {
@@ -400,6 +400,16 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "429 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBodyWithCode"
+                }
+              }
+            }
           }
         },
         "x-feature-flag": "agent-blueprints-public-api"
@@ -411,7 +421,7 @@
           "agents.blueprints.tokens"
         ],
         "summary": "Validate an agent token",
-        "description": "Validates an agent access token: verifies its signature against the environment, that it was minted under this blueprint, and that the backing session is live (not revoked or expired, and \u2014 for delegated sessions \u2014 that the delegating user session has not ended). Returns the token claims and session metadata when valid; invalid tokens are reported as errors with stable codes.",
+        "description": "Validates an agent access token: verifies its signature against the environment, that it was minted under this blueprint, and that the backing session and application grant are live (not revoked or expired, and \u2014 for delegated sessions \u2014 that the delegating user session has not ended). Returns the token claims and session metadata when valid; invalid tokens are reported as errors with stable codes.",
         "operationId": "AgentBlueprintsTokenControllerValidateToken",
         "parameters": [
           {
@@ -1095,7 +1105,7 @@
           "agents.sessions"
         ],
         "summary": "Revoke an agent instance session",
-        "description": "Revokes an agent instance session, invalidating its refresh token and every access token minted under it. Revocation is idempotent: revoking an already-revoked session keeps the original \u0060revoked_at\u0060, and revoking an already-expired session returns the session with \u0060status: expired\u0060 and a null \u0060revoked_at\u0060.",
+        "description": "Revokes an agent instance session along with its application grant and every other session issued under that grant, invalidating their refresh tokens and access tokens. Revocation is idempotent: revoking an already-revoked session keeps the original \u0060revoked_at\u0060, and revoking an already-expired session returns the session with \u0060status: expired\u0060 and a null \u0060revoked_at\u0060.",
         "operationId": "AgentInstanceSessionsControllerRevoke",
         "parameters": [
           {
@@ -26873,6 +26883,7 @@
           "authentication_method_not_allowed",
           "authorization_resource_external_id_conflict",
           "bad_request",
+          "blueprint_not_linked",
           "both_saml_and_oidc_options_provided",
           "cannot_deactivate_pending_organization_membership",
           "cannot_delete_last_certificate",
@@ -26965,6 +26976,7 @@
           "invalid_refresh_token",
           "invalid_request",
           "invalid_request_parameters",
+          "invalid_resource",
           "invalid_role",
           "invalid_state",
           "invalid_url",
@@ -27023,6 +27035,7 @@
           "radar_sms_challenge",
           "radar_sms_sign_in_challenge",
           "rate_limit_exceeded",
+          "refresh_too_early",
           "resource_has_dependents",
           "resource_limit_exceeded",
           "resource_type_update_in_progress",
@@ -27112,6 +27125,10 @@
             {
               "value": "bad_request",
               "name": "BadRequest"
+            },
+            {
+              "value": "blueprint_not_linked",
+              "name": "BlueprintNotLinked"
             },
             {
               "value": "both_saml_and_oidc_options_provided",
@@ -27482,6 +27499,10 @@
               "name": "InvalidRequestParameters"
             },
             {
+              "value": "invalid_resource",
+              "name": "InvalidResource"
+            },
+            {
               "value": "invalid_role",
               "name": "InvalidRole"
             },
@@ -27712,6 +27733,10 @@
             {
               "value": "rate_limit_exceeded",
               "name": "RateLimitExceeded"
+            },
+            {
+              "value": "refresh_too_early",
+              "name": "RefreshTooEarly"
             },
             {
               "value": "resource_has_dependents",
@@ -29208,7 +29233,7 @@
           },
           "refresh_token": {
             "type": "string",
-            "description": "Single-use refresh token for rotating the access token within the session lifetime.",
+            "description": "Single-use, opaque refresh token for rotating the access token within the session lifetime.",
             "example": "njGkA8Wyht0GBEGGA0Zh1Q3wZzL2..."
           },
           "agent_instance_id": {
@@ -29272,7 +29297,7 @@
               "null",
               "string"
             ],
-            "description": "The application grant backing the token, or \u0060null\u0060 when the token is backed by an agent instance session.",
+            "description": "The ID of the application grant the token was issued under, or \u0060null\u0060 if not applicable.",
             "example": "app_grant_01EHWNCE74X7JSDV0X3SZ3KJNY"
           },
           "organization_id": {
@@ -78296,7 +78321,8 @@
           "connect_exchange",
           "agent_user",
           "agent_user_ema",
-          "agent_anonymous"
+          "agent_anonymous",
+          "agent_autonomous"
         ],
         "type": "string",
         "description": "How the grant was obtained.",
@@ -78332,6 +78358,10 @@
             {
               "value": "agent_anonymous",
               "name": "AgentAnonymous"
+            },
+            {
+              "value": "agent_autonomous",
+              "name": "AgentAutonomous"
             }
           ]
         }
@@ -78362,7 +78392,8 @@
           "connect_exchange",
           "agent_user",
           "agent_user_ema",
-          "agent_anonymous"
+          "agent_anonymous",
+          "agent_autonomous"
         ],
         "type": "string",
         "description": "How the grant was obtained.",
@@ -78398,6 +78429,10 @@
             {
               "value": "agent_anonymous",
               "name": "AgentAnonymous"
+            },
+            {
+              "value": "agent_autonomous",
+              "name": "AgentAutonomous"
             }
           ]
         }
@@ -78428,7 +78463,8 @@
           "connect_exchange",
           "agent_user",
           "agent_user_ema",
-          "agent_anonymous"
+          "agent_anonymous",
+          "agent_autonomous"
         ],
         "type": "string",
         "description": "How the grant was obtained.",
@@ -78464,6 +78500,10 @@
             {
               "value": "agent_anonymous",
               "name": "AgentAnonymous"
+            },
+            {
+              "value": "agent_autonomous",
+              "name": "AgentAutonomous"
             }
           ]
         }
@@ -82752,10 +82792,11 @@
         "enum": [
           "registered",
           "environment",
+          "application",
           "unregistered"
         ],
         "type": "string",
-        "description": "Whether the resource is customer-registered, the environment itself, or an unregistered audience.",
+        "description": "Whether the resource is customer-registered, the environment itself, a userland application, or an unregistered audience.",
         "example": "registered",
         "x-ms-enum": {
           "name": "EventSchemaAllOf2OneOf25DataAuthkitOAuthResourceKind",
@@ -82768,6 +82809,10 @@
             {
               "value": "environment",
               "name": "Environment"
+            },
+            {
+              "value": "application",
+              "name": "Application"
             },
             {
               "value": "unregistered",
@@ -90356,6 +90401,12 @@
                 "description": "The access token of the user delegating to the agent. The token identifies the user and organization; effective permissions are resolved server-side.",
                 "example": "eyJhbGciOiJSUzI1NiIsImtpZCI6..."
               },
+              "resource": {
+                "minLength": 1,
+                "type": "string",
+                "description": "Optional target resource URI for the minted token\u0027s \u0060aud\u0060 claim (RFC 8707 resource indicator). When omitted, the token\u0027s audience defaults to your application\u0027s \u0060client_id\u0060.",
+                "example": "https://api.example.com"
+              },
               "intent": {
                 "maxLength": 255,
                 "minLength": 1,
@@ -90387,6 +90438,12 @@
                 "type": "string",
                 "description": "The organization the agent acts within when operating as itself.",
                 "example": "org_01EHWNCE74X7JSDV0X3SZ3KJNY"
+              },
+              "resource": {
+                "minLength": 1,
+                "type": "string",
+                "description": "Optional target resource URI for the minted token\u0027s \u0060aud\u0060 claim (RFC 8707 resource indicator). When omitted, the token\u0027s audience defaults to your application\u0027s \u0060client_id\u0060.",
+                "example": "https://api.example.com"
               },
               "intent": {
                 "maxLength": 255,
@@ -90449,7 +90506,7 @@
               "refresh_token": {
                 "minLength": 1,
                 "type": "string",
-                "description": "The refresh token issued with a previous agent access token. Refresh tokens are single-use: each refresh rotates it.",
+                "description": "The opaque refresh token issued with a previous agent access token. Refresh tokens are single-use: each refresh rotates it.",
                 "example": "njGkA8Wyht0GBEGGA0Zh1Q3wZzL2..."
               },
               "intent": {
@@ -96636,6 +96693,12 @@
           "description": "The access token of the user delegating to the agent. The token identifies the user and organization; effective permissions are resolved server-side.",
           "example": "eyJhbGciOiJSUzI1NiIsImtpZCI6..."
         },
+        "resource": {
+          "minLength": 1,
+          "type": "string",
+          "description": "Optional target resource URI for the minted token\u0027s \u0060aud\u0060 claim (RFC 8707 resource indicator). When omitted, the token\u0027s audience defaults to your application\u0027s \u0060client_id\u0060.",
+          "example": "https://api.example.com"
+        },
         "intent": {
           "maxLength": 255,
           "minLength": 1,
@@ -96660,6 +96723,12 @@
           "type": "string",
           "description": "The organization the agent acts within when operating as itself.",
           "example": "org_01EHWNCE74X7JSDV0X3SZ3KJNY"
+        },
+        "resource": {
+          "minLength": 1,
+          "type": "string",
+          "description": "Optional target resource URI for the minted token\u0027s \u0060aud\u0060 claim (RFC 8707 resource indicator). When omitted, the token\u0027s audience defaults to your application\u0027s \u0060client_id\u0060.",
+          "example": "https://api.example.com"
         },
         "intent": {
           "maxLength": 255,
@@ -96708,7 +96777,7 @@
         "refresh_token": {
           "minLength": 1,
           "type": "string",
-          "description": "The refresh token issued with a previous agent access token. Refresh tokens are single-use: each refresh rotates it.",
+          "description": "The opaque refresh token issued with a previous agent access token. Refresh tokens are single-use: each refresh rotates it.",
           "example": "njGkA8Wyht0GBEGGA0Zh1Q3wZzL2..."
         },
         "intent": {

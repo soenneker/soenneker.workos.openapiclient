@@ -55,6 +55,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         BadRequest,
         #pragma warning restore CS1591
+        [EnumMember(Value = "blueprint_not_linked")]
+        #pragma warning disable CS1591
+        BlueprintNotLinked,
+        #pragma warning restore CS1591
         [EnumMember(Value = "both_saml_and_oidc_options_provided")]
         #pragma warning disable CS1591
         BothSamlAndOidcOptionsProvided,
@@ -423,6 +427,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         InvalidRequestParameters,
         #pragma warning restore CS1591
+        [EnumMember(Value = "invalid_resource")]
+        #pragma warning disable CS1591
+        InvalidResource,
+        #pragma warning restore CS1591
         [EnumMember(Value = "invalid_role")]
         #pragma warning disable CS1591
         InvalidRole,
@@ -654,6 +662,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         [EnumMember(Value = "rate_limit_exceeded")]
         #pragma warning disable CS1591
         RateLimitExceeded,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "refresh_too_early")]
+        #pragma warning disable CS1591
+        RefreshTooEarly,
         #pragma warning restore CS1591
         [EnumMember(Value = "resource_has_dependents")]
         #pragma warning disable CS1591
