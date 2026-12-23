@@ -115,6 +115,31 @@ paths:
                     - slug: email:send
                       instance_types:
                         - delegated
+                connectors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      slug:
+                        type: string
+                        minLength: 1
+                        description: The slug of the Relay connector.
+                        example: slack
+                      connection_owner:
+                        type: string
+                        enum:
+                          - user
+                          - organization
+                        description: >-
+                          Whether the connector connection is owned by a user or
+                          an organization.
+                    required:
+                      - slug
+                      - connection_owner
+                  maxItems: 500
+                  description: >-
+                    Relay connectors the blueprint may use. An empty list allows
+                    none.
                 invocable_by:
                   default: {}
                   type: object
@@ -516,6 +541,31 @@ paths:
                     - slug: email:send
                       instance_types:
                         - delegated
+                connectors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      slug:
+                        type: string
+                        minLength: 1
+                        description: The slug of the Relay connector.
+                        example: slack
+                      connection_owner:
+                        type: string
+                        enum:
+                          - user
+                          - organization
+                        description: >-
+                          Whether the connector connection is owned by a user or
+                          an organization.
+                    required:
+                      - slug
+                      - connection_owner
+                  maxItems: 500
+                  description: >-
+                    Relay connectors the blueprint may use. An empty list allows
+                    none.
                 invocable_by:
                   type: object
                   properties:
@@ -3733,6 +3783,115 @@ paths:
       summary: Remove a role assignment by ID
       tags:
         - authorization
+  /authorization/organizations/{organizationId}/default_role:
+    get:
+      description: >-
+        Get the organization's default role. Returns the environment's default
+        role if no default role is set on the organization. The default role is
+        assigned in this organization to organization memberships created
+        without a role, and to directory users and SSO profiles that aren't in a
+        group mapped to a role.
+      operationId: >-
+        AuthorizationOrganizationDefaultRoleController_getOrganizationDefaultRole
+      parameters:
+        - name: organizationId
+          required: true
+          in: path
+          description: The ID of the organization.
+          schema:
+            type: string
+            example: org_01EHZNVPK3SFK441A1RGBFSHRT
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+      summary: Get an organization's default role
+      tags:
+        - authorization
+      x-feature-flag: authorization-organization-default-role-api
+    put:
+      description: >-
+        The default role is assigned in this organization to organization
+        memberships created without a role, and to directory users and SSO
+        profiles that aren't in a group mapped to a role. Existing memberships
+        keep their roles.
+      operationId: >-
+        AuthorizationOrganizationDefaultRoleController_setOrganizationDefaultRole
+      parameters:
+        - name: organizationId
+          required: true
+          in: path
+          description: The ID of the organization.
+          schema:
+            type: string
+            example: org_01EHZNVPK3SFK441A1RGBFSHRT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role_slug:
+                  type: string
+                  minLength: 1
+                  description: >-
+                    The slug of the role to set as the organization's default
+                    role. Must be scoped to the `organization` resource type.
+                  example: admin
+              required:
+                - role_slug
+              additionalProperties: false
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBodyWithCode'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+      summary: Set an organization's default role
+      tags:
+        - authorization
+      x-feature-flag: authorization-organization-default-role-api
   /authorization/organizations/{organizationId}/roles:
     post:
       description: Create a new custom role for this organization.
@@ -7851,6 +8010,15 @@ paths:
               - user
               - organization
             type: string
+        - name: organization_id
+          required: false
+          in: query
+          description: >-
+            Return this organization's own Data Integrations instead of the
+            environment's.
+          schema:
+            example: org_01EHZNVPK3SFK441A1RGBFSHRT
+            type: string
       responses:
         '200':
           description: OK
@@ -7965,6 +8133,16 @@ paths:
           schema:
             example: github
             type: string
+        - name: organization_id
+          required: false
+          in: query
+          description: >-
+            The organization whose own Data Integration to address. Required for
+            a Data Integration that belongs to one organization; omit it for the
+            environment's.
+          schema:
+            example: org_01EHZNVPK3SFK441A1RGBFSHRT
+            type: string
       responses:
         '200':
           description: OK
@@ -7996,6 +8174,16 @@ paths:
           description: The slug identifier of the data integration.
           schema:
             example: github
+            type: string
+        - name: organization_id
+          required: false
+          in: query
+          description: >-
+            The organization whose own Data Integration to address. Required for
+            a Data Integration that belongs to one organization; omit it for the
+            environment's.
+          schema:
+            example: org_01EHZNVPK3SFK441A1RGBFSHRT
             type: string
       requestBody:
         required: true
@@ -8060,6 +8248,16 @@ paths:
           description: The slug identifier of the data integration.
           schema:
             example: github
+            type: string
+        - name: organization_id
+          required: false
+          in: query
+          description: >-
+            The organization whose own Data Integration to address. Required for
+            a Data Integration that belongs to one organization; omit it for the
+            environment's.
+          schema:
+            example: org_01EHZNVPK3SFK441A1RGBFSHRT
             type: string
       responses:
         '204':
@@ -9105,6 +9303,16 @@ paths:
           schema:
             example: github
             type: string
+        - name: organization_id
+          required: false
+          in: query
+          description: >-
+            The organization whose own Data Integration to address. Required for
+            a Data Integration that belongs to one organization; omit it for the
+            environment's.
+          schema:
+            example: org_01EHZNVPK3SFK441A1RGBFSHRT
+            type: string
       responses:
         '200':
           content:
@@ -9177,6 +9385,16 @@ paths:
           description: The slug identifier of the data integration.
           schema:
             example: github
+            type: string
+        - name: organization_id
+          required: false
+          in: query
+          description: >-
+            The organization whose own Data Integration to address. Required for
+            a Data Integration that belongs to one organization; omit it for the
+            environment's.
+          schema:
+            example: org_01EHZNVPK3SFK441A1RGBFSHRT
             type: string
       requestBody:
         required: true
@@ -9279,6 +9497,16 @@ paths:
           description: The slug identifier of the data integration.
           schema:
             example: github
+            type: string
+        - name: organization_id
+          required: false
+          in: query
+          description: >-
+            The organization whose own Data Integration to address. Required for
+            a Data Integration that belongs to one organization; omit it for the
+            environment's.
+          schema:
+            example: org_01EHZNVPK3SFK441A1RGBFSHRT
             type: string
       responses:
         '204':
@@ -11149,6 +11377,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorBodyWithCode'
+        '403':
+          description: The API key cannot add a verified domain.
+          content:
+            application/json:
+              schema:
+                $ref: >-
+                  #/components/schemas/InsufficientScopeErrorBodyWithRequiredScope
         '409':
           description: ''
           content:
@@ -11275,11 +11510,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorBodyWithCode'
         '403':
-          description: Forbidden
+          description: >-
+            The organization is a default test organization, or the API key
+            cannot add a verified domain.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorBody'
+                anyOf:
+                  - $ref: '#/components/schemas/ErrorBody'
+                  - $ref: >-
+                      #/components/schemas/InsufficientScopeErrorBodyWithRequiredScope
         '404':
           description: Not Found
           content:
@@ -17235,6 +17475,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/JwtTemplate'
+        '403':
+          description: >-
+            The template sets an authorization claim, which the API key cannot
+            set.
+          content:
+            application/json:
+              schema:
+                $ref: >-
+                  #/components/schemas/InsufficientScopeErrorBodyWithRequiredScope
         '422':
           description: Unprocessable Entity
           content:
@@ -22169,6 +22418,15 @@ paths:
                 anyOf:
                   - $ref: '#/components/schemas/ErrorBody'
                   - $ref: '#/components/schemas/ErrorBodyWithErrorMessageList'
+        '403':
+          description: >-
+            The API key lacks an API scope that one of the requested widget
+            scopes grants.
+          content:
+            application/json:
+              schema:
+                $ref: >-
+                  #/components/schemas/InsufficientScopeErrorBodyWithRequiredScope
         '404':
           description: Not Found
           content:
@@ -24582,6 +24840,16 @@ components:
             custom provider; omit it to create an integration for a built-in
             provider.
           $ref: '#/components/schemas/CustomProviderDefinitionDto'
+        organization_id:
+          type: string
+          description: >-
+            Creates the Data Integration for this organization only. Only the
+            organization's users see it, in place of any of the environment's
+            providers with the same slug. With `custom_provider`, creates the
+            organization's own custom provider; without it, adds an integration
+            of the other ownership to the organization's existing provider.
+            `credentials.type` can't be `organization`.
+          example: org_01EHZNVPK3SFK441A1RGBFSHRT
       required:
         - provider
     UpdateCustomProviderDefinitionDto:
@@ -24692,8 +24960,10 @@ components:
           $ref: '#/components/schemas/ApiKeyInstallationDto'
         custom_provider:
           description: >-
-            Updates to a custom provider's OAuth definition. Only valid for
-            custom-provider integrations.
+            Updates to a custom provider's OAuth definition. Changing the token
+            or refresh destination requires resubmitting developer-managed OAuth
+            credentials. Both ownership types must reconnect, and organizations
+            must resupply any credentials they manage.
           $ref: '#/components/schemas/UpdateCustomProviderDefinitionDto'
     CreateOrganizationConnectedAccountDto:
       type: object
@@ -27366,6 +27636,27 @@ components:
           type: number
           description: The HTTP status code.
           example: 400
+    InsufficientScopeErrorBodyWithRequiredScope:
+      type: object
+      properties:
+        code:
+          type: string
+          const: insufficient_scope
+          description: The error code identifying the type of error.
+          example: insufficient_scope
+        message:
+          type: string
+          description: A human-readable description of the error.
+          example: Request could not be processed.
+        required_scope:
+          type: string
+          description: >-
+            The scope the API key needs for this request. Absent when no scope
+            would allow it.
+          example: users:read
+      required:
+        - code
+        - message
     ErrorBodyWithCodeErrors:
       type: object
       properties:
@@ -27696,27 +27987,6 @@ components:
         - code
         - message
         - email_completion_token
-    InsufficientScopeErrorBodyWithRequiredScope:
-      type: object
-      properties:
-        code:
-          type: string
-          const: insufficient_scope
-          description: The error code identifying the type of error.
-          example: insufficient_scope
-        message:
-          type: string
-          description: A human-readable description of the error.
-          example: Request could not be processed.
-        required_scope:
-          type: string
-          description: >-
-            The scope the API key needs for this request. Absent when no scope
-            would allow it.
-          example: users:read
-      required:
-        - code
-        - message
     ErrorBodyWithErrorMessageList:
       type: object
       properties:
@@ -29654,6 +29924,28 @@ components:
           example:
             - crm:read
             - email:send
+        connectors:
+          type: array
+          items:
+            type: object
+            properties:
+              slug:
+                type: string
+                minLength: 1
+                description: The slug of the Relay connector.
+                example: slack
+              connection_owner:
+                type: string
+                enum:
+                  - user
+                  - organization
+                description: >-
+                  Whether the connector connection is owned by a user or an
+                  organization.
+            required:
+              - slug
+              - connection_owner
+          description: Relay connectors the blueprint may use. An empty list allows none.
         scoped_permissions:
           type: array
           items:
@@ -32977,7 +33269,9 @@ components:
             established an organization-owned connection is no longer an active
             member. `client_rejected` means the authorization server of an MCP
             server refused the OAuth client of the connection while refreshing
-            it. Additional values may be added. Historical events may omit this
+            it. `provider_endpoint_changed` means the custom provider changed
+            its token or refresh endpoint and the account must reconnect.
+            Additional values may be added. Historical events may omit this
             field.
           example: null
           oneOf:
@@ -32985,6 +33279,7 @@ components:
               enum:
                 - establishing_member_membership_ended
                 - client_rejected
+                - provider_endpoint_changed
             - type: 'null'
         created_at:
           format: date-time
@@ -33462,6 +33757,30 @@ components:
                         - slug: email:send
                           instance_types:
                             - delegated
+                    connectors:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          slug:
+                            type: string
+                            minLength: 1
+                            description: The slug of the Relay connector.
+                            example: slack
+                          connection_owner:
+                            type: string
+                            enum:
+                              - user
+                              - organization
+                            description: >-
+                              Whether the connector connection is owned by a
+                              user or an organization.
+                        required:
+                          - slug
+                          - connection_owner
+                      description: >-
+                        The connectors allowed by this blueprint. An empty list
+                        allows none.
                     invocable_by:
                       type: object
                       properties:
@@ -33723,6 +34042,30 @@ components:
                         receive each one. Absent from events emitted before this
                         field was added.
                       example: *ref_41
+                    connectors:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          slug:
+                            type: string
+                            minLength: 1
+                            description: The slug of the Relay connector.
+                            example: slack
+                          connection_owner:
+                            type: string
+                            enum:
+                              - user
+                              - organization
+                            description: >-
+                              Whether the connector connection is owned by a
+                              user or an organization.
+                        required:
+                          - slug
+                          - connection_owner
+                      description: >-
+                        The connectors allowed by this blueprint. An empty list
+                        allows none.
                     invocable_by:
                       type: object
                       properties:
@@ -46969,6 +47312,13 @@ components:
             accounts, `organization` when organizations connect. Fixed at
             creation.
           example: user
+        organization_id:
+          type: string
+          description: >-
+            The organization this Data Integration belongs to. Present only on a
+            Data Integration that belongs to one organization, which only that
+            organization sees.
+          example: org_01EHZNVPK3SFK441A1RGBFSHRT
         description:
           type:
             - string
@@ -47447,6 +47797,9 @@ components:
             refused the connection's OAuth client while refreshing it, for
             example because the client was deleted. The user must reconnect.
 
+            - `provider_endpoint_changed`: The custom provider changed its token
+            or refresh endpoint. The account must reconnect.
+
 
             Additional values may be added; treat an unrecognized value as an
             unknown reason.
@@ -47455,6 +47808,7 @@ components:
             - type: string
               enum:
                 - establishing_member_membership_ended
+                - provider_endpoint_changed
                 - client_rejected
             - type: 'null'
         created_at:
@@ -48207,6 +48561,10 @@ components:
                           refreshing it, for example because the client was
                           deleted. The user must reconnect.
 
+                          - `provider_endpoint_changed`: The custom provider
+                          changed its token or refresh endpoint. The account
+                          must reconnect.
+
 
                           Additional values may be added; treat an unrecognized
                           value as an unknown reason.
@@ -48215,6 +48573,7 @@ components:
                           - type: string
                             enum:
                               - establishing_member_membership_ended
+                              - provider_endpoint_changed
                               - client_rejected
                           - type: 'null'
                       created_at:
@@ -48443,6 +48802,10 @@ components:
                         refreshing it, for example because the client was
                         deleted. The user must reconnect.
 
+                        - `provider_endpoint_changed`: The custom provider
+                        changed its token or refresh endpoint. The account must
+                        reconnect.
+
 
                         Additional values may be added; treat an unrecognized
                         value as an unknown reason.
@@ -48451,6 +48814,7 @@ components:
                         - type: string
                           enum:
                             - establishing_member_membership_ended
+                            - provider_endpoint_changed
                             - client_rejected
                         - type: 'null'
                     created_at:

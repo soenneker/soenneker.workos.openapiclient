@@ -3865,6 +3865,144 @@
         }
       }
     },
+    "/authorization/organizations/{organizationId}/default_role": {
+      "get": {
+        "tags": [
+          "authorization"
+        ],
+        "summary": "Get an organization\u0027s default role",
+        "description": "Get the organization\u0027s default role. Returns the environment\u0027s default role if no default role is set on the organization. The default role is assigned in this organization to organization memberships created without a role, and to directory users and SSO profiles that aren\u0027t in a group mapped to a role.",
+        "operationId": "AuthorizationOrganizationDefaultRoleControllerGetOrganizationDefaultRole",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "description": "The ID of the organization.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Role"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-feature-flag": "authorization-organization-default-role-api"
+      },
+      "put": {
+        "tags": [
+          "authorization"
+        ],
+        "summary": "Set an organization\u0027s default role",
+        "description": "The default role is assigned in this organization to organization memberships created without a role, and to directory users and SSO profiles that aren\u0027t in a group mapped to a role. Existing memberships keep their roles.",
+        "operationId": "AuthorizationOrganizationDefaultRoleControllerSetOrganizationDefaultRole",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "description": "The ID of the organization.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorizationOrganizationDefaultRoleControllerSetOrganizationDefaultRoleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Role"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBodyWithCode"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-feature-flag": "authorization-organization-default-role-api"
+      }
+    },
     "/authorization/organizations/{organizationId}/roles": {
       "post": {
         "tags": [
@@ -8421,6 +8559,15 @@
             "schema": {
               "$ref": "#/components/schemas/DataIntegrationsManagementControllerListDataIntegrationsOwnershipParameter"
             }
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "description": "Return this organization\u0027s own Data Integrations instead of the environment\u0027s.",
+            "schema": {
+              "type": "string",
+              "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
+            }
           }
         ],
         "responses": {
@@ -8533,6 +8680,15 @@
               "type": "string",
               "example": "github"
             }
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "description": "The organization whose own Data Integration to address. Required for a Data Integration that belongs to one organization; omit it for the environment\u0027s.",
+            "schema": {
+              "type": "string",
+              "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
+            }
           }
         ],
         "responses": {
@@ -8577,6 +8733,15 @@
             "schema": {
               "type": "string",
               "example": "github"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "description": "The organization whose own Data Integration to address. Required for a Data Integration that belongs to one organization; omit it for the environment\u0027s.",
+            "schema": {
+              "type": "string",
+              "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
             }
           }
         ],
@@ -8672,6 +8837,15 @@
             "schema": {
               "type": "string",
               "example": "github"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "description": "The organization whose own Data Integration to address. Required for a Data Integration that belongs to one organization; omit it for the environment\u0027s.",
+            "schema": {
+              "type": "string",
+              "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
             }
           }
         ],
@@ -9434,6 +9608,15 @@
               "type": "string",
               "example": "github"
             }
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "description": "The organization whose own Data Integration to address. Required for a Data Integration that belongs to one organization; omit it for the environment\u0027s.",
+            "schema": {
+              "type": "string",
+              "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
+            }
           }
         ],
         "responses": {
@@ -9522,6 +9705,15 @@
             "schema": {
               "type": "string",
               "example": "github"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "description": "The organization whose own Data Integration to address. Required for a Data Integration that belongs to one organization; omit it for the environment\u0027s.",
+            "schema": {
+              "type": "string",
+              "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
             }
           }
         ],
@@ -9661,6 +9853,15 @@
             "schema": {
               "type": "string",
               "example": "github"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "description": "The organization whose own Data Integration to address. Required for a Data Integration that belongs to one organization; omit it for the environment\u0027s.",
+            "schema": {
+              "type": "string",
+              "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
             }
           }
         ],
@@ -11679,6 +11880,16 @@
               }
             }
           },
+          "403": {
+            "description": "The API key cannot add a verified domain.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsufficientScopeErrorBodyWithRequiredScope"
+                }
+              }
+            }
+          },
           "409": {
             "description": "409 response",
             "content": {
@@ -11905,11 +12116,11 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "The organization is a default test organization, or the API key cannot add a verified domain.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
+                  "$ref": "#/components/schemas/OrganizationsControllerUpdateOrganization403ResponseError"
                 }
               }
             }
@@ -18278,6 +18489,16 @@
               }
             }
           },
+          "403": {
+            "description": "The template sets an authorization claim, which the API key cannot set.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsufficientScopeErrorBodyWithRequiredScope"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Unprocessable Entity",
             "content": {
@@ -23837,6 +24058,16 @@
               }
             }
           },
+          "403": {
+            "description": "The API key lacks an API scope that one of the requested widget scopes grants.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsufficientScopeErrorBodyWithRequiredScope"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not Found",
             "content": {
@@ -25528,6 +25759,11 @@
           "custom_provider": {
             "description": "The OAuth definition for a custom provider. Supply this to define a custom provider; omit it to create an integration for a built-in provider.",
             "$ref": "#/components/schemas/CustomProviderDefinitionDto"
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Creates the Data Integration for this organization only. Only the organization\u0027s users see it, in place of any of the environment\u0027s providers with the same slug. With \u0060custom_provider\u0060, creates the organization\u0027s own custom provider; without it, adds an integration of the other ownership to the organization\u0027s existing provider. \u0060credentials.type\u0060 can\u0027t be \u0060organization\u0060.",
+            "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
           }
         }
       },
@@ -25632,7 +25868,7 @@
             "$ref": "#/components/schemas/ApiKeyInstallationDto"
           },
           "custom_provider": {
-            "description": "Updates to a custom provider\u0027s OAuth definition. Only valid for custom-provider integrations.",
+            "description": "Updates to a custom provider\u0027s OAuth definition. Changing the token or refresh destination requires resubmitting developer-managed OAuth credentials. Both ownership types must reconnect, and organizations must resupply any credentials they manage.",
             "$ref": "#/components/schemas/UpdateCustomProviderDefinitionDto"
           }
         }
@@ -28045,6 +28281,28 @@
           }
         }
       },
+      "InsufficientScopeErrorBodyWithRequiredScope": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/InsufficientScopeCode"
+          },
+          "message": {
+            "type": "string",
+            "description": "A human-readable description of the error.",
+            "example": "Request could not be processed."
+          },
+          "required_scope": {
+            "type": "string",
+            "description": "The scope the API key needs for this request. Absent when no scope would allow it.",
+            "example": "users:read"
+          }
+        }
+      },
       "ErrorBodyWithCodeErrors": {
         "required": [
           "code",
@@ -28156,28 +28414,6 @@
             "type": "string",
             "description": "The ID of the Radar detection that blocked the request. Only set when Radar blocked it.",
             "example": "detection_01HZBC6N1EB1ZY7KG32X"
-          }
-        }
-      },
-      "InsufficientScopeErrorBodyWithRequiredScope": {
-        "required": [
-          "code",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "code": {
-            "$ref": "#/components/schemas/InsufficientScopeCode"
-          },
-          "message": {
-            "type": "string",
-            "description": "A human-readable description of the error.",
-            "example": "Request could not be processed."
-          },
-          "required_scope": {
-            "type": "string",
-            "description": "The scope the API key needs for this request. Absent when no scope would allow it.",
-            "example": "users:read"
           }
         }
       },
@@ -29103,6 +29339,13 @@
               "crm:read",
               "email:send"
             ]
+          },
+          "connectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentBlueprintConnectorsItem"
+            },
+            "description": "Relay connectors the blueprint may use. An empty list allows none."
           },
           "scoped_permissions": {
             "type": "array",
@@ -33302,6 +33545,11 @@
           },
           "ownership": {
             "$ref": "#/components/schemas/DataIntegrationOwnership"
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "The organization this Data Integration belongs to. Present only on a Data Integration that belongs to one organization, which only that organization sees.",
+            "example": "org_01EHZNVPK3SFK441A1RGBFSHRT"
           },
           "description": {
             "type": [
@@ -43777,6 +44025,24 @@
           }
         }
       },
+      "AgentBlueprintConnectorsItem": {
+        "required": [
+          "slug",
+          "connection_owner"
+        ],
+        "type": "object",
+        "properties": {
+          "slug": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The slug of the Relay connector.",
+            "example": "slack"
+          },
+          "connection_owner": {
+            "$ref": "#/components/schemas/AgentBlueprintConnectorsItemConnectionOwner"
+          }
+        }
+      },
       "AgentBlueprintScopedPermissionsItem": {
         "required": [
           "slug",
@@ -46095,6 +46361,13 @@
               }
             ]
           },
+          "connectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventSchemaAllOf2OneOf3DataConnectorsItem"
+            },
+            "description": "The connectors allowed by this blueprint. An empty list allows none."
+          },
           "invocable_by": {
             "$ref": "#/components/schemas/EventSchemaAllOf2OneOf3DataInvocableBy"
           },
@@ -46237,6 +46510,13 @@
                 ]
               }
             ]
+          },
+          "connectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventSchemaAllOf2OneOf5DataConnectorsItem"
+            },
+            "description": "The connectors allowed by this blueprint. An empty list allows none."
           },
           "invocable_by": {
             "$ref": "#/components/schemas/EventSchemaAllOf2OneOf5DataInvocableBy"
@@ -53428,6 +53708,24 @@
           }
         }
       },
+      "EventSchemaAllOf2OneOf3DataConnectorsItem": {
+        "required": [
+          "slug",
+          "connection_owner"
+        ],
+        "type": "object",
+        "properties": {
+          "slug": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The slug of the Relay connector.",
+            "example": "slack"
+          },
+          "connection_owner": {
+            "$ref": "#/components/schemas/EventSchemaAllOf2OneOf3DataConnectorsItemConnectionOwner"
+          }
+        }
+      },
       "EventSchemaAllOf2OneOf3DataInvocableBy": {
         "required": [
           "role_slugs",
@@ -53526,6 +53824,24 @@
             "example": [
               "delegated"
             ]
+          }
+        }
+      },
+      "EventSchemaAllOf2OneOf5DataConnectorsItem": {
+        "required": [
+          "slug",
+          "connection_owner"
+        ],
+        "type": "object",
+        "properties": {
+          "slug": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The slug of the Relay connector.",
+            "example": "slack"
+          },
+          "connection_owner": {
+            "$ref": "#/components/schemas/EventSchemaAllOf2OneOf5DataConnectorsItemConnectionOwner"
           }
         }
       },
@@ -55758,6 +56074,14 @@
               }
             ]
           },
+          "connectors": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentBlueprintsControllerCreateRequestConnectorsItem"
+            },
+            "description": "Relay connectors the blueprint may use. An empty list allows none."
+          },
           "invocable_by": {
             "$ref": "#/components/schemas/AgentBlueprintsControllerCreateRequestInvocableBy"
           },
@@ -55851,6 +56175,14 @@
                 ]
               }
             ]
+          },
+          "connectors": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentBlueprintsControllerUpdateRequestConnectorsItem"
+            },
+            "description": "Relay connectors the blueprint may use. An empty list allows none."
           },
           "invocable_by": {
             "$ref": "#/components/schemas/AgentBlueprintsControllerUpdateRequestInvocableBy"
@@ -56137,6 +56469,21 @@
             "example": "user_01E4ZCR3C56J083X43JQXF3JK5"
           }
         }
+      },
+      "AuthorizationOrganizationDefaultRoleControllerSetOrganizationDefaultRoleRequest": {
+        "required": [
+          "role_slug"
+        ],
+        "type": "object",
+        "properties": {
+          "role_slug": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The slug of the role to set as the organization\u0027s default role. Must be scoped to the \u0060organization\u0060 resource type.",
+            "example": "admin"
+          }
+        },
+        "additionalProperties": false
       },
       "AuthorizationOrganizationRolesControllerCreate201Response": {
         "required": [
@@ -59857,6 +60204,24 @@
           "instance_url": "https://example.my.salesforce.com"
         }
       },
+      "AgentBlueprintsControllerCreateRequestConnectorsItem": {
+        "required": [
+          "slug",
+          "connection_owner"
+        ],
+        "type": "object",
+        "properties": {
+          "slug": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The slug of the Relay connector.",
+            "example": "slack"
+          },
+          "connection_owner": {
+            "$ref": "#/components/schemas/AgentBlueprintsControllerCreateRequestConnectorsItemConnectionOwner"
+          }
+        }
+      },
       "AgentBlueprintsControllerCreateRequestInvocableBy": {
         "type": "object",
         "properties": {
@@ -59974,6 +60339,24 @@
           }
         },
         "description": "Pagination cursors for navigating between pages of results."
+      },
+      "AgentBlueprintsControllerUpdateRequestConnectorsItem": {
+        "required": [
+          "slug",
+          "connection_owner"
+        ],
+        "type": "object",
+        "properties": {
+          "slug": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The slug of the Relay connector.",
+            "example": "slack"
+          },
+          "connection_owner": {
+            "$ref": "#/components/schemas/AgentBlueprintsControllerUpdateRequestConnectorsItemConnectionOwner"
+          }
+        }
       },
       "AgentBlueprintsControllerUpdateRequestInvocableBy": {
         "type": "object",
@@ -65833,6 +66216,25 @@
           ]
         }
       },
+      "InsufficientScopeCode": {
+        "enum": [
+          "insufficient_scope"
+        ],
+        "type": "string",
+        "description": "The error code identifying the type of error.",
+        "x-client-original-const": "insufficient_scope",
+        "example": "insufficient_scope",
+        "x-ms-enum": {
+          "name": "InsufficientScopeCode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "insufficient_scope",
+              "name": "InsufficientScope"
+            }
+          ]
+        }
+      },
       "ConnectionFinishErrorBodyCode": {
         "enum": [
           "invalid_connect_code",
@@ -66091,25 +66493,6 @@
             {
               "value": "policy_denied",
               "name": "PolicyDenied"
-            }
-          ]
-        }
-      },
-      "InsufficientScopeCode": {
-        "enum": [
-          "insufficient_scope"
-        ],
-        "type": "string",
-        "description": "The error code identifying the type of error.",
-        "x-client-original-const": "insufficient_scope",
-        "example": "insufficient_scope",
-        "x-ms-enum": {
-          "name": "InsufficientScopeCode",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "insufficient_scope",
-              "name": "InsufficientScope"
             }
           ]
         }
@@ -68006,16 +68389,17 @@
         }
       },
       "PipesConnectedAccountStateReason": {
-        "description": "Why WorkOS put the connected account in its current state, or null when there is no WorkOS-recorded reason. \u0060establishing_member_membership_ended\u0060 means the member who established an organization-owned connection is no longer an active member. \u0060client_rejected\u0060 means the authorization server of an MCP server refused the OAuth client of the connection while refreshing it. Additional values may be added. Historical events may omit this field.",
+        "description": "Why WorkOS put the connected account in its current state, or null when there is no WorkOS-recorded reason. \u0060establishing_member_membership_ended\u0060 means the member who established an organization-owned connection is no longer an active member. \u0060client_rejected\u0060 means the authorization server of an MCP server refused the OAuth client of the connection while refreshing it. \u0060provider_endpoint_changed\u0060 means the custom provider changed its token or refresh endpoint and the account must reconnect. Additional values may be added. Historical events may omit this field.",
         "example": null,
         "anyOf": [
           {
             "enum": [
               "establishing_member_membership_ended",
-              "client_rejected"
+              "client_rejected",
+              "provider_endpoint_changed"
             ],
             "type": "string",
-            "description": "Why WorkOS put the connected account in its current state, or null when there is no WorkOS-recorded reason. \u0060establishing_member_membership_ended\u0060 means the member who established an organization-owned connection is no longer an active member. \u0060client_rejected\u0060 means the authorization server of an MCP server refused the OAuth client of the connection while refreshing it. Additional values may be added. Historical events may omit this field.",
+            "description": "Why WorkOS put the connected account in its current state, or null when there is no WorkOS-recorded reason. \u0060establishing_member_membership_ended\u0060 means the member who established an organization-owned connection is no longer an active member. \u0060client_rejected\u0060 means the authorization server of an MCP server refused the OAuth client of the connection while refreshing it. \u0060provider_endpoint_changed\u0060 means the custom provider changed its token or refresh endpoint and the account must reconnect. Additional values may be added. Historical events may omit this field.",
             "example": null,
             "x-ms-enum": {
               "name": "PipesConnectedAccountStateReason",
@@ -68028,6 +68412,10 @@
                 {
                   "value": "client_rejected",
                   "name": "ClientRejected"
+                },
+                {
+                  "value": "provider_endpoint_changed",
+                  "name": "ProviderEndpointChanged"
                 }
               ]
             }
@@ -68761,16 +69149,17 @@
         }
       },
       "ConnectedAccountStateReason": {
-        "description": "Why WorkOS put the connection in its current \u0060state\u0060, or \u0060null\u0060 when there is no WorkOS-recorded reason:\n- \u0060establishing_member_membership_ended\u0060: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials.\n- \u0060client_rejected\u0060: The authorization server of an MCP server refused the connection\u0027s OAuth client while refreshing it, for example because the client was deleted. The user must reconnect.\n\nAdditional values may be added; treat an unrecognized value as an unknown reason.",
+        "description": "Why WorkOS put the connection in its current \u0060state\u0060, or \u0060null\u0060 when there is no WorkOS-recorded reason:\n- \u0060establishing_member_membership_ended\u0060: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials.\n- \u0060client_rejected\u0060: The authorization server of an MCP server refused the connection\u0027s OAuth client while refreshing it, for example because the client was deleted. The user must reconnect.\n- \u0060provider_endpoint_changed\u0060: The custom provider changed its token or refresh endpoint. The account must reconnect.\n\nAdditional values may be added; treat an unrecognized value as an unknown reason.",
         "example": null,
         "anyOf": [
           {
             "enum": [
               "establishing_member_membership_ended",
+              "provider_endpoint_changed",
               "client_rejected"
             ],
             "type": "string",
-            "description": "Why WorkOS put the connection in its current \u0060state\u0060, or \u0060null\u0060 when there is no WorkOS-recorded reason:\n- \u0060establishing_member_membership_ended\u0060: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials.\n- \u0060client_rejected\u0060: The authorization server of an MCP server refused the connection\u0027s OAuth client while refreshing it, for example because the client was deleted. The user must reconnect.\n\nAdditional values may be added; treat an unrecognized value as an unknown reason.",
+            "description": "Why WorkOS put the connection in its current \u0060state\u0060, or \u0060null\u0060 when there is no WorkOS-recorded reason:\n- \u0060establishing_member_membership_ended\u0060: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials.\n- \u0060client_rejected\u0060: The authorization server of an MCP server refused the connection\u0027s OAuth client while refreshing it, for example because the client was deleted. The user must reconnect.\n- \u0060provider_endpoint_changed\u0060: The custom provider changed its token or refresh endpoint. The account must reconnect.\n\nAdditional values may be added; treat an unrecognized value as an unknown reason.",
             "example": null,
             "x-ms-enum": {
               "name": "ConnectedAccountStateReason",
@@ -68779,6 +69168,10 @@
                 {
                   "value": "establishing_member_membership_ended",
                   "name": "EstablishingMemberMembershipEnded"
+                },
+                {
+                  "value": "provider_endpoint_changed",
+                  "name": "ProviderEndpointChanged"
                 },
                 {
                   "value": "client_rejected",
@@ -77093,6 +77486,28 @@
           ]
         }
       },
+      "AgentBlueprintConnectorsItemConnectionOwner": {
+        "enum": [
+          "user",
+          "organization"
+        ],
+        "type": "string",
+        "description": "Whether the connector connection is owned by a user or an organization.",
+        "x-ms-enum": {
+          "name": "AgentBlueprintConnectorsItemConnectionOwner",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "organization",
+              "name": "Organization"
+            }
+          ]
+        }
+      },
       "AgentBlueprintScopedPermissionsItemInstanceTypesItem": {
         "enum": [
           "delegated",
@@ -82410,16 +82825,17 @@
         }
       },
       "DataIntegrationsListResponseDataItemConnectedAccountStateReason": {
-        "description": "Why WorkOS put the connection in its current \u0060state\u0060, or \u0060null\u0060 when there is no WorkOS-recorded reason:\n- \u0060establishing_member_membership_ended\u0060: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials.\n- \u0060client_rejected\u0060: The authorization server of an MCP server refused the connection\u0027s OAuth client while refreshing it, for example because the client was deleted. The user must reconnect.\n\nAdditional values may be added; treat an unrecognized value as an unknown reason.",
+        "description": "Why WorkOS put the connection in its current \u0060state\u0060, or \u0060null\u0060 when there is no WorkOS-recorded reason:\n- \u0060establishing_member_membership_ended\u0060: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials.\n- \u0060client_rejected\u0060: The authorization server of an MCP server refused the connection\u0027s OAuth client while refreshing it, for example because the client was deleted. The user must reconnect.\n- \u0060provider_endpoint_changed\u0060: The custom provider changed its token or refresh endpoint. The account must reconnect.\n\nAdditional values may be added; treat an unrecognized value as an unknown reason.",
         "example": null,
         "anyOf": [
           {
             "enum": [
               "establishing_member_membership_ended",
+              "provider_endpoint_changed",
               "client_rejected"
             ],
             "type": "string",
-            "description": "Why WorkOS put the connection in its current \u0060state\u0060, or \u0060null\u0060 when there is no WorkOS-recorded reason:\n- \u0060establishing_member_membership_ended\u0060: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials.\n- \u0060client_rejected\u0060: The authorization server of an MCP server refused the connection\u0027s OAuth client while refreshing it, for example because the client was deleted. The user must reconnect.\n\nAdditional values may be added; treat an unrecognized value as an unknown reason.",
+            "description": "Why WorkOS put the connection in its current \u0060state\u0060, or \u0060null\u0060 when there is no WorkOS-recorded reason:\n- \u0060establishing_member_membership_ended\u0060: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials.\n- \u0060client_rejected\u0060: The authorization server of an MCP server refused the connection\u0027s OAuth client while refreshing it, for example because the client was deleted. The user must reconnect.\n- \u0060provider_endpoint_changed\u0060: The custom provider changed its token or refresh endpoint. The account must reconnect.\n\nAdditional values may be added; treat an unrecognized value as an unknown reason.",
             "example": null,
             "x-ms-enum": {
               "name": "DataIntegrationsListResponseDataItemConnectedAccountStateReason",
@@ -82428,6 +82844,10 @@
                 {
                   "value": "establishing_member_membership_ended",
                   "name": "EstablishingMemberMembershipEnded"
+                },
+                {
+                  "value": "provider_endpoint_changed",
+                  "name": "ProviderEndpointChanged"
                 },
                 {
                   "value": "client_rejected",
@@ -82539,16 +82959,17 @@
         }
       },
       "DataIntegrationsListResponseDataItemConnectedAccountsItemStateReason": {
-        "description": "Why WorkOS put the connection in its current \u0060state\u0060, or \u0060null\u0060 when there is no WorkOS-recorded reason:\n- \u0060establishing_member_membership_ended\u0060: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials.\n- \u0060client_rejected\u0060: The authorization server of an MCP server refused the connection\u0027s OAuth client while refreshing it, for example because the client was deleted. The user must reconnect.\n\nAdditional values may be added; treat an unrecognized value as an unknown reason.",
+        "description": "Why WorkOS put the connection in its current \u0060state\u0060, or \u0060null\u0060 when there is no WorkOS-recorded reason:\n- \u0060establishing_member_membership_ended\u0060: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials.\n- \u0060client_rejected\u0060: The authorization server of an MCP server refused the connection\u0027s OAuth client while refreshing it, for example because the client was deleted. The user must reconnect.\n- \u0060provider_endpoint_changed\u0060: The custom provider changed its token or refresh endpoint. The account must reconnect.\n\nAdditional values may be added; treat an unrecognized value as an unknown reason.",
         "example": null,
         "anyOf": [
           {
             "enum": [
               "establishing_member_membership_ended",
+              "provider_endpoint_changed",
               "client_rejected"
             ],
             "type": "string",
-            "description": "Why WorkOS put the connection in its current \u0060state\u0060, or \u0060null\u0060 when there is no WorkOS-recorded reason:\n- \u0060establishing_member_membership_ended\u0060: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials.\n- \u0060client_rejected\u0060: The authorization server of an MCP server refused the connection\u0027s OAuth client while refreshing it, for example because the client was deleted. The user must reconnect.\n\nAdditional values may be added; treat an unrecognized value as an unknown reason.",
+            "description": "Why WorkOS put the connection in its current \u0060state\u0060, or \u0060null\u0060 when there is no WorkOS-recorded reason:\n- \u0060establishing_member_membership_ended\u0060: The member who established this organization-owned connection is no longer an active member of the organization, so its credentials were cleared. An organization admin must provide new credentials.\n- \u0060client_rejected\u0060: The authorization server of an MCP server refused the connection\u0027s OAuth client while refreshing it, for example because the client was deleted. The user must reconnect.\n- \u0060provider_endpoint_changed\u0060: The custom provider changed its token or refresh endpoint. The account must reconnect.\n\nAdditional values may be added; treat an unrecognized value as an unknown reason.",
             "example": null,
             "x-ms-enum": {
               "name": "DataIntegrationsListResponseDataItemConnectedAccountsItemStateReason",
@@ -82557,6 +82978,10 @@
                 {
                   "value": "establishing_member_membership_ended",
                   "name": "EstablishingMemberMembershipEnded"
+                },
+                {
+                  "value": "provider_endpoint_changed",
+                  "name": "ProviderEndpointChanged"
                 },
                 {
                   "value": "client_rejected",
@@ -82592,6 +83017,28 @@
             {
               "value": "anonymous",
               "name": "Anonymous"
+            }
+          ]
+        }
+      },
+      "EventSchemaAllOf2OneOf3DataConnectorsItemConnectionOwner": {
+        "enum": [
+          "user",
+          "organization"
+        ],
+        "type": "string",
+        "description": "Whether the connector connection is owned by a user or an organization.",
+        "x-ms-enum": {
+          "name": "EventSchemaAllOf2OneOf3DataConnectorsItemConnectionOwner",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "organization",
+              "name": "Organization"
             }
           ]
         }
@@ -82644,6 +83091,28 @@
             {
               "value": "anonymous",
               "name": "Anonymous"
+            }
+          ]
+        }
+      },
+      "EventSchemaAllOf2OneOf5DataConnectorsItemConnectionOwner": {
+        "enum": [
+          "user",
+          "organization"
+        ],
+        "type": "string",
+        "description": "Whether the connector connection is owned by a user or an organization.",
+        "x-ms-enum": {
+          "name": "EventSchemaAllOf2OneOf5DataConnectorsItemConnectionOwner",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "organization",
+              "name": "Organization"
             }
           ]
         }
@@ -85657,6 +86126,28 @@
           ]
         }
       },
+      "AgentBlueprintsControllerCreateRequestConnectorsItemConnectionOwner": {
+        "enum": [
+          "user",
+          "organization"
+        ],
+        "type": "string",
+        "description": "Whether the connector connection is owned by a user or an organization.",
+        "x-ms-enum": {
+          "name": "AgentBlueprintsControllerCreateRequestConnectorsItemConnectionOwner",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "organization",
+              "name": "Organization"
+            }
+          ]
+        }
+      },
       "AgentBlueprintsControllerCreateRequestInvocableAsInstanceTypesItem": {
         "enum": [
           "delegated",
@@ -85679,6 +86170,28 @@
             {
               "value": "anonymous",
               "name": "Anonymous"
+            }
+          ]
+        }
+      },
+      "AgentBlueprintsControllerUpdateRequestConnectorsItemConnectionOwner": {
+        "enum": [
+          "user",
+          "organization"
+        ],
+        "type": "string",
+        "description": "Whether the connector connection is owned by a user or an organization.",
+        "x-ms-enum": {
+          "name": "AgentBlueprintsControllerUpdateRequestConnectorsItemConnectionOwner",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "organization",
+              "name": "Organization"
             }
           ]
         }
@@ -88673,6 +89186,30 @@
         },
         "x-client-original-error-schema": {
           "$ref": "#/components/schemas/DirectoryUsersControllerList429ResponseSchema"
+        }
+      },
+      "OrganizationsControllerUpdateOrganization403ResponseError": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "A human-readable description of the error.",
+            "example": "Request could not be processed."
+          },
+          "code": {
+            "$ref": "#/components/schemas/InsufficientScopeCode"
+          },
+          "required_scope": {
+            "type": "string",
+            "description": "The scope the API key needs for this request. Absent when no scope would allow it.",
+            "example": "users:read"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/OrganizationsControllerUpdateOrganization403Response"
         }
       },
       "DataIntegrationsOrganizationControllerCreateOrganizationDataInstallation404ResponseError": {
@@ -95962,6 +96499,16 @@
       ],
       "type": "string",
       "x-client-original-const": "Ratelimited"
+    },
+    "OrganizationsControllerUpdateOrganization403Response": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/ErrorBody"
+        },
+        {
+          "$ref": "#/components/schemas/InsufficientScopeErrorBodyWithRequiredScope"
+        }
+      ]
     },
     "DataIntegrationsOrganizationControllerCreateOrganizationDataInstallation404Response": {
       "anyOf": [

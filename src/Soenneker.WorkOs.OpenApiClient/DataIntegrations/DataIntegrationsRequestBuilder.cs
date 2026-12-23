@@ -41,7 +41,7 @@ namespace Soenneker.WorkOs.OpenApiClient.DataIntegrations
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DataIntegrationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/data-integrations{?after*,before*,limit*,order*,ownership*}", pathParameters)
+        public DataIntegrationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/data-integrations{?after*,before*,limit*,order*,organization_id*,ownership*}", pathParameters)
         {
         }
         /// <summary>
@@ -49,7 +49,7 @@ namespace Soenneker.WorkOs.OpenApiClient.DataIntegrations
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DataIntegrationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/data-integrations{?after*,before*,limit*,order*,ownership*}", rawUrl)
+        public DataIntegrationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/data-integrations{?after*,before*,limit*,order*,organization_id*,ownership*}", rawUrl)
         {
         }
         /// <summary>
@@ -196,6 +196,16 @@ namespace Soenneker.WorkOs.OpenApiClient.DataIntegrations
             /// <summary>Order the results by the creation time. Supported values are `&quot;asc&quot;` (ascending), `&quot;desc&quot;` (descending), and `&quot;normal&quot;` (descending with reversed cursor semantics where `before` fetches older records and `after` fetches newer records). Defaults to `normal`.</summary>
             [QueryParameter("order")]
             public global::Soenneker.WorkOs.OpenApiClient.Models.PaginationOrder? Order { get; set; }
+            /// <summary>Return this organization&apos;s own Data Integrations instead of the environment&apos;s.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("organization_id")]
+            public string? OrganizationId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("organization_id")]
+            public string OrganizationId { get; set; }
+#endif
             /// <summary>Only return Data Integrations with this ownership: `user` for the integrations users connect their own accounts to, or `organization` for the roots organizations connect to. Omit to return both.</summary>
             [QueryParameter("ownership")]
             public global::Soenneker.WorkOs.OpenApiClient.Models.DataIntegrationsManagementControllerListDataIntegrationsOwnershipParameter? Ownership { get; set; }

@@ -53,7 +53,7 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         public global::Soenneker.WorkOs.OpenApiClient.Models.DataIntegrationCredentialsDto Credentials { get => _explicitNullValueCredentials; set { _explicitNullValueCredentials = value; AdditionalData?.Remove("credentials"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credentials"); else _explicitNullProperties?.Remove("credentials"); } }
         private global::Soenneker.WorkOs.OpenApiClient.Models.DataIntegrationCredentialsDto _explicitNullValueCredentials = default!;
 #endif
-        /// <summary>Updates to a custom provider&apos;s OAuth definition. Only valid for custom-provider integrations.</summary>
+        /// <summary>Updates to a custom provider&apos;s OAuth definition. Changing the token or refresh destination requires resubmitting developer-managed OAuth credentials. Both ownership types must reconnect, and organizations must resupply any credentials they manage.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.WorkOs.OpenApiClient.Models.UpdateCustomProviderDefinitionDto? CustomProvider { get => _explicitNullValueCustomProvider; set { _explicitNullValueCustomProvider = value; AdditionalData?.Remove("custom_provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_provider"); else _explicitNullProperties?.Remove("custom_provider"); } }

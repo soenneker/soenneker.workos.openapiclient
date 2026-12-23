@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.WorkOs.OpenApiClient.Authorization.Organizations.Item.Default_role;
 using Soenneker.WorkOs.OpenApiClient.Authorization.Organizations.Item.Resources;
 using Soenneker.WorkOs.OpenApiClient.Authorization.Organizations.Item.Roles;
 using System.Collections.Generic;
@@ -16,6 +17,11 @@ namespace Soenneker.WorkOs.OpenApiClient.Authorization.Organizations.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithOrganizationItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The default_role property</summary>
+        public global::Soenneker.WorkOs.OpenApiClient.Authorization.Organizations.Item.Default_role.Default_roleRequestBuilder Default_role
+        {
+            get => new global::Soenneker.WorkOs.OpenApiClient.Authorization.Organizations.Item.Default_role.Default_roleRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The resources property</summary>
         public global::Soenneker.WorkOs.OpenApiClient.Authorization.Organizations.Item.Resources.ResourcesRequestBuilder Resources
         {
