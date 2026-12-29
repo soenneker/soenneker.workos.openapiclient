@@ -26123,7 +26123,8 @@
       },
       "GenerateLinkDto": {
         "required": [
-          "organization"
+          "organization",
+          "intent"
         ],
         "type": "object",
         "properties": {
@@ -69489,6 +69490,9 @@
           "anomalous_ip",
           "excessive_domain_sign_ups",
           "suspicious_browser_signals",
+          "signals_missing",
+          "signals_forged",
+          "automated_browser",
           "missing_device_fingerprint",
           "suspicious_email_pattern",
           "automated_client",
@@ -69514,6 +69518,18 @@
             {
               "value": "suspicious_browser_signals",
               "name": "SuspiciousBrowserSignals"
+            },
+            {
+              "value": "signals_missing",
+              "name": "SignalsMissing"
+            },
+            {
+              "value": "signals_forged",
+              "name": "SignalsForged"
+            },
+            {
+              "value": "automated_browser",
+              "name": "AutomatedBrowser"
             },
             {
               "value": "missing_device_fingerprint",
@@ -69562,6 +69578,9 @@
           "anomalous_ip",
           "excessive_domain_sign_ups",
           "suspicious_browser_signals",
+          "signals_missing",
+          "signals_forged",
+          "automated_browser",
           "missing_device_fingerprint",
           "suspicious_email_pattern",
           "automated_client",
@@ -69588,6 +69607,18 @@
             {
               "value": "suspicious_browser_signals",
               "name": "SuspiciousBrowserSignals"
+            },
+            {
+              "value": "signals_missing",
+              "name": "SignalsMissing"
+            },
+            {
+              "value": "signals_forged",
+              "name": "SignalsForged"
+            },
+            {
+              "value": "automated_browser",
+              "name": "AutomatedBrowser"
             },
             {
               "value": "missing_device_fingerprint",
