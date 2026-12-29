@@ -3916,8 +3916,7 @@
               }
             }
           }
-        },
-        "x-feature-flag": "authorization-organization-default-role-api"
+        }
       },
       "put": {
         "tags": [
@@ -3999,8 +3998,7 @@
               }
             }
           }
-        },
-        "x-feature-flag": "authorization-organization-default-role-api"
+        }
       }
     },
     "/authorization/organizations/{organizationId}/roles": {
