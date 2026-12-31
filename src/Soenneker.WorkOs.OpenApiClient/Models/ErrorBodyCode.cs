@@ -107,6 +107,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         CodeChallengeNotFound,
         #pragma warning restore CS1591
+        [EnumMember(Value = "compromised_password_remediation_required")]
+        #pragma warning disable CS1591
+        CompromisedPasswordRemediationRequired,
+        #pragma warning restore CS1591
         [EnumMember(Value = "concurrent_flag_target_update")]
         #pragma warning disable CS1591
         ConcurrentFlagTargetUpdate,

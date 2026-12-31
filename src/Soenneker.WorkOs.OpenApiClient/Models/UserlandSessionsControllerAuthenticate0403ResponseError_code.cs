@@ -32,6 +32,10 @@ namespace Soenneker.WorkOs.OpenApiClient.Models
         #pragma warning disable CS1591
         EmailPasswordAuthDisabled,
         #pragma warning restore CS1591
+        [EnumMember(Value = "compromised_password_remediation_required")]
+        #pragma warning disable CS1591
+        CompromisedPasswordRemediationRequired,
+        #pragma warning restore CS1591
         [EnumMember(Value = "organization_selection_required")]
         #pragma warning disable CS1591
         OrganizationSelectionRequired,

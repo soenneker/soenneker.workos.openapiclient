@@ -27131,6 +27131,7 @@
           "client_secret_not_accepted",
           "client_secret_required",
           "code_challenge_not_found",
+          "compromised_password_remediation_required",
           "concurrent_flag_target_update",
           "concurrent_request",
           "connected_account_limit_reached",
@@ -27412,6 +27413,10 @@
             {
               "value": "code_challenge_not_found",
               "name": "CodeChallengeNotFound"
+            },
+            {
+              "value": "compromised_password_remediation_required",
+              "name": "CompromisedPasswordRemediationRequired"
             },
             {
               "value": "concurrent_flag_target_update",
@@ -89676,6 +89681,7 @@
               "email_completion_required",
               "email_verification_required",
               "email_password_auth_disabled",
+              "compromised_password_remediation_required",
               "organization_selection_required",
               "passkey_progressive_enrollment",
               "radar_challenge",
@@ -89714,6 +89720,10 @@
                 {
                   "value": "email_password_auth_disabled",
                   "name": "EmailPasswordAuthDisabled"
+                },
+                {
+                  "value": "compromised_password_remediation_required",
+                  "name": "CompromisedPasswordRemediationRequired"
                 },
                 {
                   "value": "organization_selection_required",
@@ -89767,6 +89777,20 @@
             "type": "string",
             "description": "Pass this to the \u0060email-completion\u0060 grant, with the address the user supplies, to finish authenticating.",
             "example": "JZ8kQ2mR5vT7wX1yA3bC6dE9f"
+          },
+          "pending_authentication_token": {
+            "type": "string",
+            "description": "The token for this pending authentication. Direct API integrations must start a password reset with POST /user_management/password_reset instead of using this token to finish sign-in.",
+            "example": "cTDQJTTkTkkVYxbn..."
+          },
+          "user": {
+            "description": "The user object.",
+            "$ref": "#/components/schemas/UserlandUser"
+          },
+          "can_set_password_inline": {
+            "type": "boolean",
+            "description": "Whether Hosted AuthKit can use the pending authentication token to set a new password inline.",
+            "example": true
           },
           "radar_detection_id": {
             "type": "string",
@@ -92835,6 +92859,39 @@
           "type": "string",
           "description": "Pass this to the \u0060email-completion\u0060 grant, with the address the user supplies, to finish authenticating.",
           "example": "JZ8kQ2mR5vT7wX1yA3bC6dE9f"
+        }
+      }
+    },
+    "CompromisedPasswordRemediationRequiredErrorBodyWithCanSetPasswordInlinePendingAuthenticationTokenUser": {
+      "required": [
+        "code",
+        "message",
+        "pending_authentication_token",
+        "user"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/CompromisedPasswordRemediationRequiredCode"
+        },
+        "message": {
+          "type": "string",
+          "description": "A human-readable description of the error.",
+          "example": "Request could not be processed."
+        },
+        "pending_authentication_token": {
+          "type": "string",
+          "description": "The token for this pending authentication. Direct API integrations must start a password reset with POST /user_management/password_reset instead of using this token to finish sign-in.",
+          "example": "cTDQJTTkTkkVYxbn..."
+        },
+        "user": {
+          "description": "The user object.",
+          "$ref": "#/components/schemas/UserlandUser"
+        },
+        "can_set_password_inline": {
+          "type": "boolean",
+          "description": "Whether Hosted AuthKit can use the pending authentication token to set a new password inline.",
+          "example": true
         }
       }
     },
@@ -96757,6 +96814,7 @@
           "email_completion_required": "#/components/schemas/TaggedEmailCompletionRequiredVariant6C8B3B803C136BFD",
           "email_verification_required": "#/components/schemas/UserlandSessionsControllerAuthenticate0403ResponseEmailVerificationRequiredErrorBody",
           "email_password_auth_disabled": "#/components/schemas/UserlandSessionsControllerAuthenticate0403ResponseEmailPasswordAuthDisabledErrorBody",
+          "compromised_password_remediation_required": "#/components/schemas/TaggedCompromisedPasswordRemediationRequVariant5E1395754549766C",
           "organization_selection_required": "#/components/schemas/UserlandSessionsControllerAuthenticate0403ResponseOrganizationSelectionRequiredErrorBody",
           "passkey_progressive_enrollment": "#/components/schemas/UserlandSessionsControllerAuthenticate0403ResponsePasskeyProgressiveEnrollmentErrorBody",
           "radar_challenge": "#/components/schemas/UserlandSessionsControllerAuthenticate0403ResponseRadarChallengeErrorBody",
@@ -96788,6 +96846,9 @@
           },
           {
             "$ref": "#/components/schemas/EmailPasswordAuthDisabledErrorBody"
+          },
+          {
+            "$ref": "#/components/schemas/CompromisedPasswordRemediationRequiredErrorBodyWithCanSetPasswordInlinePendingAuthenticationTokenUser"
           },
           {
             "$ref": "#/components/schemas/OrganizationSelectionRequiredErrorBody"
@@ -96829,6 +96890,7 @@
             "email_completion_required": "#/components/schemas/EmailCompletionRequiredErrorBodyWithEmailCompletionToken",
             "email_verification_required": "#/components/schemas/EmailVerificationRequiredErrorBody",
             "email_password_auth_disabled": "#/components/schemas/EmailPasswordAuthDisabledErrorBody",
+            "compromised_password_remediation_required": "#/components/schemas/CompromisedPasswordRemediationRequiredErrorBodyWithCanSetPasswordInlinePendingAuthenticationTokenUser",
             "organization_selection_required": "#/components/schemas/OrganizationSelectionRequiredErrorBody",
             "passkey_progressive_enrollment": "#/components/schemas/PasskeyProgressiveEnrollmentErrorBody",
             "radar_challenge": "#/components/schemas/RadarChallengeErrorBody",
@@ -98361,6 +98423,25 @@
           {
             "value": "email_completion_required",
             "name": "EmailCompletionRequired"
+          }
+        ]
+      }
+    },
+    "CompromisedPasswordRemediationRequiredCode": {
+      "enum": [
+        "compromised_password_remediation_required"
+      ],
+      "type": "string",
+      "description": "The error code identifying the type of error.",
+      "x-client-original-const": "compromised_password_remediation_required",
+      "example": "compromised_password_remediation_required",
+      "x-ms-enum": {
+        "name": "CompromisedPasswordRemediationRequiredCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "compromised_password_remediation_required",
+            "name": "CompromisedPasswordRemediationRequired"
           }
         ]
       }
@@ -100318,6 +100399,46 @@
               "type": "string",
               "description": "A human-readable description of the error.",
               "example": "Request could not be processed."
+            }
+          }
+        }
+      ]
+    },
+    "TaggedCompromisedPasswordRemediationRequVariant5E1395754549766C": {
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/UserlandSessionsControllerAuthenticate0403Response"
+        },
+        {
+          "required": [
+            "code",
+            "message",
+            "pending_authentication_token",
+            "user"
+          ],
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/components/schemas/CompromisedPasswordRemediationRequiredCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "A human-readable description of the error.",
+              "example": "Request could not be processed."
+            },
+            "pending_authentication_token": {
+              "type": "string",
+              "description": "The token for this pending authentication. Direct API integrations must start a password reset with POST /user_management/password_reset instead of using this token to finish sign-in.",
+              "example": "cTDQJTTkTkkVYxbn..."
+            },
+            "user": {
+              "description": "The user object.",
+              "$ref": "#/components/schemas/UserlandUser"
+            },
+            "can_set_password_inline": {
+              "type": "boolean",
+              "description": "Whether Hosted AuthKit can use the pending authentication token to set a new password inline.",
+              "example": true
             }
           }
         }
